@@ -20,6 +20,9 @@ import {enU6_2SeasonsTb} from './english/u6_2_seasons.tb';
 import {maU4Numbers10_20Tb} from './maths/u4_numbers10_20.tb';
 import {maU5Numbers21_100Tb} from './maths/u5_numbers21_100.tb';
 import {maU6MoneyTb} from './maths/u6_money.tb';
+import {maU7MeasureTb} from './maths/u7_measure.tb';
+import {maU8TimeTb} from './maths/u8_time.tb';
+import {maU9ShapesTb} from './maths/u9_shapes.tb';
 
 /**
  * Central registry linking each Workbook lesson ID to its interactive Textbook module.
@@ -47,6 +50,9 @@ export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [maU4Numbers10_20Tb.id]: maU4Numbers10_20Tb,
   [maU5Numbers21_100Tb.id]: maU5Numbers21_100Tb,
   [maU6MoneyTb.id]: maU6MoneyTb,
+  [maU7MeasureTb.id]: maU7MeasureTb,
+  [maU8TimeTb.id]: maU8TimeTb,
+  [maU9ShapesTb.id]: maU9ShapesTb,
 };
 
 export function getTextbookLesson(lessonId: string): TextbookLesson | undefined {

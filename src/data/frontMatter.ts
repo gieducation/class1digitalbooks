@@ -823,4 +823,27 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       },
     ],
   },
+  {
+    id: 'ma-mindmap',
+    label: 'Maths Mind Map',
+    emoji: '🧠',
+    title: 'Mind Map — Class 1 Maths Magic Semester 2 (Page 282)',
+    subtitle: 'Complete visual summary of Chapters 4–9, Domains & CG-8',
+    image: '/images/textbook/maths/back/ma_mindmap.jpg',
+    speakLang: 'en-IN',
+    groupedBullets: [
+      {
+        group: 'CG-8: Mathematical Understanding (Semester 2 Chapters)',
+        items: [
+          'Chapter 4 — Numbers (10 to 20): Count, separate, equal/before/between/after, bigger & smaller.',
+          'Chapter 5 — Numbers (21 to 100): Count to 100, tens & ones, add up to 20, subtract up to 9.',
+          'Chapter 6 — Money: Identify paise/rupees (coins & notes), apply money to buy, tender up to ₹20.',
+          'Chapter 7 — Measurements: Nonstandard units, heavier/lighter, more/less, estimate length/weight/volume.',
+          'Chapter 8 — Time: Day & night, morning/afternoon/evening/night, daily sequence, days of a week.',
+          'Chapter 9 — Shapes Around Us: Identify shapes, relate to real-life objects, give examples, patterns.',
+        ],
+      },
+    ],
+  },
 ];
+

@@ -177,12 +177,13 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       )}
 
-      {/* Maths Magic Front Matter quick buttons */}
+      {/* Maths Magic Front/Back Matter quick buttons */}
       {subject === 'maths' && onOpenFrontMatter && (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {[
-            {id: 'ma-index', emoji: '📑', label: 'Maths Contents'},
-            {id: 'ma-nipun', emoji: '🎯', label: 'NIPUN & NEP 2020'},
+            {id: 'ma-index', emoji: '📑', label: 'Contents'},
+            {id: 'ma-nipun', emoji: '🎯', label: 'NIPUN & NEP'},
+            {id: 'ma-mindmap', emoji: '🧠', label: 'Mind Map'},
           ].map((item) => (
             <button
               key={item.id}
