@@ -24,6 +24,7 @@ export interface FrontMatterSection {
   indexRows?: FrontMatterIndexRow[];
   indexNote?: string;
   groupedBullets?: {group: string; items: string[]}[];
+  gallery?: {image: string; caption?: string}[];
 }
 
 export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
@@ -431,6 +432,256 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
           'గేయాలను అభినయంతో పాడగలగాలి.',
           'చిత్రాలు గీసి, రంగులు వేసి పదాలు రాయగలగాలి.',
           'సూచనలకు తగిన విధంగా అభినయం చేయగలగాలి.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'padyalu',
+    label: 'పద్యరత్నాలు',
+    emoji: '🎶',
+    title: 'పద్యరత్నాలు (పద్యం పాడుదాం)',
+    subtitle: 'తెలుగు లోగిలి – 1 · పుటలు 53–54 · నైతిక విలువలు',
+    speakLang: 'te-IN',
+    verses: [
+      {
+        title: '1. అమ్మ నాన్న',
+        lang: 'te-IN',
+        lines: [
+          'అమ్మ అనెడి పిలుపు అమృతము వలెనుండు',
+          'నాన్న యనెడి పిలుపు వెన్న సమము',
+          'అమ్మ నాన్న పిలుపు లాప్యాయతల్ పెంచు',
+          'తెలిసి మెలగ మేలు తెలుగు బాల.',
+        ],
+      },
+      {
+        title: '2. చెట్టు నీడ',
+        lang: 'te-IN',
+        lines: [
+          'చెట్టు నీడనిచ్చి సేదదీర్చుచునుండు',
+          'ఫలములిచ్చి చెట్టు బలము పెంచు',
+          'చెట్లు పెంచినపుడు చిక్కులు దీరురా',
+          'తెలిసి మెలగ మేలు తెలుగు బాల.',
+        ],
+      },
+      {
+        title: '3. అక్క, బావ, మామ',
+        lang: 'te-IN',
+        lines: [
+          'అక్క, బావ, మామ అన్నయను పిలుపు',
+          'ప్రేమ రసము నింపు పెల్లుగాను',
+          'తల్లిబాసమనల తనియింపచేయును',
+          'తెలిసి మెలగ మేలు తెలుగు బాల.',
+        ],
+      },
+      {
+        title: '4. చదువు మీద శ్రద్ధ',
+        lang: 'te-IN',
+        lines: [
+          'చదువు మీద శ్రద్ధ చక్కగా చూపింప',
+          'మేధ పెరుగుచుండు మేటిగాను',
+          'చదువు కీర్తినిచ్చు సౌభాగ్యమొసగును',
+          'తెలిసి మెలగ మేలు తెలుగు బాల.',
+        ],
+      },
+    ],
+    gallery: [
+      {image: '/images/textbook/telugu/back/poem_parents.jpg', caption: 'అమ్మ నాన్న (పుట 53)'},
+      {image: '/images/textbook/telugu/back/poem_tree.jpg', caption: 'చెట్టు నీడనిచ్చి (పుట 53)'},
+      {image: '/images/textbook/telugu/back/poem_family.jpg', caption: 'అక్క, బావ, మామ (పుట 54)'},
+      {image: '/images/textbook/telugu/back/poem_study.jpg', caption: 'చదువు మీద శ్రద్ధ (పుట 54)'},
+    ],
+  },
+  {
+    id: 'sookthulu',
+    label: 'సూక్తులు & అంకెలు',
+    emoji: '🌟',
+    title: 'సూక్తులు · తెలుగు అంకెలు (11–20)',
+    subtitle: 'తెలుగు లోగిలి – 1 · పుట 55',
+    speakLang: 'te-IN',
+    groupedBullets: [
+      {
+        group: 'సూక్తులు (12 నైతిక వాక్యాలు)',
+        items: [
+          '❖ అమ్మ మాట అమృతపు మూట.',
+          '❖ సమయాన్ని పాటిస్తే విజయం నీదే.',
+          '❖ విద్య మనిషి నుంచి వేరు చేయలేని సంపద.',
+          '❖ వినయం విద్యార్థికి అపూర్వమైన ఆభరణం.',
+          '❖ పట్టుదల ఉంటే దేనినైనా సాధించవచ్చు.',
+          '❖ వాయిదా వేయడం అంటే విజయాన్ని రేపటికి నెట్టి వేయడమే.',
+          '❖ నీ శ్రమే నిన్ను అదృష్టవంతుడిని చేస్తుంది.',
+          '❖ సహాయం పొందినప్పుడు ధన్యవాదాలు తప్పక చెప్పాలి.',
+          '❖ శ్రద్ధగా చదువుదాం – విజ్ఞానాన్ని పెంచుకుందాం.',
+          '❖ చేయి చేయి కలుపుదాం – చదువులో ముందుకు సాగుదాం.',
+          '❖ ప్రకృతిని ప్రేమిద్దాం – పచ్చదనాన్ని పెంచుదాం.',
+          '❖ మంచి విద్యార్థి – దేశానికి మంచి పౌరుడు కాగలడు.',
+        ],
+      },
+      {
+        group: 'తెలుగు అంకెలను నేర్చుకుందాం (11–20)',
+        items: [
+          '11 — ౧౧ · 12 — ౧౨ · 13 — ౧౩ · 14 — ౧౪ · 15 — ౧౫',
+          '16 — ౧౬ · 17 — ౧౭ · 18 — ౧౮ · 19 — ౧౯ · 20 — ౨౦',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'gunintalu',
+    label: 'గుణింతాల పట్టిక',
+    emoji: '🔤',
+    title: 'గుణింతాల పట్టికలు (క – ఱ)',
+    subtitle: 'తెలుగు లోగిలి – 1 · పుటలు 56–57',
+    paragraphs: [
+      'అ ఆ ఇ ఈ ఉ ఊ ఋ ౠ ఎ ఏ ఐ ఒ ఓ ఔ అం అః — గుర్తులు: ✓ ా ి ీ ు ూ ృ ౄ ె ే ై ొ ో ౌ ం ః',
+      'ఈ రెండు పట్టికలను గట్టిగా పలికి, ప్రతి హల్లుతో గుణింతాలు సాధన చేయండి.',
+    ],
+    gallery: [
+      {image: '/images/textbook/telugu/back/gunintalu_1.jpg', caption: 'గుణింతాలు: క – ధ (పుట 56)'},
+      {image: '/images/textbook/telugu/back/gunintalu_2.jpg', caption: 'గుణింతాలు: న – ఱ (పుట 57)'},
+    ],
+  },
+  {
+    id: 'mindmap-te',
+    label: 'భావనాపటం',
+    emoji: '🧠',
+    title: 'భావనాపటం — 1వ తరగతి తెలుగు సమగ్ర సమీక్ష',
+    subtitle: 'తెలుగు లోగిలి – 1 · పుట 58',
+    image: '/images/textbook/telugu/back/mindmap_telugu.jpg',
+    groupedBullets: [
+      {
+        group: '1. మౌఖిక భాష – వినే నైపుణ్యం',
+        items: [
+          'సరళమైన పాటలు, గేయాలు (రైమ్స్), చిన్న కథలను ఆసక్తితో వినగలరు.',
+          'ఒకటి – రెండు మౌఖిక సూచనలను అనుసరించగలరు.',
+          'పరిచయమైన పదాలతో అర్థవంతమైన సంభాషణ.',
+          'తమ ప్రాథమిక అవసరాలు, భావాలు, అనుభవాలను మౌఖికంగా వ్యక్తపరచగలరు.',
+        ],
+      },
+      {
+        group: '2. సృజనాత్మకత వ్యక్తీకరణ (పాటలు, గేయాలు, కళలు)',
+        items: [
+          'పాటలు, గేయాలు, పద్యాలను ఆస్వాదించి అభినందించగలరు.',
+          'తెలిసిన పదాలతో సరళమైన పాటలు/గేయాలను సృష్టించగలరు.',
+          'చిత్రలేఖనం, రంగులద్దడం, పాత్రధారణ (రోల్ ప్లే) ద్వారా భావాలను వ్యక్తపరచగలరు.',
+        ],
+      },
+      {
+        group: '3. పఠనా సంసిద్ధత',
+        items: [
+          'అక్షరమాలలో అక్షరాలను గుర్తించగలరు.',
+          'పుస్తకం అంటే ఏమిటి? ముద్రణ దిశ (ఎడమ నుండి కుడి వైపుకు చదవడం), పదాల మధ్య ఖాళీ అర్థం చేసుకుంటారు.',
+          'ధ్వనుల మీద అవగాహన, ధ్వనులను గుర్తించడం, ధ్వనులను కలిపి సరళమైన పదాలు చదవడం.',
+        ],
+      },
+      {
+        group: '4. ప్రారంభ పఠనం',
+        items: [
+          'సరళమైన పదాలు మరియు చిన్న వాక్యాలను చదవగలరు.',
+          'క్రమంగా ఆత్మవిశ్వాసంతో ధారాళంగా చదవగలరు.',
+          'చిన్న కథలోని పాత్రలను గుర్తించగలరు.',
+        ],
+      },
+      {
+        group: '5. ప్రారంభ రచనా నైపుణ్యం',
+        items: [
+          'అక్షరాలు/అక్షరమాల సరిగ్గా రాయగలరు. పరిచయమైన పదాలు మరియు చిన్న వాక్యాలు రాయగలరు.',
+          'భావాన్ని వ్యక్తపరిచేందుకు చిత్రాలు గీసి వాటికి పేర్లు (లేబుల్స్) పెట్టగలరు.',
+        ],
+      },
+      {
+        group: '6. భాష పట్ల దృక్పథం',
+        items: [
+          'పుస్తకాలు మరియు ముద్రిత పదాల పట్ల ఆసక్తి చూపుతారు.',
+          'కథలు, పాటలు వినడాన్ని ఆనందంగా భావిస్తారు.',
+          'స్వతంత్రంగా చదవడానికి ప్రయత్నిస్తారు.',
+          'రోజువారీ సంభాషణలకు సరిపడే పదజాలాన్ని ఉపయోగించగలరు.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'en-index',
+    label: 'Blossoms Index',
+    emoji: '📑',
+    title: 'Blossoms-1 English Reader — Semester 2 Contents',
+    subtitle: 'Pages 59–128 · Tap TB or WB to open any unit',
+    speakLang: 'en-IN',
+    indexRows: [
+      {sno: '3.1', title: 'Numbers', focus: 'Unit 3: Numbers and Colours', month: 'November', page: '63–73', lessonId: 'en-u3-1'},
+      {sno: '3.2', title: 'Colours', focus: 'Unit 3: Numbers and Colours', month: 'November', page: '74–81', lessonId: 'en-u3-2'},
+      {sno: '4.1', title: 'Fruits', focus: 'Unit 4: Healthy Eating', month: 'December', page: '82–88', lessonId: 'en-u4-1'},
+      {sno: '4.2', title: 'Vegetables', focus: 'Unit 4: Healthy Eating', month: 'December', page: '89–94', lessonId: 'en-u4-2'},
+      {sno: '5.1', title: 'Animals Around Us', focus: 'Unit 5: My Surroundings', month: 'December', page: '95–101', lessonId: 'en-u5-1'},
+      {sno: '5.2', title: 'Birds', focus: 'Unit 5: My Surroundings', month: 'January', page: '102–109', lessonId: 'en-u5-2'},
+      {sno: '6.1', title: 'Days of the Week', focus: 'Unit 6: Calendar', month: 'February', page: '110–117', lessonId: 'en-u6-1'},
+      {sno: '6.2', title: 'Seasons and Months', focus: 'Unit 6: Calendar', month: 'February', page: '118–127', lessonId: 'en-u6-2'},
+      {sno: '◆', title: 'Revision & Mind Map', focus: 'Mar & Apr', page: '128'},
+    ],
+    indexNote: 'Teacher Corner (V2H9E4) · Student Corner (A6C7S3) — Units are linked interactively as each part is added.',
+  },
+  {
+    id: 'en-nipun',
+    label: 'English NIPUN & NEP',
+    emoji: '🎯',
+    title: 'English NIPUN Lakshyas · NEP-2020 · Five Domains',
+    subtitle: 'Blossoms-1 English Reader · Pages 60–62',
+    speakLang: 'en-IN',
+    paragraphs: [
+      'This Grade 1 Language textbook has been developed in alignment with the vision of the National Education Policy (NEP) 2020, NCF-FS 2022, and the NIPUN Bharat Mission, adopting a child-centred, joyful, and activity-based approach through play, stories, conversations, songs, pictures, and real-life experiences.',
+    ],
+    groupedBullets: [
+      {
+        group: 'Oral Language (Class 1 English NIPUN Lakshyas)',
+        items: [
+          'Talks to friends and teachers.',
+          'Recites rhymes/poems, songs with understanding and action.',
+          'Converses and asks questions with friends and class teacher about her needs, familiar persons and surroundings.',
+          'Talks about the print available in the classroom, school premises and surroundings.',
+        ],
+      },
+      {
+        group: 'Reading',
+        items: [
+          'Looks at books and attempts reading the story with the help of pictures.',
+          'Begins to point out and recognize some familiar repeated/rhyming words.',
+          'Recognises and corresponding sounds.',
+          'Reads simple words comprising of at least 2 to 3 alphabets.',
+          'Participates during read aloud/story telling session in an active way and answers questions; acts out familiar story with props and puppets.',
+        ],
+      },
+      {
+        group: 'Writing',
+        items: [
+          'Uses sound symbol correspondence to read textbook words.',
+          'Begins to form words with recognizable letters.',
+          'Scribbles/draws and paints for self-expression.',
+          'Uses a pencil and holds it properly to form recognizable letters.',
+          'Recognizes and writes his/her own name.',
+        ],
+      },
+      {
+        group: 'CG-9 & CG-11 Competencies (Blossoms-1)',
+        items: [
+          'C-9.1 Listens to and appreciates simple songs, rhymes, and poems.',
+          'C-9.2 Creates simple songs and poems on their own.',
+          'C-9.3 Converses fluently and can hold a meaningful conversation.',
+          'C-9.4 Understands oral instructions for a complex task and gives clear oral instructions.',
+          'C-9.5 Comprehends narrated/read-out stories and identifies characters, storyline and author message.',
+          'C-9.6 Narrates short stories with clear plot and characters.',
+          'C-9.7 Knows and uses enough words to carry out day-to-day interactions effectively.',
+          'C-11.1 Develops phonological awareness; blends and segments phonemes/syllables into words.',
+          'C-11.2 Recognises most frequently occurring letters (forms of akshara) and reads/writes simple words and sentences.',
+        ],
+      },
+      {
+        group: 'Holistic Development of Children — Five Domains (Page 62)',
+        items: [
+          '1. Physical Development: Cutting, pasting, colouring, drawing, collage, tracing letters, jumping, running, balance.',
+          '2. Socio-Emotional and Ethical Development: Group collage, role play based on stories, talking about family, friends and feelings.',
+          '3. Cognitive Development: Observing pictures and answering questions, matching words with pictures, identifying objects on a nature walk.',
+          '4. Language and Literacy Development: Story listening and retelling, reading simple words and sentences, singing rhymes and songs.',
+          '5. Aesthetic and Cultural Development: Drawing and colouring, nature walk identifying colours, creative collage using natural materials.',
         ],
       },
     ],

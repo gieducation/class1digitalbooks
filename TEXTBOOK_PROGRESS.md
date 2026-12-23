@@ -1,20 +1,14 @@
 # Digital Mana Badi — Class 1 Sem 2 Textbook Rollout Tracker
 
-## Status (After Part 3)
+## Status (After Part 5)
 - **Front Matter (Part 1, PDF pp. 1–12):** COMPLETE (`src/data/frontMatter.ts`)
-  - Cover spread, subject overview table, clickable Telugu Index, Constitution Preamble/Duties/RTE 2009, Maa Telugu Talli, Telugu & English Vande Mataram / Anthem / Pledge, NEP-2020 & Gandhi's Talisman, 5 Holistic Domains, NIPUN Lakshyas, CG 9/10/12, Competencies.
-- **Telugu Lesson 9 (`te-l09` — ఆట, pp. 1–5):** COMPLETE (`src/data/telugu/lesson09.tb.ts`)
-- **Telugu Lesson 10 (`te-l10` — జడ – దండ, pp. 6–10):** COMPLETE (`src/data/telugu/lesson10.tb.ts`)
-- **Telugu Lesson 11 (`te-l11` — ఇల్లు – ఈగ, pp. 11–15):** COMPLETE (`src/data/telugu/lesson11.tb.ts`)
-- **Telugu Lesson 12 (`te-l12` — ఎలుకమ్మ, pp. 16–20):** COMPLETE (`src/data/telugu/lesson12.tb.ts`)
-- **Telugu Lesson 13 (`te-l13` — అమ్మ ఒడి, pp. 21–25):** COMPLETE (`src/data/telugu/lesson13.tb.ts`)
-- **Telugu Lesson 14 (`te-l14` — మేఘం – ఛత్రం, pp. 26–30):** COMPLETE (`src/data/telugu/lesson14.tb.ts`)
-- **Telugu Lesson 15 (`te-l15` — పాఠశాల పండుగ, pp. 31–35):** COMPLETE (`src/data/telugu/lesson15.tb.ts`)
-- **Telugu Lesson 16 (`te-l16` — శుభదాయిని, pp. 36–40):** COMPLETE (`src/data/telugu/lesson16.tb.ts`)
-- **Telugu Lesson 17 (`te-l17` — గలగల మాటలు, pp. 41–46):** COMPLETE (`src/data/telugu/lesson17.tb.ts`)
-- **Telugu Lesson 18 (`te-l18` — గుణింతాలం, pp. 47–48 / 52):** PARTIAL (`src/data/telugu/lesson18.tb.ts`)
-  - **Next part needed:** **Part 4** to finish Lesson 18 (pp. 49–52) and add Telugu back matter (`పద్యరత్నాలు`, `సూక్తులు`, `గుణింతాల పట్టికలు`, `భావనాపటం`, pp. 53–58), then continue into English Blossoms.
-- **Remaining:** Parts 4–15 (end of Telugu, English Blossoms, Maths Magic).
+- **Telugu లోగిలి – 1 (Lessons 9–18 + Back Matter, pp. 1–58):** **100% COMPLETE!**
+- **English – Blossoms – 1 Front Matter (pp. 59–62):** COMPLETE (`src/data/frontMatter.ts`: `en-index`, `en-nipun`)
+- **English Unit 3.1 (`en-u3-1` — Numbers, pp. 63–73):** **COMPLETE** (`src/data/english/u3_1_numbers.tb.ts`)
+- **English Unit 3.2 (`en-u3-2` — Colours, pp. 74–81):** **COMPLETE** (`src/data/english/u3_2_colours.tb.ts`)
+- **English Unit 4.1 (`en-u4-1` — Fruits, pp. 82–88):** **COMPLETE** (`src/data/english/u4_1_fruits.tb.ts`)
+- **Next part needed:** **Part 6** starting at English Unit 4.2 Vegetables (pp. 89–94), Unit 5.1 Animals Around Us (pp. 95–101), Unit 5.2 Birds (pp. 102–109).
+- **Remaining:** Parts 6–15 (rest of English Blossoms, Maths Magic).
 
 ## Rules for Every New Part
 1. Process **1 PDF (20 pages)** at a time so zero lines, rhymes, stories, questions, or images are missed.
@@ -26,5 +20,5 @@
 7. Run `compile_applet` + `lint_applet` before finishing each part.
 
 ## How to Resume After Break
-Open this same project (or pull from `gieducation/class1workbook`), attach **Part 4**, and send:
-> "Read TEXTBOOK_PROGRESS.md and continue with Part 4 (finish Lesson 18 first, follow the same modular flow, update TEXTBOOK_PROGRESS.md, delete the raw PDF after cropping)."
+Open this same project (or pull from `gieducation/class1workbook`), attach **Part 6**, and send:
+> "Read TEXTBOOK_PROGRESS.md and continue with Part 6 (follow the same modular flow, update TEXTBOOK_PROGRESS.md, delete the raw PDF after cropping)."

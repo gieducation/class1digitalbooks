@@ -185,6 +185,29 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
           </div>
         )}
 
+        {current.gallery && (
+          <div className="space-y-3">
+            {current.gallery.map((g, gi) => (
+              <figure
+                key={gi}
+                className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-[#fffdf7] p-2 space-y-1.5"
+              >
+                <img
+                  src={assetUrl(g.image)}
+                  alt={g.caption ?? current.title}
+                  referrerPolicy="no-referrer"
+                  className="mx-auto w-full object-contain rounded-xl"
+                />
+                {g.caption && (
+                  <figcaption className="text-center text-xs font-extrabold text-[#1b7a45] pb-1">
+                    {g.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        )}
+
         {current.paragraphs && (
           <div className="space-y-2.5 text-sm leading-relaxed text-[#253f35]">
             {current.paragraphs.map((p, idx) => (

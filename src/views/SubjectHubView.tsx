@@ -130,7 +130,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </button>
       </div>
 
-      {/* Telugu Front Matter quick buttons */}
+      {/* Telugu Front & Back Matter quick buttons */}
       {subject === 'telugu' && onOpenFrontMatter && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
@@ -138,6 +138,10 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             {id: 'index', emoji: '🗂️', label: 'విషయసూచిక'},
             {id: 'telugu-talli', emoji: '🪔', label: 'మా తెలుగు తల్లి'},
             {id: 'songs', emoji: '🇮🇳', label: 'గీతాలు, ప్రతిజ్ఞ'},
+            {id: 'padyalu', emoji: '🎶', label: 'పద్యరత్నాలు'},
+            {id: 'sookthulu', emoji: '🌟', label: 'సూక్తులు & అంకెలు'},
+            {id: 'gunintalu', emoji: '🔤', label: 'గుణింతాల పట్టిక'},
+            {id: 'mindmap-te', emoji: '🧠', label: 'భావనాపటం'},
           ].map((item) => (
             <button
               key={item.id}
@@ -147,6 +151,26 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             >
               <span className="text-lg">{item.emoji}</span>
               <span className="leading-tight whitespace-nowrap">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* English Blossoms Front Matter quick buttons */}
+      {subject === 'english' && onOpenFrontMatter && (
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            {id: 'en-index', emoji: '📑', label: 'Blossoms Contents'},
+            {id: 'en-nipun', emoji: '🎯', label: 'NIPUN & NEP 2020'},
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onOpenFrontMatter(item.id)}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#b9d7f5] bg-white px-3 py-2.5 text-xs font-extrabold text-[#1d5a99] hover:bg-[#e7f2fc] transition cursor-pointer"
+            >
+              <span className="text-base">{item.emoji}</span>
+              <span className="whitespace-nowrap">{item.label}</span>
             </button>
           ))}
         </div>
