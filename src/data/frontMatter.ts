@@ -686,4 +686,65 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       },
     ],
   },
+  {
+    id: 'en-mindmap',
+    label: 'Language Mind Map',
+    emoji: '🧠',
+    title: 'Mind Map — Language Development (Page 128)',
+    subtitle: 'Blossoms-1 English Reader · Complete Summary of All 6 Areas',
+    image: '/images/textbook/english/back/en_mindmap.jpg',
+    speakLang: 'en-IN',
+    groupedBullets: [
+      {
+        group: '1. Oral Language & Listening',
+        items: [
+          'Listening to songs, rhymes, short stories',
+          'Following simple 1–2 step instructions',
+          'Talking using familiar words',
+          'Expressing needs, feelings, experiences',
+        ],
+      },
+      {
+        group: '2. Foundational Reading Readiness',
+        items: [
+          'Recognising letters / aksharas',
+          'Understanding: what a book is, direction of print, space between words',
+          'Phonological awareness: identifying sounds, blending sounds into words',
+        ],
+      },
+      {
+        group: '3. Early Writing',
+        items: [
+          'Writing letters / aksharas correctly',
+          'Writing familiar words and sentences',
+          'Drawing and labeling pictures',
+        ],
+      },
+      {
+        group: '4. Creative Expression (Songs, Rhymes, Art)',
+        items: [
+          'Enjoying songs, rhymes, poems',
+          'Making simple songs / rhymes',
+          'Expressing feelings through: Drawing, Colouring, Actions, Role-play',
+        ],
+      },
+      {
+        group: '5. Early Reading',
+        items: [
+          'Reading simple words',
+          'Reading short sentences',
+          'Reading aloud with confidence',
+          'Identifying characters in short stories',
+        ],
+      },
+      {
+        group: '6. Attitude towards Language',
+        items: [
+          'Interest in books and print',
+          'Enjoying stories and rhymes',
+          'Trying to read independently',
+        ],
+      },
+    ],
+  },
 ];

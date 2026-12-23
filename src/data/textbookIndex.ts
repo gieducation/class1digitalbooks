@@ -12,10 +12,15 @@ import {lesson18Tb} from './telugu/lesson18.tb';
 import {enU3_1NumbersTb} from './english/u3_1_numbers.tb';
 import {enU3_2ColoursTb} from './english/u3_2_colours.tb';
 import {enU4_1FruitsTb} from './english/u4_1_fruits.tb';
+import {enU4_2VegetablesTb} from './english/u4_2_vegetables.tb';
+import {enU5_1AnimalsTb} from './english/u5_1_animals.tb';
+import {enU5_2BirdsTb} from './english/u5_2_birds.tb';
+import {enU6_1DaysTb} from './english/u6_1_days.tb';
+import {enU6_2SeasonsTb} from './english/u6_2_seasons.tb';
 
 /**
  * Central registry linking each Workbook lesson ID to its interactive Textbook module.
- * As new parts (Part 6 – Part 15) are added, simply import and register them here.
+ * As new parts (Part 8 – Part 15: Maths Magic) are added, simply import and register them here.
  */
 export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [lesson09Tb.id]: lesson09Tb,
@@ -31,6 +36,11 @@ export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [enU3_1NumbersTb.id]: enU3_1NumbersTb,
   [enU3_2ColoursTb.id]: enU3_2ColoursTb,
   [enU4_1FruitsTb.id]: enU4_1FruitsTb,
+  [enU4_2VegetablesTb.id]: enU4_2VegetablesTb,
+  [enU5_1AnimalsTb.id]: enU5_1AnimalsTb,
+  [enU5_2BirdsTb.id]: enU5_2BirdsTb,
+  [enU6_1DaysTb.id]: enU6_1DaysTb,
+  [enU6_2SeasonsTb.id]: enU6_2SeasonsTb,
 };
 
 export function getTextbookLesson(lessonId: string): TextbookLesson | undefined {

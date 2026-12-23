@@ -156,18 +156,19 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       )}
 
-      {/* English Blossoms Front Matter quick buttons */}
+      {/* English Blossoms Front & Back Matter quick buttons */}
       {subject === 'english' && onOpenFrontMatter && (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {[
-            {id: 'en-index', emoji: '📑', label: 'Blossoms Contents'},
-            {id: 'en-nipun', emoji: '🎯', label: 'NIPUN & NEP 2020'},
+            {id: 'en-index', emoji: '📑', label: 'Contents'},
+            {id: 'en-nipun', emoji: '🎯', label: 'NIPUN & NEP'},
+            {id: 'en-mindmap', emoji: '🧠', label: 'Mind Map'},
           ].map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => onOpenFrontMatter(item.id)}
-              className="flex items-center justify-center gap-2 rounded-2xl border border-[#b9d7f5] bg-white px-3 py-2.5 text-xs font-extrabold text-[#1d5a99] hover:bg-[#e7f2fc] transition cursor-pointer"
+              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl border border-[#b9d7f5] bg-white px-2 py-2.5 text-[11px] sm:text-xs font-extrabold text-[#1d5a99] hover:bg-[#e7f2fc] transition cursor-pointer"
             >
               <span className="text-base">{item.emoji}</span>
               <span className="whitespace-nowrap">{item.label}</span>
