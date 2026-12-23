@@ -17,4 +17,11 @@ export const BRAND = {
   suriImg: assetUrl('/assets/aistudio/WhatsApp_Image_2026-12-22_at_9.09.55_PM_d137e06a.jpeg'),
   subbuImg: assetUrl('/assets/aistudio/WhatsApp_Image_2026-12-22_at_9.10.13_PM_bf195398.jpeg'),
   suriSubbuImg: assetUrl('/assets/aistudio/WhatsApp_Image_2026-12-22_at_9.06.45_PM_90436b40.jpeg'),
+  social: {
+    whatsapp: 'https://api.whatsapp.com/send/?phone=919666766688',
+    youtube: 'https://youtube.com/@srinivasarajuvegesna-i1k?si=tZVzZlPjnANCrjFt',
+    website: 'https://daggulurumppschoolno1.pages.dev/',
+    instagram: '',
+    facebook: '',
+  },
 } as const;

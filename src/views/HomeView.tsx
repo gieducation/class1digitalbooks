@@ -1,7 +1,48 @@
-import React from 'react';
+import {Volume2} from 'lucide-react';
+import React, {useEffect, useRef, useState} from 'react';
 import {SpeakButton} from '../components/SpeakButton';
+import {getTodayQuotePair} from '../data/dailyQuotes';
+import {speakText} from '../lib/audio';
 import {BRAND} from '../lib/brand';
 import type {SubjectId} from '../types/curriculum';
+
+const SocialTile: React.FC<{
+  href: string;
+  label: string;
+  hoverClass: string;
+  children: React.ReactNode;
+}> = ({href, label, hoverClass, children}) => {
+  const baseClass =
+    'flex h-11 w-11 items-center justify-center rounded-xl border border-[#e3efe7] bg-white shadow-[0_2px_6px_rgba(23,48,43,0.06)] transition';
+
+  if (!href) {
+    return (
+      <button
+        type="button"
+        disabled
+        aria-disabled="true"
+        aria-label={`${label} (త్వరలో)`}
+        title="త్వరలో (Coming soon)"
+        className={`${baseClass} opacity-55 cursor-not-allowed`}
+      >
+        {children}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
+      className={`${baseClass} hover:scale-105 active:scale-95 ${hoverClass}`}
+    >
+      {children}
+    </a>
+  );
+};
 
 interface HomeViewProps {
   totalCompleted: number;
@@ -21,6 +62,29 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenMisconceptions,
 }) => {
   const overallPct = totalSteps > 0 ? Math.round((totalCompleted / totalSteps) * 100) : 0;
+  const {sukthi, manchiMaata} = getTodayQuotePair();
+  const [activeDaily, setActiveDaily] = useState<'sukthi' | 'manchi' | null>(null);
+  const activeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (activeTimerRef.current !== null) {
+        window.clearTimeout(activeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handlePlayDaily = (kind: 'sukthi' | 'manchi', speechText: string) => {
+    setActiveDaily(kind);
+    speakText(speechText, 'te-IN');
+    if (activeTimerRef.current !== null) {
+      window.clearTimeout(activeTimerRef.current);
+    }
+    activeTimerRef.current = window.setTimeout(() => {
+      setActiveDaily(null);
+      activeTimerRef.current = null;
+    }, 2200);
+  };
 
   return (
     <div className="space-y-4">
@@ -46,12 +110,93 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
+        {/* Social Media Ribbon */}
+        <div className="px-3 pt-3">
+          <div className="rounded-2xl border border-[#d8ece0] bg-white px-3 py-2.5 shadow-[0_2px_10px_rgba(27,122,69,0.06)]">
+            <p className="mb-2 text-center text-xs sm:text-sm font-extrabold text-[#17302b]">
+              మన స్కూల్‌తో అనుసంధానం అవ్వండి
+            </p>
+            <div className="flex items-center justify-around gap-2">
+              <SocialTile
+                href={BRAND.social.whatsapp}
+                label="WhatsApp"
+                hoverClass="hover:border-[#25D366]/60"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                  <path
+                    fill="#25D366"
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.55 0 8.24 3.7 8.24 8.24 0 4.54-3.69 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"
+                  />
+                </svg>
+              </SocialTile>
+
+              <SocialTile
+                href={BRAND.social.youtube}
+                label="YouTube"
+                hoverClass="hover:border-[#FF0000]/60"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                  <path
+                    fill="#FF0000"
+                    d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.78C18.25 5 12 5 12 5s-6.25 0-7.81.41A2.51 2.51 0 0 0 2.42 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.51 2.51 0 0 0 1.77 1.78C5.75 19 12 19 12 19s6.25 0 7.81-.41a2.51 2.51 0 0 0 1.77-1.78A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81Z"
+                  />
+                  <path fill="#FFFFFF" d="m10 15.15 5.2-3.15L10 8.85v6.3Z" />
+                </svg>
+              </SocialTile>
+
+              <SocialTile
+                href={BRAND.social.website}
+                label="School Website"
+                hoverClass="hover:border-[#1d72f3]/60"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#1d72f3" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M2.5 12h19" />
+                  <path d="M12 2.5c2.7 2.8 4.1 6 4.1 9.5s-1.4 6.7-4.1 9.5c-2.7-2.8-4.1-6-4.1-9.5s1.4-6.7 4.1-9.5Z" />
+                </svg>
+              </SocialTile>
+
+              <SocialTile
+                href={BRAND.social.instagram}
+                label="Instagram"
+                hoverClass="hover:border-[#E1306C]/60"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ig-grad-ribbon" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#FCAF45" />
+                      <stop offset="50%" stopColor="#E1306C" />
+                      <stop offset="100%" stopColor="#833AB4" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#ig-grad-ribbon)" strokeWidth="2.1" />
+                  <circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#ig-grad-ribbon)" strokeWidth="2.1" />
+                  <circle cx="17.2" cy="6.8" r="1.2" fill="#E1306C" />
+                </svg>
+              </SocialTile>
+
+              <SocialTile
+                href={BRAND.social.facebook}
+                label="Facebook"
+                hoverClass="hover:border-[#1877F2]/60"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                  <path
+                    fill="#1877F2"
+                    d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.87.24-1.46 1.49-1.46h1.59V4.45c-.27-.04-1.22-.12-2.32-.12-2.3 0-3.87 1.4-3.87 3.98v2.19H7.8v3h2.59V21h3.11Z"
+                  />
+                </svg>
+              </SocialTile>
+            </div>
+          </div>
+        </div>
+
         {/* Headmaster Card */}
-        <div className="flex items-center gap-3.5 bg-[#f6fbf7] px-4 py-3.5 border-t border-[#d8ece0]">
+        <div className="flex items-center gap-3.5 bg-[#f6fbf7] px-4 py-3.5 mt-2 border-t border-[#d8ece0]">
           <img
             src={BRAND.headmasterImg}
             alt={BRAND.headmasterName}
-            className="h-16 w-16 shrink-0 rounded-2xl border-2 border-[#1b7a45] object-cover object-top shadow-sm bg-white"
+            className="h-16 w-16 shrink-0 rounded-full border-2 border-[#1b7a45] object-cover object-top shadow-sm bg-white"
           />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#1b7a45]">
@@ -72,48 +217,145 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* Suri & Subbu Welcome Mascots */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="flex items-center gap-3 rounded-[22px] border-2 border-[#cbe4d4] bg-white p-3.5 shadow-[0_3px_12px_rgba(27,122,69,0.08)]">
-          <img
-            src={BRAND.suriImg}
-            alt="సూరి (Suri)"
-            className="h-20 w-20 shrink-0 rounded-2xl bg-[#f1faf4] object-contain object-top border border-[#d7ebe0]"
-          />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-extrabold text-[#1b7a45]">సూరి (Suri)</span>
+      {/* Suri & Subbu Welcome Mascots with Speech Bubbles */}
+      <section className="pt-1">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 items-end px-1">
+          {/* Suri */}
+          <div className="flex flex-col items-center">
+            <div className="relative flex w-full max-w-[230px] items-center justify-between gap-1.5 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
+              <div className="min-w-0 flex-1 text-center leading-snug">
+                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
+                  స్వాగతం పిల్లలు
+                </p>
+                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
+                  నా పేరు సూరి
+                </p>
+              </div>
               <SpeakButton
-                text="హాయ్ ఫ్రెండ్స్! నేను సూరి. మన సెమిస్టర్ 2 తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు ఆడుతూ నేర్చుకుందాం!"
+                text="స్వాగతం పిల్లలు! నా పేరు సూరి. మన సెమిస్టర్ 2 తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు ఆడుతూ నేర్చుకుందాం!"
                 lang="te-IN"
                 size="sm"
               />
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-r-2 border-b-2 border-[#4ea86d] bg-white"
+              />
             </div>
-            <p className="mt-1 rounded-2xl rounded-tl-sm bg-[#e6f4ea] px-3 py-2 text-xs font-semibold leading-relaxed text-[#17302b]">
-              “హాయ్ ఫ్రెండ్స్! తెలుగు, ఇంగ్లీష్, గణితం ఆడుతూ నేర్చుకుందాం!”
-            </p>
+            <img
+              src={BRAND.suriImg}
+              alt="సూరి (Suri)"
+              className="mt-2 h-40 sm:h-48 w-auto mx-auto object-contain mix-blend-multiply select-none"
+            />
+          </div>
+
+          {/* Subbu */}
+          <div className="flex flex-col items-center pt-5 sm:pt-7">
+            <div className="relative flex w-full max-w-[230px] items-center justify-between gap-1.5 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
+              <div className="min-w-0 flex-1 text-center leading-snug">
+                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
+                  నమస్తే పిల్లలు
+                </p>
+                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
+                  నా పేరు సుబ్బు
+                </p>
+              </div>
+              <SpeakButton
+                text="నమస్తే పిల్లలు! నా పేరు సుబ్బు! ప్రతి పాఠంలో ఆటలు ఆడి బంగారు నక్షత్రాలు గెలుచుకోండి. ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది!"
+                lang="te-IN"
+                size="sm"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-r-2 border-b-2 border-[#4ea86d] bg-white"
+              />
+            </div>
+            <img
+              src={BRAND.subbuImg}
+              alt="సుబ్బు (Subbu)"
+              className="mt-2 h-40 sm:h-48 w-auto mx-auto object-contain mix-blend-multiply select-none"
+            />
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-[22px] border-2 border-[#cbe4d4] bg-white p-3.5 shadow-[0_3px_12px_rgba(27,122,69,0.08)]">
-          <img
-            src={BRAND.subbuImg}
-            alt="సుబ్బు (Subbu)"
-            className="h-20 w-20 shrink-0 rounded-2xl bg-[#fff8e4] object-contain object-top border border-[#f2e2b3]"
-          />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-extrabold text-[#1b7a45]">సుబ్బు (Subbu)</span>
-              <SpeakButton
-                text="నేను సుబ్బు! ప్రతి పాఠంలో ఆటలు ఆడి బంగారు నక్షత్రాలు గెలుచుకోండి. ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది!"
-                lang="te-IN"
-                size="sm"
-              />
+        {/* Daily Sukthi (Suri side) & Daily Manchi Maata (Subbu side) */}
+        <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() =>
+              handlePlayDaily(
+                'sukthi',
+                `ఈ రోజు సూక్తి. ${sukthi.quote} భావం: ${sukthi.meaning}`
+              )
+            }
+            aria-label={`ఈ రోజు సూక్తి వినండి: ${sukthi.quote}`}
+            className={`relative text-left rounded-2xl border-2 border-[#4ea86d] bg-gradient-to-br from-[#f1fcf4] via-white to-[#e9f8ee] p-3.5 shadow-[0_3px_10px_rgba(27,122,69,0.08)] transition active:scale-[0.98] cursor-pointer ${
+              activeDaily === 'sukthi' ? 'ring-2 ring-[#1b7a45]/40 border-[#1b7a45]' : 'hover:border-[#2d8e52]'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-l-2 border-t-2 border-[#4ea86d] bg-[#f1fcf4]"
+            />
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#dff3e6] px-2.5 py-0.5 text-xs font-extrabold text-[#166538]">
+                <span aria-hidden="true">✨</span>
+                <span>ఈ రోజు సూక్తి</span>
+              </span>
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00]">
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+              </span>
             </div>
-            <p className="mt-1 rounded-2xl rounded-tl-sm bg-[#fff5d6] px-3 py-2 text-xs font-semibold leading-relaxed text-[#4f3800]">
-              “ప్రతి ఆటలో నక్షత్రాలు గెలుద్దాం! ఆఫ్‌లైన్‌లోనూ పనిచేస్తుంది.”
+            <p className="text-sm sm:text-[15px] font-extrabold leading-snug text-[#143025]">
+              “{sukthi.quote}”
             </p>
-          </div>
+            <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#2f5440]">
+              <span className="font-extrabold text-[#166538]">భావం:</span> {sukthi.meaning}
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              handlePlayDaily(
+                'manchi',
+                `ఈ రోజు మంచి మాట. ${manchiMaata.quote} భావం: ${manchiMaata.meaning}`
+              )
+            }
+            aria-label={`ఈ రోజు మంచి మాట వినండి: ${manchiMaata.quote}`}
+            className={`relative text-left rounded-2xl border-2 border-[#e5b83b] bg-gradient-to-br from-[#fffaf0] via-white to-[#fff4d6] p-3.5 shadow-[0_3px_10px_rgba(181,128,12,0.1)] transition active:scale-[0.98] cursor-pointer ${
+              activeDaily === 'manchi' ? 'ring-2 ring-[#d99a0e]/40 border-[#c98b08]' : 'hover:border-[#d49f17]'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-l-2 border-t-2 border-[#e5b83b] bg-[#fffaf0]"
+            />
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#ffefc2] px-2.5 py-0.5 text-xs font-extrabold text-[#704b00]">
+                <span aria-hidden="true">🌟</span>
+                <span>ఈ రోజు మంచి మాట</span>
+              </span>
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00]">
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="text-sm sm:text-[15px] font-extrabold leading-snug text-[#3d2900]">
+              “{manchiMaata.quote}”
+            </p>
+            <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#5c4314]">
+              <span className="font-extrabold text-[#704b00]">భావం:</span> {manchiMaata.meaning}
+            </p>
+          </button>
+        </div>
+
+        {/* Welcome Message Banner */}
+        <div className="mt-2.5 rounded-2xl border border-[#cce7d6] bg-[#f4fcf6] px-4 py-3 text-center shadow-[0_2px_10px_rgba(27,122,69,0.06)]">
+          <span className="inline-block rounded-full bg-[#e4f5ea] px-3 py-0.5 text-[11px] font-extrabold text-[#1b7a45] mb-1.5">
+            ✨ 1వ తరగతి · సెమిస్టర్ 2 · డిజిటల్ మన బడి ✨
+          </span>
+          <p className="text-xs sm:text-sm font-bold leading-relaxed text-[#17302b]">
+            నమస్కారం పిల్లలూ! మన సూరి, సుబ్బుతో కలిసి ఈరోజు కొత్త విషయాలు నేర్చుకుందామా? మీ అభ్యసన ప్రయాణాన్ని ప్రారంభిద్దాం!
+          </p>
         </div>
       </section>
 
