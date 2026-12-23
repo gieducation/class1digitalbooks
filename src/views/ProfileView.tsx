@@ -1,8 +1,21 @@
-import {Camera, Check, Copy, Edit3, Home, MessageCircle, RotateCcw, Share2, ShieldCheck} from 'lucide-react';
+import {
+  Camera,
+  Check,
+  Copy,
+  Edit3,
+  Home,
+  IdCard,
+  MessageCircle,
+  RotateCcw,
+  Share2,
+  ShieldCheck,
+} from 'lucide-react';
 import React, {useEffect, useRef, useState} from 'react';
+import {IdCardPreviewModal} from '../components/profile/IdCardPreviewModal';
 import {COLOR_SWATCHES, ProfileEditorModal} from '../components/profile/ProfileEditorModal';
 import {useStudentProfile} from '../hooks/useStudentProfile';
 import {BRAND} from '../lib/brand';
+import {formatStudentDob} from '../lib/idCardCanvas';
 import type {SelfCheckLevel, SubjectId} from '../types/curriculum';
 
 interface ProfileViewProps {
@@ -25,34 +38,6 @@ const SUBJECT_LABEL = {
   english: '🔤 ఇంగ్లీష్',
   maths: '🔢 గణితం',
 } as const;
-
-const TELUGU_MONTHS = [
-  'జనవరి',
-  'ఫిబ్రవరి',
-  'మార్చి',
-  'ఏప్రిల్',
-  'మే',
-  'జూన్',
-  'జూలై',
-  'ఆగస్టు',
-  'సెప్టెంబర్',
-  'అక్టోబర్',
-  'నవంబర్',
-  'డిసెంబర్',
-] as const;
-
-function formatDob(isoDate: string): string {
-  if (!isoDate) return '';
-  const parts = isoDate.split('-');
-  if (parts.length !== 3) return isoDate;
-  const year = parts[0];
-  const monthIdx = parseInt(parts[1], 10) - 1;
-  const day = parseInt(parts[2], 10);
-  if (Number.isNaN(monthIdx) || Number.isNaN(day) || monthIdx < 0 || monthIdx > 11) {
-    return isoDate;
-  }
-  return `${day} ${TELUGU_MONTHS[monthIdx]} ${year}`;
-}
 
 const SHARE_MESSAGE =
   `డిజిటల్ మన బడి — 1వ తరగతి (సెమ్-2) 📚✨\n` +
@@ -95,6 +80,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 }) => {
   const [confirmReset, setConfirmReset] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [idCardOpen, setIdCardOpen] = useState(false);
   const [autoOpenPhoto, setAutoOpenPhoto] = useState(false);
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
@@ -154,7 +140,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       favouriteItems.length > 0 ||
       profile.dream,
   );
-  const formattedDob = formatDob(profile.dob);
+  const formattedDob = formatStudentDob(profile.dob);
 
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(SHARE_MESSAGE)}`;
 
@@ -386,6 +372,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 )}
               </div>
             )}
+
+            {/* Create Printable 9:16 School ID Card Button */}
+            <button
+              type="button"
+              onClick={() => setIdCardOpen(true)}
+              className="relative w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1b7a45] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_3px_0_#11522e] hover:bg-[#156337] active:scale-[0.98] transition cursor-pointer"
+            >
+              <IdCard className="h-4 w-4" />
+              <span>ఐడి కార్డ్ క్రియేట్ / డౌన్‌లోడ్ (9:16)</span>
+            </button>
           </div>
         )}
 
@@ -615,6 +611,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             setEditorOpen(false);
             onToast?.('మీ ప్రొఫైల్ సేవ్ అయింది! 🌟');
           }}
+        />
+      )}
+
+      {idCardOpen && (
+        <IdCardPreviewModal
+          profile={profile}
+          onClose={() => setIdCardOpen(false)}
+          onEdit={() => {
+            setIdCardOpen(false);
+            setAutoOpenPhoto(false);
+            setEditorOpen(true);
+          }}
+          onToast={onToast}
         />
       )}
     </div>
