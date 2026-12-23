@@ -1,8 +1,339 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import {OfflineIndicator} from './components/OfflineIndicator';
+import {PWAInstallButton} from './components/PWAInstallButton';
+import {SignatureFooter} from './components/brand/SignatureFooter';
+import {SplashScreen} from './components/brand/SplashScreen';
+import {ENGLISH_LESSONS, ENGLISH_MISCONCEPTIONS} from './data/english';
+import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
+import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
+import {playChime} from './lib/audio';
+import {BRAND} from './lib/brand';
+import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
+import {FrontMatterView} from './views/FrontMatterView';
+import {HomeView} from './views/HomeView';
+import {MisconceptionsView} from './views/MisconceptionsView';
+import {ProfileView} from './views/ProfileView';
+import {SubjectHubView} from './views/SubjectHubView';
+import {UnitPlayerView} from './views/UnitPlayerView';
+
+const STARS_KEY = 'dmb_class1_sem2_stars_v1';
+const LEVELS_KEY = 'dmb_class1_sem2_levels_v1';
+
+type TabId = 'home' | 'telugu' | 'english' | 'maths' | 'profile';
+type OverlayView =
+  | {kind: 'none'}
+  | {kind: 'front-matter'; sectionId: string}
+  | {kind: 'misconceptions'; filter: SubjectId | 'all'}
+  | {kind: 'lesson'; lesson: UnitLesson};
+
+function loadJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export default function App() {
-  return <div></div>;
+  const [showSplash, setShowSplash] = useState(true);
+  const [tab, setTab] = useState<TabId>('home');
+  const [overlay, setOverlay] = useState<OverlayView>({kind: 'none'});
+  const [completedMap, setCompletedMap] = useState<Record<string, boolean>>(() =>
+    loadJson<Record<string, boolean>>(STARS_KEY, {}),
+  );
+  const [levels, setLevels] = useState<Record<string, SelfCheckLevel>>(() =>
+    loadJson<Record<string, SelfCheckLevel>>(LEVELS_KEY, {}),
+  );
+  const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowSplash(false), 1850);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STARS_KEY, JSON.stringify(completedMap));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [completedMap]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LEVELS_KEY, JSON.stringify(levels));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [levels]);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === msg ? null : prev));
+    }, 2400);
+  }, []);
+
+  const allMisconceptions = useMemo(
+    () => [...TELUGU_MISCONCEPTIONS, ...ENGLISH_MISCONCEPTIONS, ...MATHS_MISCONCEPTIONS],
+    [],
+  );
+
+  const subjectStats = useMemo(() => {
+    const calc = (lessons: UnitLesson[]) => {
+      const total = lessons.reduce((sum, l) => sum + l.steps.length, 0);
+      const done = lessons.reduce(
+        (sum, l) => sum + l.steps.filter((s) => completedMap[`${l.id}:${s.id}`]).length,
+        0,
+      );
+      return {done, total, lessons: lessons.length};
+    };
+    return {
+      telugu: calc(TELUGU_LESSONS),
+      english: calc(ENGLISH_LESSONS),
+      maths: calc(MATHS_LESSONS),
+    };
+  }, [completedMap]);
+
+  const totalDone =
+    subjectStats.telugu.done + subjectStats.english.done + subjectStats.maths.done;
+  const totalSteps =
+    subjectStats.telugu.total + subjectStats.english.total + subjectStats.maths.total;
+
+  const handleMarkStepDone = useCallback((stepKey: string) => {
+    setCompletedMap((prev) => (prev[stepKey] ? prev : {...prev, [stepKey]: true}));
+  }, []);
+
+  const handleSetLevel = useCallback(
+    (lessonId: string, level: SelfCheckLevel) => {
+      setLevels((prev) => ({...prev, [lessonId]: level}));
+      playChime('tap');
+      showToast('స్వీయ మూల్యాంకనం సేవ్ అయింది! 🌟');
+    },
+    [showToast],
+  );
+
+  const handleResetAll = useCallback(() => {
+    setCompletedMap({});
+    setLevels({});
+    playChime('tap');
+    showToast('ప్రగతి మళ్ళీ మొదటి నుండి ప్రారంభమైంది.');
+  }, [showToast]);
+
+  const navigateTab = (next: TabId) => {
+    setTab(next);
+    setOverlay({kind: 'none'});
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    playChime('tap');
+  };
+
+  const openSubject = (subject: SubjectId) => {
+    setTab(subject);
+    setOverlay({kind: 'none'});
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    playChime('tap');
+  };
+
+  const openLesson = (lesson: UnitLesson) => {
+    setOverlay({kind: 'lesson', lesson});
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    playChime('tap');
+  };
+
+  const renderMain = () => {
+    if (overlay.kind === 'front-matter') {
+      return (
+        <FrontMatterView
+          initialSectionId={overlay.sectionId}
+          onBack={() => setOverlay({kind: 'none'})}
+        />
+      );
+    }
+
+    if (overlay.kind === 'misconceptions') {
+      return (
+        <MisconceptionsView
+          posters={allMisconceptions}
+          initialFilter={overlay.filter}
+          onBack={() => setOverlay({kind: 'none'})}
+        />
+      );
+    }
+
+    if (overlay.kind === 'lesson') {
+      return (
+        <UnitPlayerView
+          lesson={overlay.lesson}
+          completedMap={completedMap}
+          level={levels[overlay.lesson.id]}
+          onMarkStepDone={handleMarkStepDone}
+          onSetLevel={handleSetLevel}
+          onBack={() => setOverlay({kind: 'none'})}
+          onToast={showToast}
+        />
+      );
+    }
+
+    if (tab === 'telugu') {
+      return (
+        <SubjectHubView
+          subject="telugu"
+          lessons={TELUGU_LESSONS}
+          completedMap={completedMap}
+          levels={levels}
+          onSelectLesson={openLesson}
+          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
+        />
+      );
+    }
+
+    if (tab === 'english') {
+      return (
+        <SubjectHubView
+          subject="english"
+          lessons={ENGLISH_LESSONS}
+          completedMap={completedMap}
+          levels={levels}
+          onSelectLesson={openLesson}
+          onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
+        />
+      );
+    }
+
+    if (tab === 'maths') {
+      return (
+        <SubjectHubView
+          subject="maths"
+          lessons={MATHS_LESSONS}
+          completedMap={completedMap}
+          levels={levels}
+          onSelectLesson={openLesson}
+          onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
+        />
+      );
+    }
+
+    if (tab === 'profile') {
+      return (
+        <ProfileView
+          totalDone={totalDone}
+          totalSteps={totalSteps}
+          subjectStats={subjectStats}
+          levels={levels}
+          onResetAll={handleResetAll}
+        />
+      );
+    }
+
+    return (
+      <HomeView
+        totalCompleted={totalDone}
+        totalSteps={totalSteps}
+        subjectStats={subjectStats}
+        onOpenSubject={openSubject}
+        onOpenFrontMatter={() => setOverlay({kind: 'front-matter', sectionId: 'cover'})}
+        onOpenMisconceptions={() => setOverlay({kind: 'misconceptions', filter: 'all'})}
+      />
+    );
+  };
+
+  const navItems: {id: TabId; emoji: string; label: string}[] = [
+    {id: 'home', emoji: '🏠', label: 'హోమ్'},
+    {id: 'telugu', emoji: '📖', label: 'తెలుగు'},
+    {id: 'english', emoji: '🔤', label: 'ఇంగ్లీష్'},
+    {id: 'maths', emoji: '🔢', label: 'గణితం'},
+    {id: 'profile', emoji: '👤', label: 'నా ప్రొఫైల్'},
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#f6fbf7] text-[#17302b] flex flex-col">
+      {showSplash && <SplashScreen onDismiss={() => setShowSplash(false)} />}
+
+      {/* Sticky Top Header */}
+      <header className="sticky top-0 z-30 border-b-2 border-[#d4e8db] bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-[720px] items-center justify-between gap-2 px-3 py-2.5">
+          <button
+            type="button"
+            onClick={() => navigateTab('home')}
+            className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer"
+          >
+            <img
+              src={BRAND.logoImg}
+              alt={BRAND.appName}
+              className="h-10 w-10 shrink-0 rounded-xl border border-[#cde3d5] object-contain bg-white"
+            />
+            <div className="min-w-0">
+              <p className="text-sm sm:text-base font-extrabold leading-tight text-[#1b7a45] truncate">
+                {BRAND.appName}
+              </p>
+              <p className="text-[11px] font-semibold text-[#4a6658] truncate">
+                {BRAND.appSubtitle}
+              </p>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton variant="header" />
+            <button
+              type="button"
+              onClick={() => navigateTab('profile')}
+              className="inline-flex items-center gap-1 rounded-full border-2 border-[#f0c64d] bg-[#fff5d6] px-3 py-1 text-xs sm:text-sm font-extrabold text-[#5c3e00] cursor-pointer"
+              aria-label={`మొత్తం నక్షత్రాలు ${totalDone}`}
+            >
+              <span>⭐</span>
+              <span>{totalDone}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <OfflineIndicator />
+
+      {/* Main Content */}
+      <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-36">
+        {renderMain()}
+      </main>
+
+      {/* Toast Notification */}
+      {toast && (
+        <div className="fixed bottom-32 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#17302b] px-5 py-2.5 text-sm font-bold text-white shadow-lg whitespace-nowrap animate-pop-in">
+          {toast}
+        </div>
+      )}
+
+      {/* Fixed Bottom Dock: 5-Tab Nav + Clear Gap + Isolated Signature Strip */}
+      <div className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
+        <nav
+          aria-label="ప్రధాన మెనూ"
+          className="w-full border-t-2 border-[#d4e8db] bg-white/95 backdrop-blur-sm"
+        >
+          <div className="mx-auto grid max-w-[720px] grid-cols-5">
+            {navItems.map((item) => {
+              const active = tab === item.id && overlay.kind === 'none';
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigateTab(item.id)}
+                  className={`flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-extrabold transition cursor-pointer ${
+                    active ? 'text-[#1b7a45] bg-[#eef8f1]' : 'text-[#526c5f] hover:bg-[#f6fbf7]'
+                  }`}
+                >
+                  <span className="text-lg leading-none">{item.emoji}</span>
+                  <span className="truncate max-w-full px-1">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Non-interactive touch buffer so nav taps never accidentally trigger the signature popup */}
+        <div className="h-2 w-full bg-[#f6fbf7] border-t border-[#dcece2] pointer-events-none" aria-hidden="true" />
+
+        <SignatureFooter />
+      </div>
+    </div>
+  );
 }

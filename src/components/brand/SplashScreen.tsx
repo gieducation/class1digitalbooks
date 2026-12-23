@@ -1,0 +1,59 @@
+import React from 'react';
+import {BRAND} from '../../lib/brand';
+
+interface SplashScreenProps {
+  onDismiss: () => void;
+}
+
+export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
+  return (
+    <div
+      onClick={onDismiss}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') onDismiss();
+      }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-white via-[#eef8f1] to-[#d6eddd] px-6 text-center cursor-pointer select-none transition-opacity duration-500"
+    >
+      <div className="mb-3 flex items-center gap-2.5 rounded-full border border-[#b9dbc4] bg-white/90 px-4 py-1.5 shadow-sm">
+        <img
+          src={BRAND.logoImg}
+          alt="Digital Mana Badi"
+          className="h-8 w-8 rounded-lg object-contain"
+        />
+        <span className="text-sm font-bold text-[#1b7a45]">{BRAND.schoolName}</span>
+      </div>
+
+      <div className="relative my-2 max-w-[300px] sm:max-w-[340px]">
+        <img
+          src={BRAND.suriSubbuImg}
+          alt="Suri and Subbu"
+          className="mx-auto max-h-[310px] sm:max-h-[360px] w-auto object-contain drop-shadow-md rounded-3xl bg-white/60 p-2"
+        />
+      </div>
+
+      <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1b7a45]">
+        {BRAND.appNameEn}
+      </h1>
+      <p className="mt-1 text-sm sm:text-base font-semibold text-[#2d5a43]">
+        Class 1 · Semester 2 · Learn • Play • Grow
+      </p>
+      <p className="mt-1.5 text-lg font-bold text-[#17302b]">{BRAND.tagline}</p>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onDismiss();
+        }}
+        className="mt-5 rounded-2xl bg-[#1b7a45] px-8 py-3 text-base font-bold text-white shadow-[0_4px_0_#135832] active:translate-y-0.5 active:shadow-none transition cursor-pointer"
+      >
+        ప్రారంభించండి →
+      </button>
+      <p className="mt-4 text-xs font-medium text-[#3b6a4f]">
+        A work by Godavari creative space
+      </p>
+    </div>
+  );
+};

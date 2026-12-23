@@ -1,0 +1,168 @@
+import {UnitLesson} from '../../types/curriculum';
+
+export const lesson09: UnitLesson = {
+  id: 'te-l09',
+  subject: 'telugu',
+  number: 'పాఠం 9',
+  title: 'ఆట',
+  subtitle: 'ఆటలు ఆడుకుందాం — ఆ, ట అక్షరాలను నేర్చుకుందాం',
+  month: 'నవంబర్',
+  pages: 'పుటలు 2–7',
+  focusBadge: 'ఆ, ట',
+  lang: 'te-IN',
+  steps: [
+    {
+      id: 'color',
+      label: 'రంగు వేద్దాం',
+      emoji: '🎨',
+      block: {
+        type: 'color-trace',
+        title: 'రాకెట్‌కు రంగులు వేయండి',
+        instruction: 'చిత్రంలోని రాకెట్, బంతిని చూసి రంగులు నింపండి. "ఆట" పదాన్ని గట్టిగా పలకండి.',
+        image: '/images/telugu/l09_racket.jpg',
+        dotWords: ['ఆ', 'ట', 'ఆట'],
+      },
+    },
+    {
+      id: 'sort',
+      label: 'వేరు చేద్దాం',
+      emoji: '🏀',
+      block: {
+        type: 'sort',
+        title: 'ఆ, ట బంతులను బుట్టలలో వేయండి',
+        instruction: 'ప్రతి అక్షరాన్ని సరైన బుట్టలో (ఆ లేదా ట) ఉంచండి.',
+        buckets: [
+          {id: 'aa', label: 'ఆ బుట్ట', hint: 'ఆ తో మొదలయ్యేవి'},
+          {id: 'ta', label: 'ట బుట్ట', hint: 'ట అక్షరం'},
+        ],
+        items: [
+          {id: '1', label: 'ఆ', bucketId: 'aa', emoji: '🏀'},
+          {id: '2', label: 'ట', bucketId: 'ta', emoji: '🏐'},
+          {id: '3', label: 'ఆ', bucketId: 'aa', emoji: '⚽'},
+          {id: '4', label: 'ట', bucketId: 'ta', emoji: '🎾'},
+          {id: '5', label: 'ఆ', bucketId: 'aa', emoji: '🏓'},
+          {id: '6', label: 'ట', bucketId: 'ta', emoji: '🏀'},
+        ],
+      },
+    },
+    {
+      id: 'match',
+      label: 'జతపరుద్దాం',
+      emoji: '🧩',
+      block: {
+        type: 'match',
+        title: 'చిత్రం - పదం జతపరుద్దాం',
+        instruction: 'ఎడమ వైపు చిత్రంతో కూడిన అర్థాన్ని కుడి వైపు తెలుగు పదంతో జతచేయండి.',
+        pairs: [
+          {id: 'p1', left: 'ఆట ఆడటం', right: 'ఆట', leftEmoji: '🏸'},
+          {id: 'p2', left: 'గుడి / దేవాలయం', right: 'ఆలయం', leftEmoji: '🛕'},
+          {id: 'p3', left: 'తినే వడ', right: 'ఆవడ', leftEmoji: '🍩'},
+          {id: 'p4', left: 'వండిన ఆహారం', right: 'వంట', leftEmoji: '🍲'},
+          {id: 'p5', left: 'మోగే గంట', right: 'గంట', leftEmoji: '🔔'},
+          {id: 'p6', left: 'అగ్ని / నిప్పు', right: 'మంట', leftEmoji: '🔥'},
+        ],
+      },
+    },
+    {
+      id: 'pairs',
+      label: 'పద జంటలు',
+      emoji: '🔤',
+      block: {
+        type: 'pair-grids',
+        title: 'ఒకే రకమైన పదాలను జతచేయండి',
+        instruction: 'రెండు గళ్లలోని ఒకే పదాన్ని ఎంచుకుని జతపరచండి.',
+        gridA: ['వంట', 'ఆట', 'మంట', 'ఊట'],
+        gridB: ['ఆట', 'వంట', 'ఊట', 'మంట'],
+      },
+    },
+    {
+      id: 'maze',
+      label: 'దారి చూపుదాం',
+      emoji: '🧭',
+      block: {
+        type: 'maze',
+        title: 'ఆనందిని బంతి దగ్గరకు చేర్చండి',
+        instruction: 'కేవలం "ఆ" లేదా "ట" ఉన్న బాక్స్‌లపై నొక్కుతూ ముందుకు వెళ్ళండి.',
+        startLabel: 'ఆనంది',
+        endLabel: 'బంతి (ఆట)',
+        endEmoji: '⚽',
+        targetRule: 'ఆ లేదా ట అక్షరాన్ని ఎంచుకోండి',
+        steps: [
+          {row: [{label: 'ఆ', isValid: true}, {label: 'మ', isValid: false}, {label: 'క', isValid: false}]},
+          {row: [{label: 'ప', isValid: false}, {label: 'ట', isValid: true}, {label: 'ర', isValid: false}]},
+          {row: [{label: 'ల', isValid: false}, {label: 'ఆ', isValid: true}, {label: 'వ', isValid: false}]},
+          {row: [{label: 'గ', isValid: false}, {label: 'న', isValid: false}, {label: 'ట', isValid: true}]},
+        ],
+      },
+    },
+    {
+      id: 'builder',
+      label: 'పదాలు నిర్మిద్దాం',
+      emoji: '🛠️',
+      block: {
+        type: 'word-builder',
+        title: 'అక్షరాలను కలిపి పదాలు చదువుదాం',
+        instruction: 'మొదటి అక్షరాన్ని మిగిలిన భాగాలతో కలిపి కొత్త పదాలు తయారు చేయండి.',
+        branches: [
+          {prefix: 'ఆ', suffixes: ['వడ', 'మడ', 'లయం'], results: ['ఆవడ', 'ఆమడ', 'ఆలయం']},
+          {prefix: 'ఊ', suffixes: ['ట', 'క', 'గడం'], results: ['ఊట', 'ఊక', 'ఊగడం']},
+        ],
+      },
+    },
+    {
+      id: 'quiz',
+      label: 'చిన్న పరీక్ష',
+      emoji: '❓',
+      block: {
+        type: 'quiz',
+        title: 'ఆ, ట పాఠం క్విజ్',
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'నిప్పును తెలుగులో ఏమంటారు?',
+            emoji: '🔥',
+            options: ['మంట', 'వంట', 'గంట'],
+            correctIndex: 0,
+          },
+          {
+            id: 'q2',
+            prompt: 'అమ్మ వంటగదిలో చేసేది ఏమిటి?',
+            emoji: '🍲',
+            options: ['ఆట', 'వంట', 'ఆవడ'],
+            correctIndex: 1,
+          },
+          {
+            id: 'q3',
+            prompt: '"ట" అక్షరంతో మొదలయ్యే కూరగాయ ఏది?',
+            emoji: '🍅',
+            options: ['వంకాయ', 'టమాట', 'ఆలుగడ్డ'],
+            correctIndex: 1,
+          },
+          {
+            id: 'q4',
+            prompt: '"ఆ" తో మొదలయ్యే పదం ఏది?',
+            emoji: '🍩',
+            options: ['ఆవడ', 'గంట', 'వంట'],
+            correctIndex: 0,
+          },
+        ],
+      },
+    },
+    {
+      id: 'trace',
+      label: 'దిద్దాం రాద్దాం',
+      emoji: '✍️',
+      block: {
+        type: 'trace',
+        title: 'పదాలను అందంగా దిద్దండి',
+        instruction: 'చుక్కలపై వేలితో దిద్ది సాధన చేయండి.',
+        words: [
+          {text: 'ఆట', hint: 'ఆ + ట'},
+          {text: 'పడమట', hint: 'దిక్కు పేరు'},
+          {text: 'ఆగడం', hint: 'ఆగిపోవడం'},
+          {text: 'కందపంట', hint: 'పంట పేరు'},
+        ],
+      },
+    },
+  ],
+};

@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "డిజిటల్ మన బడి — Class 1 PWA",
+  "description": "An installable offline-first Telugu, English, and Maths learning app for Class 1 students with voice read-aloud, letter tracing, rhymes, stories, and interactive quizzes.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
