@@ -34,7 +34,18 @@ export const COLOR_SWATCHES: {id: string; label: string; className: string}[] = 
   {id: 'teal', label: 'సముద్ర నీలం', className: 'bg-[#00897b]'},
 ];
 
-const DREAM_CHIPS = ['డాక్టర్', 'టీచర్', 'సైంటిస్ట్', 'పైలట్', 'పోలీస్', 'కళాకారుడు', 'రైతు', 'క్రికెటర్'];
+const DREAM_CHIPS = [
+  'డాక్టర్',
+  'టీచర్',
+  'సైంటిస్ట్',
+  'పైలట్',
+  'పోలీస్',
+  'సైనికుడు',
+  'నాయకుడు',
+  'కళాకారుడు',
+  'రైతు',
+  'క్రికెటర్',
+];
 
 export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
   initialProfile,

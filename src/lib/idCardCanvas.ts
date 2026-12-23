@@ -238,7 +238,7 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   ctx.fillRect(cardX, cardY, cardW, cardH);
 
   // 3. Top Forest Green Branded Header
-  const headerH = 516;
+  const headerH = 448;
   const headerGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + headerH);
   headerGrad.addColorStop(0, '#0f4c2a');
   headerGrad.addColorStop(0.55, '#1b7a45');
@@ -252,19 +252,19 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   ctx.beginPath();
   ctx.moveTo(cardX + cardW - 260, cardY);
   ctx.lineTo(cardX + cardW, cardY);
-  ctx.lineTo(cardX + cardW, cardY + 340);
+  ctx.lineTo(cardX + cardW, cardY + 320);
   ctx.closePath();
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(cardX + 90, cardY + 460, 170, 0, Math.PI * 2);
+  ctx.arc(cardX + 90, cardY + 410, 160, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
   // Authentic Lanyard Punch Slot at top center
   const slotW = 148;
-  const slotH = 26;
+  const slotH = 24;
   const slotX = ID_CARD_WIDTH / 2 - slotW / 2;
-  const slotY = cardY + 36;
+  const slotY = cardY + 30;
   drawRoundedRect(ctx, slotX, slotY, slotW, slotH, slotH / 2);
   ctx.fillStyle = '#09311a';
   ctx.fill();
@@ -274,15 +274,15 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
 
   // Digital Mana Badi Logo in crisp white circular seal
   const logoCx = ID_CARD_WIDTH / 2;
-  const logoCy = cardY + 186;
-  const logoR = 92;
+  const logoCy = cardY + 158;
+  const logoR = 78;
 
   ctx.save();
   ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 6;
   ctx.beginPath();
-  ctx.arc(logoCx, logoCy, logoR + 8, 0, Math.PI * 2);
+  ctx.arc(logoCx, logoCy, logoR + 7, 0, Math.PI * 2);
   ctx.fillStyle = '#f5c84c';
   ctx.fill();
   ctx.restore();
@@ -300,19 +300,19 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffffff';
-  ctx.font = `800 62px ${fontStack}`;
-  ctx.fillText(BRAND.appName, ID_CARD_WIDTH / 2, cardY + 340);
+  ctx.font = `800 58px ${fontStack}`;
+  ctx.fillText(BRAND.appName, ID_CARD_WIDTH / 2, cardY + 290);
 
   // School Name
   ctx.fillStyle = '#d7f4e2';
-  ctx.font = `700 32px ${fontStack}`;
-  ctx.fillText(BRAND.schoolName, ID_CARD_WIDTH / 2, cardY + 402);
+  ctx.font = `700 30px ${fontStack}`;
+  ctx.fillText(BRAND.schoolName, ID_CARD_WIDTH / 2, cardY + 344);
 
   // Gold Student ID Pill inside Header
-  const idPillW = 468;
-  const idPillH = 54;
+  const idPillW = 456;
+  const idPillH = 48;
   const idPillX = ID_CARD_WIDTH / 2 - idPillW / 2;
-  const idPillY = cardY + 436;
+  const idPillY = cardY + 374;
   drawRoundedRect(ctx, idPillX, idPillY, idPillW, idPillH, idPillH / 2);
   ctx.fillStyle = 'rgba(255, 224, 130, 0.2)';
   ctx.fill();
@@ -321,12 +321,12 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   ctx.stroke();
 
   ctx.fillStyle = '#ffe699';
-  ctx.font = `800 24px ${fontStack}`;
+  ctx.font = `800 22px ${fontStack}`;
   ctx.fillText('విద్యార్థి ఐడి కార్డ్  •  STUDENT ID', ID_CARD_WIDTH / 2, idPillY + idPillH / 2 + 1);
 
   // Gold Accent Divider Stripe below Header
   const stripeY = cardY + headerH;
-  const stripeH = 14;
+  const stripeH = 12;
   const goldGrad = ctx.createLinearGradient(cardX, stripeY, cardX + cardW, stripeY);
   goldGrad.addColorStop(0, '#c89211');
   goldGrad.addColorStop(0.5, '#ffe082');
@@ -338,7 +338,7 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   if (logoImg) {
     ctx.save();
     ctx.globalAlpha = 0.045;
-    const wmSize = 520;
+    const wmSize = 500;
     const wmRatio = logoImg.width / (logoImg.height || 1);
     const wmW = wmRatio >= 1 ? wmSize : wmSize * wmRatio;
     const wmH = wmRatio >= 1 ? wmSize / wmRatio : wmSize;
@@ -348,21 +348,21 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
 
   // 4. Student Photo Frame (Circular with green + gold double ring)
   const photoCx = ID_CARD_WIDTH / 2;
-  const photoCy = stripeY + stripeH + 206;
-  const photoR = 166;
+  const photoR = 148;
+  const photoCy = stripeY + stripeH + 178;
 
   ctx.save();
   ctx.shadowColor = 'rgba(20, 90, 50, 0.2)';
   ctx.shadowBlur = 24;
   ctx.shadowOffsetY = 10;
   ctx.beginPath();
-  ctx.arc(photoCx, photoCy, photoR + 14, 0, Math.PI * 2);
+  ctx.arc(photoCx, photoCy, photoR + 13, 0, Math.PI * 2);
   ctx.fillStyle = '#1b7a45';
   ctx.fill();
   ctx.restore();
 
   ctx.beginPath();
-  ctx.arc(photoCx, photoCy, photoR + 7, 0, Math.PI * 2);
+  ctx.arc(photoCx, photoCy, photoR + 6, 0, Math.PI * 2);
   ctx.fillStyle = '#f5c84c';
   ctx.fill();
 
@@ -383,11 +383,11 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   }
 
   // 5. Student Name
-  const nameY = photoCy + photoR + 72;
+  const nameY = photoCy + photoR + 58;
   const displayName = profile.name.trim() || 'విద్యార్థి';
-  let nameFontSize = 60;
+  let nameFontSize = 56;
   ctx.font = `800 ${nameFontSize}px ${fontStack}`;
-  while (ctx.measureText(displayName).width > cardW - 120 && nameFontSize > 38) {
+  while (ctx.measureText(displayName).width > cardW - 120 && nameFontSize > 34) {
     nameFontSize -= 2;
     ctx.font = `800 ${nameFontSize}px ${fontStack}`;
   }
@@ -396,17 +396,17 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   ctx.fillText(displayName, ID_CARD_WIDTH / 2, nameY);
 
   // Class & Gender Pills Row
-  const pillRowY = nameY + 46;
+  const pillRowY = nameY + 42;
   const classText = '1వ తరగతి · సెమ్-2';
   const genderText = profile.gender ? GENDER_LABEL_TEXT[profile.gender] : '';
 
-  ctx.font = `800 28px ${fontStack}`;
-  const classPillW = ctx.measureText(classText).width + 64;
-  const pillH = 56;
+  ctx.font = `800 26px ${fontStack}`;
+  const classPillW = ctx.measureText(classText).width + 60;
+  const pillH = 52;
 
   if (genderText) {
-    const genderPillW = ctx.measureText(genderText).width + 58;
-    const gap = 20;
+    const genderPillW = ctx.measureText(genderText).width + 54;
+    const gap = 18;
     const totalW = classPillW + gap + genderPillW;
     const startX = ID_CARD_WIDTH / 2 - totalW / 2;
 
@@ -434,8 +434,8 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
     ctx.fillText(classText, cX + classPillW / 2, pillRowY + pillH / 2 + 1);
   }
 
-  // 6. Basic Details Box (DOB, Mother, Father, Address)
-  const footerH = 148;
+  // 6 & 7. Auto-fit Details Panel + Dream Banner strictly above Footer
+  const footerH = 152;
   const footerY = cardY + cardH - footerH;
 
   const formattedDob = formatStudentDob(profile.dob);
@@ -445,83 +445,139 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   if (profile.fatherName.trim()) rows.push({label: 'నాన్న పేరు', value: profile.fatherName.trim()});
   if (profile.address.trim()) rows.push({label: 'చిరునామా', value: profile.address.trim()});
 
-  const panelX = cardX + 58;
-  const panelW = cardW - 116;
-  const panelTopY = pillRowY + pillH + 44;
+  const panelX = cardX + 54;
+  const panelW = cardW - 108;
+  const contentTopY = pillRowY + pillH + 34;
+  const bottomLimitY = footerY - 26;
+  const availableH = Math.max(0, bottomLimitY - contentTopY);
   const dreamText = profile.dream.trim();
 
-  // Compute wrapped lines for each detail row
-  ctx.font = `700 32px ${fontStack}`;
-  const labelColW = 240;
-  const valueMaxW = panelW - labelColW - 86;
-  const computedRows = rows.map((row) => ({
-    ...row,
-    lines: wrapText(ctx, row.value, valueMaxW, row.label === 'చిరునామా' ? 3 : 2),
-  }));
+  // Compute balanced layout metrics; shrink slightly only if content is very tall
+  const computeLayout = (density: number) => {
+    const labelFont = Math.round(28 * density);
+    const valueFont = Math.round(30 * density);
+    const lineH = Math.round(40 * density);
+    const rowPad = Math.round(20 * density);
+    const labelColW = 224;
+    const valueMaxW = panelW - labelColW - 84;
 
-  const rowBasePad = 24;
-  const lineH = 44;
-  const panelContentH =
-    computedRows.length > 0
-      ? computedRows.reduce((acc, r) => acc + Math.max(1, r.lines.length) * lineH + rowBasePad * 2, 0) +
-        20
-      : 0;
+    ctx.font = `700 ${valueFont}px ${fontStack}`;
+    const computedRows = rows.map((row) => ({
+      ...row,
+      lines: wrapText(ctx, row.value, valueMaxW, row.label === 'చిరునామా' ? 3 : 2),
+    }));
 
-  let cursorY = panelTopY;
+    const panelH =
+      computedRows.length > 0
+        ? computedRows.reduce((acc, r) => acc + Math.max(1, r.lines.length) * lineH + rowPad * 2, 0) +
+          16
+        : 0;
 
-  if (computedRows.length > 0) {
-    // Draw light-green details panel
-    drawRoundedRect(ctx, panelX, cursorY, panelW, panelContentH, 32);
+    let dreamLines: string[] = [];
+    let dreamFont = Math.round(34 * density);
+    const dreamLabelFont = Math.round(22 * density);
+    const dreamLineH = Math.round(42 * density);
+    const dreamPadV = Math.round(20 * density);
+    let dreamH = 0;
+
+    if (dreamText) {
+      // Find largest legible font that fits cleanly within 2 lines
+      ctx.font = `800 ${dreamFont}px ${fontStack}`;
+      if (ctx.measureText(dreamText).width <= panelW - 72) {
+        dreamLines = [dreamText];
+      } else {
+        while (dreamFont > 22 && wrapText(ctx, dreamText, panelW - 72, 10).length > 2) {
+          dreamFont -= 2;
+          ctx.font = `800 ${dreamFont}px ${fontStack}`;
+        }
+        dreamLines = wrapText(ctx, dreamText, panelW - 72, 2);
+      }
+      dreamH = dreamPadV * 2 + dreamLabelFont + 16 + dreamLines.length * dreamLineH;
+    }
+
+    const gap = computedRows.length > 0 && dreamText ? Math.round(24 * density) : 0;
+    const totalH = panelH + gap + dreamH;
+
+    return {
+      labelFont,
+      valueFont,
+      lineH,
+      rowPad,
+      labelColW,
+      computedRows,
+      panelH,
+      dreamLines,
+      dreamFont,
+      dreamLabelFont,
+      dreamLineH,
+      dreamPadV,
+      dreamH,
+      gap,
+      totalH,
+    };
+  };
+
+  let layout = computeLayout(1.0);
+  if (layout.totalH > availableH) {
+    const densities = [0.92, 0.85, 0.78, 0.72, 0.66];
+    for (const d of densities) {
+      layout = computeLayout(d);
+      if (layout.totalH <= availableH) break;
+    }
+  }
+
+  // Gently center the combined Details + Dream block in the remaining space above the footer
+  const extraSpace = Math.max(0, availableH - layout.totalH);
+  let cursorY = contentTopY + Math.min(34, Math.floor(extraSpace / 2));
+
+  if (layout.computedRows.length > 0) {
+    drawRoundedRect(ctx, panelX, cursorY, panelW, layout.panelH, 30);
     ctx.fillStyle = '#f3faf5';
     ctx.fill();
     ctx.lineWidth = 2.5;
     ctx.strokeStyle = '#c8e4d1';
     ctx.stroke();
 
-    let rowY = cursorY + 10;
-    computedRows.forEach((row, index) => {
-      const rowH = Math.max(1, row.lines.length) * lineH + rowBasePad * 2;
-      const centerFirstLineY = rowY + rowBasePad + lineH / 2;
+    let rowY = cursorY + 8;
+    layout.computedRows.forEach((row, index) => {
+      const rowH = Math.max(1, row.lines.length) * layout.lineH + layout.rowPad * 2;
+      const centerFirstLineY = rowY + layout.rowPad + layout.lineH / 2;
 
-      // Label
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#1b7a45';
-      ctx.font = `800 30px ${fontStack}`;
-      ctx.fillText(row.label, panelX + 36, centerFirstLineY);
+      ctx.font = `800 ${layout.labelFont}px ${fontStack}`;
+      ctx.fillText(row.label, panelX + 34, centerFirstLineY);
 
-      // Colon separator
       ctx.fillStyle = '#6da082';
-      ctx.fillText(':', panelX + labelColW + 18, centerFirstLineY);
+      ctx.fillText(':', panelX + layout.labelColW + 16, centerFirstLineY);
 
-      // Wrapped Value
       ctx.fillStyle = '#17302b';
-      ctx.font = `700 32px ${fontStack}`;
+      ctx.font = `700 ${layout.valueFont}px ${fontStack}`;
       row.lines.forEach((line, lIdx) => {
-        ctx.fillText(line, panelX + labelColW + 46, centerFirstLineY + lIdx * lineH);
+        ctx.fillText(line, panelX + layout.labelColW + 44, centerFirstLineY + lIdx * layout.lineH);
       });
 
-      // Row divider
-      if (index < computedRows.length - 1) {
+      if (index < layout.computedRows.length - 1) {
         ctx.strokeStyle = '#d7ecde';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(panelX + 32, rowY + rowH);
-        ctx.lineTo(panelX + panelW - 32, rowY + rowH);
+        ctx.moveTo(panelX + 30, rowY + rowH);
+        ctx.lineTo(panelX + panelW - 30, rowY + rowH);
         ctx.stroke();
       }
       rowY += rowH;
     });
 
-    cursorY += panelContentH + 28;
+    cursorY += layout.panelH + layout.gap;
   }
 
-  // 7. Highlighted Dream Banner (if filled)
-  if (dreamText) {
-    const dreamBoxH = Math.min(138, Math.max(108, footerY - cursorY - 24));
-    if (dreamBoxH >= 96) {
-      drawRoundedRect(ctx, panelX, cursorY, panelW, dreamBoxH, 28);
-      const dreamGrad = ctx.createLinearGradient(panelX, cursorY, panelX + panelW, cursorY + dreamBoxH);
+  // Highlighted Dream Banner (strictly bounded above footerY)
+  if (dreamText && layout.dreamH > 0) {
+    const safeDreamH = Math.min(layout.dreamH, Math.max(0, bottomLimitY - cursorY));
+    if (safeDreamH >= 72) {
+      drawRoundedRect(ctx, panelX, cursorY, panelW, safeDreamH, 28);
+      const dreamGrad = ctx.createLinearGradient(panelX, cursorY, panelX + panelW, cursorY + safeDreamH);
       dreamGrad.addColorStop(0, '#fff9e0');
       dreamGrad.addColorStop(1, '#ffefc0');
       ctx.fillStyle = dreamGrad;
@@ -532,18 +588,20 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#805700';
-      ctx.font = `800 24px ${fontStack}`;
-      ctx.fillText('నా కల  •  MY DREAM', ID_CARD_WIDTH / 2, cursorY + dreamBoxH * 0.34);
 
-      let dreamSize = 36;
-      ctx.font = `800 ${dreamSize}px ${fontStack}`;
-      while (ctx.measureText(dreamText).width > panelW - 72 && dreamSize > 24) {
-        dreamSize -= 2;
-        ctx.font = `800 ${dreamSize}px ${fontStack}`;
-      }
+      const contentH = layout.dreamLabelFont + 14 + layout.dreamLines.length * layout.dreamLineH;
+      const startContentY = cursorY + (safeDreamH - contentH) / 2;
+
+      ctx.fillStyle = '#805700';
+      ctx.font = `800 ${layout.dreamLabelFont}px ${fontStack}`;
+      ctx.fillText('నా కల  •  MY DREAM', ID_CARD_WIDTH / 2, startContentY + layout.dreamLabelFont / 2);
+
       ctx.fillStyle = '#3f2800';
-      ctx.fillText(dreamText, ID_CARD_WIDTH / 2, cursorY + dreamBoxH * 0.69);
+      ctx.font = `800 ${layout.dreamFont}px ${fontStack}`;
+      const textStartY = startContentY + layout.dreamLabelFont + 14 + layout.dreamLineH / 2;
+      layout.dreamLines.forEach((line, idx) => {
+        ctx.fillText(line, ID_CARD_WIDTH / 2, textStartY + idx * layout.dreamLineH);
+      });
     }
   }
 
