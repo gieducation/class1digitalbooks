@@ -1,4 +1,6 @@
-import React from 'react';
+import {BookOpen, PencilLine} from 'lucide-react';
+import React, {useState} from 'react';
+import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from '../types/curriculum';
 
 interface SubjectHubViewProps {
@@ -6,7 +8,7 @@ interface SubjectHubViewProps {
   lessons: UnitLesson[];
   completedMap: Record<string, boolean>;
   levels: Record<string, SelfCheckLevel>;
-  onSelectLesson: (lesson: UnitLesson) => void;
+  onSelectLesson: (lesson: UnitLesson, mode: 'tb' | 'wb') => void;
   onOpenFrontMatter?: (sectionId: string) => void;
   onOpenMisconceptions: (subject: SubjectId) => void;
 }
@@ -17,7 +19,7 @@ const META: Record<
 > = {
   telugu: {
     title: 'తెలుగు లోగిలి – 1',
-    subtitle: 'పాఠాలు 9–18 · పుటలు 1–66',
+    subtitle: 'పాఠాలు 9–18 · TB & WB సమీకృతం',
     emoji: '📖',
     accent: 'from-[#1b7a45] to-[#269658]',
     posterCount: 3,
@@ -56,7 +58,9 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   onOpenFrontMatter,
   onOpenMisconceptions,
 }) => {
+  const [hubMode, setHubMode] = useState<'tb' | 'wb'>('wb');
   const m = META[subject];
+  const tbReadyCount = lessons.filter((l) => !!getTextbookLesson(l.id)).length;
   const totalSteps = lessons.reduce((acc, l) => acc + l.steps.length, 0);
   const doneSteps = lessons.reduce(
     (acc, l) => acc + l.steps.filter((s) => completedMap[`${l.id}:${s.id}`]).length,
@@ -82,7 +86,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                   style={{width: `${pct}%`}}
                 />
               </div>
-              <span className="text-xs font-extrabold whitespace-nowrap">
+              <span className="text-xs font-extrabold whitespace-nowrap tabular-nums">
                 {doneSteps}/{totalSteps} ⭐
               </span>
             </div>
@@ -90,22 +94,59 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       </section>
 
-      {/* Telugu Front Matter quick pills */}
+      {/* Textbook / Workbook Mode Switcher */}
+      <div
+        role="tablist"
+        aria-label="పుస్తక విభాగం"
+        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#cde3d5] bg-[#eef6f1] p-1.5"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={hubMode === 'tb'}
+          onClick={() => setHubMode('tb')}
+          className={`flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
+            hubMode === 'tb'
+              ? 'bg-[#2466a8] text-white shadow-sm'
+              : 'text-[#2c4f6e] hover:bg-white/70'
+          }`}
+        >
+          <BookOpen className="h-4 w-4 shrink-0" />
+          <span>పాఠ్యపుస్తకం (TB{tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={hubMode === 'wb'}
+          onClick={() => setHubMode('wb')}
+          className={`flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
+            hubMode === 'wb'
+              ? 'bg-[#1b7a45] text-white shadow-sm'
+              : 'text-[#2b5240] hover:bg-white/70'
+          }`}
+        >
+          <PencilLine className="h-4 w-4 shrink-0" />
+          <span>వర్క్‌బుక్ (WB · {lessons.length})</span>
+        </button>
+      </div>
+
+      {/* Telugu Front Matter quick buttons */}
       {subject === 'telugu' && onOpenFrontMatter && (
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
             {id: 'cover', emoji: '📘', label: 'ముఖచిత్రం'},
-            {id: 'preface', emoji: '📜', label: 'ముందుమాట'},
+            {id: 'index', emoji: '🗂️', label: 'విషయసూచిక'},
+            {id: 'telugu-talli', emoji: '🪔', label: 'మా తెలుగు తల్లి'},
             {id: 'songs', emoji: '🇮🇳', label: 'గీతాలు, ప్రతిజ్ఞ'},
           ].map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => onOpenFrontMatter(item.id)}
-              className="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-[#d4e8db] bg-white px-2 py-2.5 text-center text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer"
+              className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-[#d4e8db] bg-white px-2 py-2.5 text-center text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer"
             >
               <span className="text-lg">{item.emoji}</span>
-              <span className="leading-tight">{item.label}</span>
+              <span className="leading-tight whitespace-nowrap">{item.label}</span>
             </button>
           ))}
         </div>
@@ -118,7 +159,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         className="w-full flex items-center justify-between gap-3 rounded-2xl border-2 border-[#f2c6d5] bg-[#fff5f8] px-4 py-3 text-left text-sm font-extrabold text-[#c42a60] hover:bg-[#ffe8f0] transition cursor-pointer"
       >
         <span>💡 అపోహల పోస్టర్లు ({m.posterCount} Misconception Posters)</span>
-        <span className="rounded-lg bg-white px-2 py-0.5 text-xs border border-[#f2c6d5]">
+        <span className="rounded-lg bg-white px-2 py-0.5 text-xs border border-[#f2c6d5] whitespace-nowrap shrink-0">
           తెరవండి →
         </span>
       </button>
@@ -126,40 +167,62 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
       {/* 2-Column Lesson Grid */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {lessons.map((lesson) => {
+          const tbLesson = getTextbookLesson(lesson.id);
+          const tbTotal = tbLesson ? getTextbookStepCount(lesson.id) : 0;
+          const tbDone = tbLesson
+            ? tbLesson.steps.filter((s) => s.card.type !== 'continued' && completedMap[`tb:${lesson.id}:${s.id}`]).length
+            : 0;
           const lDone = lesson.steps.filter((s) => completedMap[`${lesson.id}:${s.id}`]).length;
           const lTotal = lesson.steps.length;
-          const isComplete = lDone >= lTotal && lTotal > 0;
+          const isComplete = hubMode === 'tb' ? tbTotal > 0 && tbDone >= tbTotal : lDone >= lTotal && lTotal > 0;
           const level = levels[lesson.id];
+          const openMode: 'tb' | 'wb' = hubMode === 'tb' && tbLesson ? 'tb' : 'wb';
 
           return (
             <button
               key={lesson.id}
               type="button"
-              onClick={() => onSelectLesson(lesson)}
-              className="group text-left flex flex-col justify-between rounded-[22px] border-2 border-[#cbe4d4] bg-white p-4 shadow-[0_3px_12px_rgba(27,122,69,0.08)] hover:border-[#1b7a45] hover:-translate-y-0.5 transition cursor-pointer"
+              onClick={() => onSelectLesson(lesson, openMode)}
+              className={`group text-left flex flex-col justify-between rounded-[22px] border-2 bg-white p-4 shadow-[0_3px_12px_rgba(27,122,69,0.08)] hover:-translate-y-0.5 transition cursor-pointer ${
+                hubMode === 'tb' && tbLesson
+                  ? 'border-[#b9d7f5] hover:border-[#2466a8]'
+                  : 'border-[#cbe4d4] hover:border-[#1b7a45]'
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${m.badgeBg}`}>
-                    {lesson.number}
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                  <span className={hubMode === 'tb' && tbLesson ? 'text-[#1f5c99]' : 'text-[#1b7a45]'}>
+                    {lesson.number} · {lesson.focusBadge}
                   </span>
-                  <span className="text-[11px] font-bold text-[#5a7568]">{lesson.month}</span>
+                  <span className="text-[#5a7568] whitespace-nowrap">{lesson.month}</span>
                 </div>
-                <h3 className="mt-2 text-lg font-extrabold text-[#17302b] leading-snug group-hover:text-[#1b7a45]">
+                <h3 className="mt-1.5 text-lg font-extrabold text-[#17302b] leading-snug group-hover:text-[#1b7a45]">
                   {lesson.title}
                 </h3>
-                <p className="mt-0.5 text-xs text-[#4f6a5c] line-clamp-2">{lesson.subtitle}</p>
+                <p className="mt-0.5 text-xs text-[#4f6a5c] line-clamp-2">
+                  {hubMode === 'tb' && tbLesson ? tbLesson.subtitle : lesson.subtitle}
+                </p>
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-[#e8f2ec]">
-                <span className="rounded-lg bg-[#f6fbf7] border border-[#dcece2] px-2 py-0.5 text-[11px] font-bold text-[#2b5240]">
-                  {lesson.focusBadge}
+              <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-[#e8f2ec] text-[11px] font-extrabold">
+                <span className="text-[#2b5240]">
+                  {tbLesson
+                    ? tbLesson.partStatus === 'partial'
+                      ? 'TB పార్ట్ 1 · WB సిద్ధం'
+                      : 'TB & WB సిద్ధం'
+                    : 'WB సిద్ధం · TB త్వరలో'}
                 </span>
-                <div className="flex items-center gap-1.5 text-xs font-extrabold">
+                <div className="flex items-center gap-1.5 text-xs tabular-nums whitespace-nowrap">
                   {level && <span title={level}>{LEVEL_EMOJI[level]}</span>}
-                  <span className={isComplete ? 'text-[#1b7a45]' : 'text-[#876200]'}>
-                    {lDone}/{lTotal} {isComplete ? '✅' : '⭐'}
-                  </span>
+                  {hubMode === 'tb' && tbLesson ? (
+                    <span className={isComplete ? 'text-[#1b7a45]' : 'text-[#1f5c99]'}>
+                      {tbDone}/{tbTotal} 📘
+                    </span>
+                  ) : (
+                    <span className={isComplete ? 'text-[#1b7a45]' : 'text-[#876200]'}>
+                      {lDone}/{lTotal} {isComplete ? '✅' : '⭐'}
+                    </span>
+                  )}
                 </div>
               </div>
             </button>
@@ -169,3 +232,4 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
     </div>
   );
 };
+

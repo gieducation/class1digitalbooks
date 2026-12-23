@@ -1,17 +1,20 @@
-import {ArrowLeft} from 'lucide-react';
+import {ArrowLeft, BookOpen, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
 import {SpeakButton} from '../components/SpeakButton';
 import {FRONT_MATTER_SECTIONS} from '../data/frontMatter';
+import {getTextbookLesson} from '../data/textbookIndex';
 import {assetUrl} from '../lib/assetUrl';
 
 interface FrontMatterViewProps {
   onBack: () => void;
   initialSectionId?: string;
+  onOpenLessonById?: (lessonId: string, mode: 'tb' | 'wb') => void;
 }
 
 export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
   onBack,
   initialSectionId = 'cover',
+  onOpenLessonById,
 }) => {
   const [activeId, setActiveId] = useState(initialSectionId);
   const current =
@@ -29,11 +32,11 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
           <span>వెనుకకు</span>
         </button>
         <h2 className="text-base font-extrabold text-[#17302b] truncate">
-          ముఖచిత్రం, రాజ్యాంగం & గీతాలు
+          ముఖచిత్రం, విషయసూచిక & గీతాలు
         </h2>
       </div>
 
-      {/* Horizontal pill tabs */}
+      {/* Horizontal section switcher */}
       <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         {FRONT_MATTER_SECTIONS.map((sec) => {
           const active = sec.id === current.id;
@@ -72,12 +75,99 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
         </div>
 
         {current.image && (
-          <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-[#f6fbf7]">
+          <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-[#fffdf7] p-1">
             <img
               src={assetUrl(current.image)}
               alt={current.title}
-              className="mx-auto max-h-80 w-full object-contain"
+              referrerPolicy="no-referrer"
+              className="mx-auto max-h-80 w-full object-contain rounded-xl"
             />
+          </div>
+        )}
+
+        {/* Subject Overview Table (Page i) */}
+        {current.subjectTable && (
+          <div className="overflow-x-auto rounded-2xl border border-[#d6e8dc]">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#e6f4ea] text-[#17302b]">
+                <tr>
+                  <th className="px-3 py-2 font-extrabold">S.No</th>
+                  <th className="px-3 py-2 font-extrabold">Subject</th>
+                  <th className="px-3 py-2 font-extrabold text-right tabular-nums">Pages</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e6f0ea]">
+                {current.subjectTable.map((row) => (
+                  <tr key={row.sno} className="bg-white">
+                    <td className="px-3 py-2.5 font-bold text-[#4f6a5c] tabular-nums">{row.sno}</td>
+                    <td className="px-3 py-2.5 font-extrabold text-[#17302b]">{row.subject}</td>
+                    <td className="px-3 py-2.5 text-right font-bold text-[#1b7a45] tabular-nums whitespace-nowrap">
+                      {row.pages}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Interactive Telugu Index Table (Page 12) */}
+        {current.indexRows && (
+          <div className="space-y-3">
+            <div className="divide-y divide-[#e4efe8] rounded-2xl border border-[#cfe5d7] overflow-hidden">
+              {current.indexRows.map((row) => {
+                const hasTb = row.lessonId ? !!getTextbookLesson(row.lessonId) : false;
+                return (
+                  <div
+                    key={`${row.sno}-${row.title}`}
+                    className="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-3 hover:bg-[#f6fbf7] transition"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-extrabold text-[#1b7a45] tabular-nums w-6 shrink-0">
+                          {row.sno}
+                        </span>
+                        <span className="text-sm font-extrabold text-[#17302b] truncate">
+                          {row.title}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-medium text-[#4f6a5c] pl-8">
+                        {row.focus}
+                        {row.month ? ` · ${row.month}` : ''}
+                        {` · పుటలు ${row.page}`}
+                      </p>
+                    </div>
+                    {row.lessonId && onOpenLessonById && (
+                      <div className="flex items-center gap-1.5 pl-8 sm:pl-0 shrink-0">
+                        {hasTb && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenLessonById(row.lessonId!, 'tb')}
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#e7f2fc] border border-[#b9d7f5] px-2.5 py-1.5 text-[11px] font-extrabold text-[#1d5a99] hover:bg-[#d5e8fa] cursor-pointer whitespace-nowrap"
+                          >
+                            <BookOpen className="h-3.5 w-3.5" />
+                            <span>TB</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onOpenLessonById(row.lessonId!, 'wb')}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#e6f4ea] border border-[#b9dfc6] px-2.5 py-1.5 text-[11px] font-extrabold text-[#1b7a45] hover:bg-[#d5eee0] cursor-pointer whitespace-nowrap"
+                        >
+                          <PencilLine className="h-3.5 w-3.5" />
+                          <span>WB</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            {current.indexNote && (
+              <p className="rounded-2xl bg-[#fff8e4] border border-[#eed27d] px-3.5 py-2.5 text-xs font-semibold text-[#5a3e00] leading-relaxed">
+                {current.indexNote}
+              </p>
+            )}
           </div>
         )}
 
@@ -86,9 +176,12 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
             <img
               src={assetUrl(current.secondaryImage)}
               alt={current.secondaryCaption ?? ''}
-              className="h-20 w-16 rounded-xl object-cover border border-[#cbe4d4]"
+              referrerPolicy="no-referrer"
+              className="h-20 w-16 shrink-0 rounded-xl object-cover border border-[#cbe4d4]"
             />
-            <p className="text-sm font-bold text-[#17302b]">{current.secondaryCaption}</p>
+            <p className="text-xs sm:text-sm font-semibold text-[#17302b] leading-relaxed">
+              {current.secondaryCaption}
+            </p>
           </div>
         )}
 
@@ -116,23 +209,38 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
           </div>
         )}
 
+        {current.groupedBullets && (
+          <div className="space-y-4">
+            {current.groupedBullets.map((g, gi) => (
+              <div key={gi} className="space-y-2">
+                <h4 className="text-sm font-extrabold text-[#1b7a45]">{g.group}</h4>
+                <ul className="space-y-1.5 rounded-2xl border border-[#d6e8dc] bg-[#f6fbf7] p-3.5">
+                  {g.items.map((item, ii) => (
+                    <li key={ii} className="text-xs sm:text-sm leading-relaxed text-[#244035]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+
         {current.verses && (
           <div className="space-y-3">
             {current.verses.map((v, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-[#d6e8dc] bg-[#f6fbf7] p-4 space-y-2"
+                className="rounded-2xl border border-[#d6e8dc] bg-[#fffdf7] p-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h4 className="text-sm font-extrabold text-[#1b7a45]">{v.title}</h4>
-                    {v.author && <p className="text-[11px] font-semibold text-[#5a7568]">{v.author}</p>}
+                    {v.author && (
+                      <p className="text-[11px] font-semibold text-[#5a7568]">{v.author}</p>
+                    )}
                   </div>
-                  <SpeakButton
-                    text={v.lines.join(' ')}
-                    lang={v.lang}
-                    size="sm"
-                  />
+                  <SpeakButton text={v.lines.join(' ')} lang={v.lang} size="sm" />
                 </div>
                 <div className="space-y-1 text-sm leading-relaxed text-[#17302b]">
                   {v.lines.map((line, li) => (

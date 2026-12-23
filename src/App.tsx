@@ -6,6 +6,7 @@ import {SplashScreen} from './components/brand/SplashScreen';
 import {ENGLISH_LESSONS, ENGLISH_MISCONCEPTIONS} from './data/english';
 import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
 import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
+import {getTextbookLesson} from './data/textbookIndex';
 import {playChime} from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
@@ -24,7 +25,7 @@ type OverlayView =
   | {kind: 'none'}
   | {kind: 'front-matter'; sectionId: string}
   | {kind: 'misconceptions'; filter: SubjectId | 'all'}
-  | {kind: 'lesson'; lesson: UnitLesson};
+  | {kind: 'lesson'; lesson: UnitLesson; mode: 'tb' | 'wb'};
 
 function loadJson<T>(key: string, fallback: T): T {
   try {
@@ -135,8 +136,18 @@ export default function App() {
     playChime('tap');
   };
 
-  const openLesson = (lesson: UnitLesson) => {
-    setOverlay({kind: 'lesson', lesson});
+  const openLesson = (lesson: UnitLesson, mode: 'tb' | 'wb' = 'wb') => {
+    setOverlay({kind: 'lesson', lesson, mode});
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    playChime('tap');
+  };
+
+  const openLessonById = (lessonId: string, mode: 'tb' | 'wb' = 'wb') => {
+    const allLessons = [...TELUGU_LESSONS, ...ENGLISH_LESSONS, ...MATHS_LESSONS];
+    const target = allLessons.find((l) => l.id === lessonId);
+    if (!target) return;
+    setTab(target.subject);
+    setOverlay({kind: 'lesson', lesson: target, mode});
     window.scrollTo({top: 0, behavior: 'smooth'});
     playChime('tap');
   };
@@ -147,6 +158,7 @@ export default function App() {
         <FrontMatterView
           initialSectionId={overlay.sectionId}
           onBack={() => setOverlay({kind: 'none'})}
+          onOpenLessonById={openLessonById}
         />
       );
     }
@@ -165,6 +177,8 @@ export default function App() {
       return (
         <UnitPlayerView
           lesson={overlay.lesson}
+          textbookLesson={getTextbookLesson(overlay.lesson.id)}
+          initialMode={overlay.mode}
           completedMap={completedMap}
           level={levels[overlay.lesson.id]}
           onMarkStepDone={handleMarkStepDone}

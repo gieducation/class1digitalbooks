@@ -1,4 +1,4 @@
-import {ArrowLeft, ChevronRight} from 'lucide-react';
+import {ArrowLeft, BookOpen, ChevronRight, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
 import {TracingCanvas} from '../components/TracingCanvas';
 import {SpeakButton} from '../components/SpeakButton';
@@ -18,12 +18,16 @@ import {SortingGame} from '../components/games/SortingGame';
 import {WordBuilder} from '../components/games/WordBuilder';
 import {WordPairGrid} from '../components/games/WordPairGrid';
 import {WordSearchGame} from '../components/games/WordSearchGame';
+import {TextbookPlayer} from '../components/textbook/TextbookPlayer';
 import {playChime} from '../lib/audio';
 import {assetUrl} from '../lib/assetUrl';
 import type {SelfCheckLevel, UnitLesson} from '../types/curriculum';
+import type {TextbookLesson} from '../types/textbook';
 
 interface UnitPlayerViewProps {
   lesson: UnitLesson;
+  textbookLesson?: TextbookLesson;
+  initialMode?: 'tb' | 'wb';
   completedMap: Record<string, boolean>;
   level?: SelfCheckLevel;
   onMarkStepDone: (stepKey: string) => void;
@@ -34,6 +38,8 @@ interface UnitPlayerViewProps {
 
 export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   lesson,
+  textbookLesson,
+  initialMode = 'wb',
   completedMap,
   level,
   onMarkStepDone,
@@ -41,6 +47,9 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   onBack,
   onToast,
 }) => {
+  const [mode, setMode] = useState<'tb' | 'wb'>(
+    initialMode === 'tb' && textbookLesson ? 'tb' : 'wb',
+  );
   const [stepIdx, setStepIdx] = useState(0);
   const [traceWordIdx, setTraceWordIdx] = useState(0);
 
@@ -385,62 +394,122 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         </button>
         <div className="text-right min-w-0">
           <p className="text-[11px] font-extrabold text-[#1b7a45]">
-            {lesson.number} · {lesson.pages}
+            {lesson.number} · {mode === 'tb' && textbookLesson ? textbookLesson.pages : lesson.pages}
           </p>
           <h2 className="text-base font-extrabold text-[#17302b] truncate">{lesson.title}</h2>
         </div>
       </div>
 
-      {/* Horizontal Step Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-        {lesson.steps.map((s, i) => {
-          const active = i === stepIdx;
-          const done = !!completedMap[`${lesson.id}:${s.id}`];
-          return (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => {
-                setStepIdx(i);
-                setTraceWordIdx(0);
-                playChime('tap');
-              }}
-              className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition whitespace-nowrap cursor-pointer ${
-                active
-                  ? 'bg-[#1b7a45] text-white shadow-sm'
-                  : done
-                    ? 'border-2 border-[#7ac796] bg-[#e6f4ea] text-[#1b7a45]'
-                    : 'border border-[#cbe4d4] bg-white text-[#2f4d3f] hover:bg-[#f1faf4]'
-              }`}
-            >
-              <span>{done ? '⭐' : s.emoji}</span>
-              <span>{s.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Active Game Card */}
-      <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-4 sm:p-5 shadow-[0_3px_14px_rgba(27,122,69,0.08)]">
-        {renderBlock()}
-
-        <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e6f0ea] pt-3.5">
-          <span className="text-xs font-bold text-[#4f6a5c]">
-            {stepIdx + 1} / {lesson.steps.length} {isDone ? '· ⭐ పూర్తి' : ''}
-          </span>
+      {/* Unified TB / WB Switch inside every lesson */}
+      {textbookLesson && (
+        <div
+          role="tablist"
+          aria-label="పాఠ్యపుస్తకం / వర్క్‌బుక్"
+          className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#cde3d5] bg-[#eef6f1] p-1.5"
+        >
           <button
             type="button"
-            onClick={goNext}
-            className="inline-flex items-center gap-1 rounded-xl bg-[#ffc83d] px-4 py-2 text-sm font-extrabold text-[#3c2a00] shadow-[0_3px_0_#d19a11] active:translate-y-0.5 cursor-pointer"
+            role="tab"
+            aria-selected={mode === 'tb'}
+            onClick={() => {
+              setMode('tb');
+              playChime('tap');
+            }}
+            className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
+              mode === 'tb'
+                ? 'bg-[#2466a8] text-white shadow-sm'
+                : 'text-[#2c4f6e] hover:bg-white/70'
+            }`}
           >
-            <span>{stepIdx < lesson.steps.length - 1 ? 'తర్వాతి ఆట' : 'పాఠాల జాబితాకు'}</span>
-            <ChevronRight className="h-4 w-4" />
+            <BookOpen className="h-4 w-4 shrink-0" />
+            <span>పాఠ్యపుస్తకం (Read)</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'wb'}
+            onClick={() => {
+              setMode('wb');
+              playChime('tap');
+            }}
+            className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
+              mode === 'wb'
+                ? 'bg-[#1b7a45] text-white shadow-sm'
+                : 'text-[#2b5240] hover:bg-white/70'
+            }`}
+          >
+            <PencilLine className="h-4 w-4 shrink-0" />
+            <span>వర్క్‌బుక్ (Practice)</span>
           </button>
         </div>
-      </section>
+      )}
 
-      {/* AP SCERT Self-Check Card */}
-      <SelfCheckCard lessonId={lesson.id} value={level} onChange={onSetLevel} />
+      {mode === 'tb' && textbookLesson ? (
+        <TextbookPlayer
+          lesson={textbookLesson}
+          completedMap={completedMap}
+          onMarkStepDone={onMarkStepDone}
+          onSwitchToWorkbook={() => {
+            setMode('wb');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            playChime('tap');
+          }}
+          onToast={onToast}
+        />
+      ) : (
+        <>
+          {/* Horizontal Step Pills */}
+          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {lesson.steps.map((s, i) => {
+              const active = i === stepIdx;
+              const done = !!completedMap[`${lesson.id}:${s.id}`];
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setStepIdx(i);
+                    setTraceWordIdx(0);
+                    playChime('tap');
+                  }}
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'bg-[#1b7a45] text-white shadow-sm'
+                      : done
+                        ? 'border-2 border-[#7ac796] bg-[#e6f4ea] text-[#1b7a45]'
+                        : 'border border-[#cbe4d4] bg-white text-[#2f4d3f] hover:bg-[#f1faf4]'
+                  }`}
+                >
+                  <span>{done ? '⭐' : s.emoji}</span>
+                  <span>{s.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Game Card */}
+          <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-4 sm:p-5 shadow-[0_3px_14px_rgba(27,122,69,0.08)]">
+            {renderBlock()}
+
+            <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e6f0ea] pt-3.5">
+              <span className="text-xs font-bold text-[#4f6a5c]">
+                {stepIdx + 1} / {lesson.steps.length} {isDone ? '· ⭐ పూర్తి' : ''}
+              </span>
+              <button
+                type="button"
+                onClick={goNext}
+                className="inline-flex items-center gap-1 rounded-xl bg-[#ffc83d] px-4 py-2 text-sm font-extrabold text-[#3c2a00] shadow-[0_3px_0_#d19a11] active:translate-y-0.5 cursor-pointer"
+              >
+                <span>{stepIdx < lesson.steps.length - 1 ? 'తర్వాతి ఆట' : 'పాఠాల జాబితాకు'}</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </section>
+
+          {/* AP SCERT Self-Check Card */}
+          <SelfCheckCard lessonId={lesson.id} value={level} onChange={onSetLevel} />
+        </>
+      )}
     </div>
   );
 };
