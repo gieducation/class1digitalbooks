@@ -1,9 +1,10 @@
 import {ArrowLeft, BookOpen, PencilLine} from 'lucide-react';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {SpeakButton} from '../components/SpeakButton';
 import {FRONT_MATTER_SECTIONS} from '../data/frontMatter';
 import {getTextbookLesson} from '../data/textbookIndex';
 import {assetUrl} from '../lib/assetUrl';
+import {stopSpeech} from '../lib/audio';
 
 interface FrontMatterViewProps {
   onBack: () => void;
@@ -17,6 +18,17 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
   onOpenLessonById,
 }) => {
   const [activeId, setActiveId] = useState(initialSectionId);
+
+  useEffect(() => {
+    stopSpeech();
+  }, [activeId]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
+
   const current =
     FRONT_MATTER_SECTIONS.find((s) => s.id === activeId) ?? FRONT_MATTER_SECTIONS[0];
 

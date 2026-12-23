@@ -1,6 +1,216 @@
 let audioCtx: AudioContext | null = null;
 let voiceWarned = false;
 
+export type SpeechStatus = 'idle' | 'playing' | 'paused';
+
+export interface SpeechSnapshot {
+  status: SpeechStatus;
+  sourceId: string | null;
+  text: string;
+  lang: 'te-IN' | 'en-IN';
+  chunkIndex: number;
+  chunkCount: number;
+}
+
+export interface SpeakOptions {
+  /** Stable identifier so a specific button/card can toggle Play → Stop cleanly. */
+  sourceId?: string;
+  /** If true (default false), tapping the same active source stops playback instead of restarting. */
+  toggle?: boolean;
+  /** If false, skip speaking when another voice clip is already playing or paused. */
+  interrupt?: boolean;
+}
+
+const IDLE_SNAPSHOT: SpeechSnapshot = {
+  status: 'idle',
+  sourceId: null,
+  text: '',
+  lang: 'te-IN',
+  chunkIndex: 0,
+  chunkCount: 0,
+};
+
+let snapshot: SpeechSnapshot = IDLE_SNAPSHOT;
+const listeners = new Set<() => void>();
+
+// Internal playback queue & generation guard so cancel() callbacks never leak into the next session.
+let sessionId = 0;
+let chunks: string[] = [];
+let currentChunk = 0;
+let currentLang: 'te-IN' | 'en-IN' = 'te-IN';
+let currentText = '';
+let currentSourceId: string | null = null;
+let activeFallback: ((message: string) => void) | undefined;
+let pauseKeepAliveTimer: number | null = null;
+let listenersAttached = false;
+
+function emit(): void {
+  listeners.forEach((cb) => cb());
+}
+
+function setSnapshot(next: SpeechSnapshot): void {
+  snapshot = next;
+  emit();
+}
+
+export function getSpeechSnapshot(): SpeechSnapshot {
+  return snapshot;
+}
+
+export function subscribeSpeech(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function isSpeechActiveFor(
+  state: SpeechSnapshot,
+  sourceId: string,
+  text: string,
+  lang: 'te-IN' | 'en-IN'
+): boolean {
+  if (state.status === 'idle') return false;
+  if (state.sourceId && sourceId) {
+    return state.sourceId === sourceId;
+  }
+  return state.text === text && state.lang === lang;
+}
+
+function clearPauseTimer(): void {
+  if (pauseKeepAliveTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(pauseKeepAliveTimer);
+    pauseKeepAliveTimer = null;
+  }
+}
+
+function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
+  const voices = window.speechSynthesis.getVoices();
+  const targetPrefix = lang.startsWith('te') ? 'te' : 'en';
+  return (
+    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
+    voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix))
+  );
+}
+
+function attachGlobalLifecycleListeners(): void {
+  if (listenersAttached || typeof window === 'undefined') return;
+  listenersAttached = true;
+
+  if ('speechSynthesis' in window) {
+    // Pre-warm voices on Android Chrome so the first tap finds Telugu voices reliably.
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      window.speechSynthesis.getVoices();
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && snapshot.status !== 'idle') {
+      stopSpeech();
+    }
+  });
+  window.addEventListener('pagehide', () => stopSpeech());
+  window.addEventListener('beforeunload', () => stopSpeech());
+}
+
+/**
+ * Splits longer passages into short sentence chunks so Android Chrome never drops
+ * long utterances after ~15s and Pause / Resume / Replay respond cleanly.
+ */
+function splitIntoChunks(rawText: string): string[] {
+  const normalized = rawText.replace(/\s+/g, ' ').trim();
+  if (!normalized) return [];
+
+  const parts = normalized
+    .split(/(?<=[.!?।])\s+|\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const result: string[] = [];
+  for (const part of parts) {
+    if (part.length <= 150) {
+      result.push(part);
+      continue;
+    }
+    // Further split very long sentences on commas/semicolons so each utterance stays responsive.
+    const subParts = part.split(/(?<=[,;:])\s+/);
+    let buffer = '';
+    for (const sub of subParts) {
+      if (buffer && buffer.length + sub.length + 1 > 150) {
+        result.push(buffer.trim());
+        buffer = sub;
+      } else {
+        buffer = buffer ? `${buffer} ${sub}` : sub;
+      }
+    }
+    if (buffer.trim()) result.push(buffer.trim());
+  }
+
+  return result.length > 0 ? result : [normalized];
+}
+
+function speakChunkAt(index: number, activeSession: number): void {
+  if (activeSession !== sessionId) return;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    stopSpeech();
+    return;
+  }
+
+  if (index >= chunks.length) {
+    // Finished reading cleanly.
+    clearPauseTimer();
+    chunks = [];
+    currentChunk = 0;
+    setSnapshot(IDLE_SNAPSHOT);
+    return;
+  }
+
+  const synth = window.speechSynthesis;
+  const match = getBestVoice(currentLang);
+  currentChunk = index;
+
+  setSnapshot({
+    status: 'playing',
+    sourceId: currentSourceId,
+    text: currentText,
+    lang: currentLang,
+    chunkIndex: index,
+    chunkCount: chunks.length,
+  });
+
+  try {
+    const utter = new SpeechSynthesisUtterance(chunks[index]);
+    utter.lang = match ? match.lang : currentLang;
+    if (match) utter.voice = match;
+    utter.rate = currentLang.startsWith('te') ? 0.88 : 0.85;
+    utter.pitch = 1.05;
+
+    utter.onend = () => {
+      if (activeSession !== sessionId) return;
+      if (snapshot.status === 'paused') return;
+      speakChunkAt(index + 1, activeSession);
+    };
+
+    utter.onerror = (event) => {
+      if (activeSession !== sessionId) return;
+      if (event.error === 'canceled' || event.error === 'interrupted') return;
+      // Skip a problematic chunk gracefully or end if last.
+      if (index + 1 < chunks.length) {
+        speakChunkAt(index + 1, activeSession);
+      } else {
+        stopSpeech();
+      }
+    };
+
+    synth.speak(utter);
+  } catch {
+    playChime('tap');
+    stopSpeech();
+  }
+}
+
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const Ctor =
@@ -21,7 +231,13 @@ export function playChime(type: 'tap' | 'success' | 'retry' | 'star' = 'tap'): v
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const playNote = (freq: number, start: number, duration: number, gainVal: number, wave: OscillatorType) => {
+  const playNote = (
+    freq: number,
+    start: number,
+    duration: number,
+    gainVal: number,
+    wave: OscillatorType
+  ) => {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = wave;
@@ -52,11 +268,97 @@ export function playChime(type: 'tap' | 'success' | 'retry' | 'star' = 'tap'): v
   }
 }
 
+export function stopSpeech(): void {
+  sessionId += 1;
+  clearPauseTimer();
+  chunks = [];
+  currentChunk = 0;
+
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore browser quirks
+    }
+  }
+
+  if (snapshot.status !== 'idle') {
+    setSnapshot(IDLE_SNAPSHOT);
+  }
+}
+
+export function pauseSpeech(): void {
+  if (snapshot.status !== 'playing') return;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+  // Bump session and cancel active utterance so Pause works identically on Android Chrome & desktop.
+  // Resume will cleanly restart from currentChunk.
+  sessionId += 1;
+  clearPauseTimer();
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // Ignore
+  }
+  setSnapshot({
+    ...snapshot,
+    status: 'paused',
+    chunkIndex: currentChunk,
+  });
+}
+
+export function resumeSpeech(): void {
+  if (snapshot.status !== 'paused' || chunks.length === 0) return;
+  sessionId += 1;
+  const activeSession = sessionId;
+  speakChunkAt(currentChunk, activeSession);
+}
+
+export function replaySpeech(): void {
+  if (!currentText || snapshot.status === 'idle') return;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+  sessionId += 1;
+  clearPauseTimer();
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // Ignore
+  }
+  if (chunks.length === 0) {
+    chunks = splitIntoChunks(currentText);
+  }
+  currentChunk = 0;
+  speakChunkAt(0, sessionId);
+}
+
 export function speakText(
   text: string,
   lang: 'te-IN' | 'en-IN' = 'te-IN',
-  onFallback?: (message: string) => void
+  onFallback?: (message: string) => void,
+  options?: SpeakOptions
 ): void {
+  attachGlobalLifecycleListeners();
+  const clean = text.trim();
+  if (!clean) return;
+
+  const sourceId = options?.sourceId ?? null;
+
+  // If requested, tapping the same active button again stops playback immediately.
+  if (
+    options?.toggle &&
+    snapshot.status !== 'idle' &&
+    isSpeechActiveFor(snapshot, sourceId ?? '', clean, lang)
+  ) {
+    stopSpeech();
+    return;
+  }
+
+  // Allow short praise cues to skip interrupting an active reading session.
+  if (options?.interrupt === false && snapshot.status !== 'idle') {
+    return;
+  }
+
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     playChime('tap');
     if (onFallback) {
@@ -66,32 +368,38 @@ export function speakText(
   }
 
   const synth = window.speechSynthesis;
-  const voices = synth.getVoices();
-  const targetPrefix = lang.startsWith('te') ? 'te' : 'en';
-  const match =
-    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix));
-
+  const match = getBestVoice(lang);
   if (!match && lang.startsWith('te')) {
     playChime('tap');
     if (!voiceWarned && onFallback) {
       voiceWarned = true;
-      onFallback('తెలుగు వాయిస్ కోసం: ఫోన్ సెట్టింగ్స్ → Text-to-speech లో Telugu ప్యాక్ డౌన్‌లోడ్ చేయండి.');
+      onFallback(
+        'తెలుగు వాయిస్ కోసం: ఫోన్ సెట్టింగ్స్ → Text-to-speech లో Telugu ప్యాక్ డౌన్‌లోడ్ చేయండి.'
+      );
     }
     return;
   }
 
+  sessionId += 1;
+  const activeSession = sessionId;
+  clearPauseTimer();
   try {
     synth.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = match ? match.lang : lang;
-    if (match) utter.voice = match;
-    utter.rate = lang.startsWith('te') ? 0.88 : 0.85;
-    utter.pitch = 1.05;
-    synth.speak(utter);
   } catch {
-    playChime('tap');
+    // Ignore
   }
+
+  currentText = clean;
+  currentLang = lang;
+  currentSourceId = sourceId;
+  activeFallback = onFallback;
+  chunks = splitIntoChunks(clean);
+  currentChunk = 0;
+
+  // Keep reference clear for lint cleanliness
+  void activeFallback;
+
+  speakChunkAt(0, activeSession);
 }
 
 export function splitTeluguGraphemes(word: string): string[] {
@@ -103,3 +411,5 @@ export function splitTeluguGraphemes(word: string): string[] {
   }
   return Array.from(clean);
 }
+
+attachGlobalLifecycleListeners();

@@ -7,7 +7,7 @@ import {ENGLISH_LESSONS, ENGLISH_MISCONCEPTIONS} from './data/english';
 import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
 import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
 import {getTextbookLesson} from './data/textbookIndex';
-import {playChime} from './lib/audio';
+import {playChime, stopSpeech} from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
 import {FrontMatterView} from './views/FrontMatterView';
@@ -68,6 +68,11 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [levels]);
+
+  // Always silence active speech when navigating between tabs, overlays, or lessons.
+  useEffect(() => {
+    stopSpeech();
+  }, [tab, overlay]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);

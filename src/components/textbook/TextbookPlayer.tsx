@@ -1,6 +1,6 @@
 import {ChevronRight, PencilLine} from 'lucide-react';
-import React, {useState} from 'react';
-import {playChime} from '../../lib/audio';
+import React, {useEffect, useState} from 'react';
+import {playChime, stopSpeech} from '../../lib/audio';
 import type {TextbookLesson} from '../../types/textbook';
 import {LetterGridCard, PictureWordsCard, WordBankCard, WriteCreateCard} from './TbPracticeCards';
 import {ListenStoryCard, ReadCircleCard, RhymeCard} from './TbReadingCards';
@@ -22,6 +22,17 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
   onToast,
 }) => {
   const [stepIdx, setStepIdx] = useState(0);
+
+  useEffect(() => {
+    stopSpeech();
+  }, [stepIdx, lesson.id]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
+
   const step = lesson.steps[stepIdx] ?? lesson.steps[0];
   const stepKey = `tb:${lesson.id}:${step.id}`;
   const isDone = !!completedMap[stepKey];

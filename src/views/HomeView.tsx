@@ -1,10 +1,71 @@
-import {Volume2} from 'lucide-react';
-import React, {useEffect, useRef, useState} from 'react';
+import {Pause, Play, RotateCcw, Square, Volume2} from 'lucide-react';
+import React from 'react';
 import {SpeakButton} from '../components/SpeakButton';
 import {getTodayQuotePair} from '../data/dailyQuotes';
-import {speakText} from '../lib/audio';
+import {useSpeechState} from '../hooks/useSpeechState';
+import {pauseSpeech, replaySpeech, resumeSpeech, speakText, stopSpeech} from '../lib/audio';
 import {BRAND} from '../lib/brand';
 import type {SubjectId} from '../types/curriculum';
+
+const DailyInlineControls: React.FC<{
+  active: boolean;
+  playing: boolean;
+}> = ({active, playing}) => {
+  if (!active) {
+    return (
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00] transition">
+        <Volume2 className="h-4 w-4" aria-hidden="true" />
+      </span>
+    );
+  }
+
+  return (
+    <div
+      role="group"
+      aria-label="వాయిస్ నియంత్రణ"
+      onClick={(e) => e.stopPropagation()}
+      className={`inline-flex items-center gap-1 rounded-full border px-1 py-0.5 shrink-0 ${
+        playing
+          ? 'border-[#1b7a45] bg-[#eefaf2]'
+          : 'border-[#d99a0e] bg-[#fffaf0]'
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => (playing ? pauseSpeech() : resumeSpeech())}
+        aria-label={playing ? 'పాజ్ చేయి' : 'కొనసాగించు'}
+        title={playing ? 'పాజ్' : 'కొనసాగించు'}
+        className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-white active:scale-95 transition cursor-pointer ${
+          playing ? 'bg-[#1b7a45] hover:bg-[#156337]' : 'bg-[#d99a0e] hover:bg-[#b88009]'
+        }`}
+      >
+        {playing ? (
+          <Pause className="h-3.5 w-3.5 fill-current" />
+        ) : (
+          <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
+        )}
+      </button>
+      <button
+        type="button"
+        onClick={() => replaySpeech()}
+        aria-label="మళ్ళీ వినండి"
+        title="మళ్ళీ వినండి"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00] hover:bg-[#ffe89e] active:scale-95 transition cursor-pointer"
+      >
+        <RotateCcw className="h-3 w-3" />
+      </button>
+      <button
+        type="button"
+        onClick={() => stopSpeech()}
+        aria-label="ఆపండి"
+        title="ఆపండి"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e0527d] bg-[#ffe8ec] text-[#9e1c47] hover:bg-[#ffd6de] active:scale-95 transition cursor-pointer"
+      >
+        <Square className="h-2.5 w-2.5 fill-current" />
+      </button>
+    </div>
+  );
+};
 
 const SocialTile: React.FC<{
   href: string;
@@ -63,27 +124,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
 }) => {
   const overallPct = totalSteps > 0 ? Math.round((totalCompleted / totalSteps) * 100) : 0;
   const {sukthi, manchiMaata} = getTodayQuotePair();
-  const [activeDaily, setActiveDaily] = useState<'sukthi' | 'manchi' | null>(null);
-  const activeTimerRef = useRef<number | null>(null);
+  const speech = useSpeechState();
+  const isSukthiActive = speech.status !== 'idle' && speech.sourceId === 'home-daily-sukthi';
+  const isManchiActive = speech.status !== 'idle' && speech.sourceId === 'home-daily-manchi';
 
-  useEffect(() => {
-    return () => {
-      if (activeTimerRef.current !== null) {
-        window.clearTimeout(activeTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handlePlayDaily = (kind: 'sukthi' | 'manchi', speechText: string) => {
-    setActiveDaily(kind);
-    speakText(speechText, 'te-IN');
-    if (activeTimerRef.current !== null) {
-      window.clearTimeout(activeTimerRef.current);
-    }
-    activeTimerRef.current = window.setTimeout(() => {
-      setActiveDaily(null);
-      activeTimerRef.current = null;
-    }, 2200);
+  const handlePlayDaily = (sourceId: string, speechText: string) => {
+    speakText(speechText, 'te-IN', undefined, {sourceId, toggle: true});
   };
 
   return (
@@ -279,31 +325,42 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         {/* Daily Sukthi (Suri side) & Daily Manchi Maata (Subbu side) */}
         <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
+          <div
+            role="button"
+            tabIndex={0}
             onClick={() =>
               handlePlayDaily(
-                'sukthi',
+                'home-daily-sukthi',
                 `ఈ రోజు సూక్తి. ${sukthi.quote} భావం: ${sukthi.meaning}`
               )
             }
-            aria-label={`ఈ రోజు సూక్తి వినండి: ${sukthi.quote}`}
-            className={`relative text-left rounded-2xl border-2 border-[#4ea86d] bg-gradient-to-br from-[#f1fcf4] via-white to-[#e9f8ee] p-3.5 shadow-[0_3px_10px_rgba(27,122,69,0.08)] transition active:scale-[0.98] cursor-pointer ${
-              activeDaily === 'sukthi' ? 'ring-2 ring-[#1b7a45]/40 border-[#1b7a45]' : 'hover:border-[#2d8e52]'
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handlePlayDaily(
+                  'home-daily-sukthi',
+                  `ఈ రోజు సూక్తి. ${sukthi.quote} భావం: ${sukthi.meaning}`
+                );
+              }
+            }}
+            aria-label={isSukthiActive ? 'ఈ రోజు సూక్తి ఆపండి' : `ఈ రోజు సూక్తి వినండి: ${sukthi.quote}`}
+            className={`relative text-left rounded-2xl border-2 border-[#4ea86d] bg-gradient-to-br from-[#f1fcf4] via-white to-[#e9f8ee] p-3.5 shadow-[0_3px_10px_rgba(27,122,69,0.08)] transition active:scale-[0.99] cursor-pointer ${
+              isSukthiActive ? 'ring-2 ring-[#1b7a45]/45 border-[#1b7a45]' : 'hover:border-[#2d8e52]'
             }`}
           >
             <span
               aria-hidden="true"
               className="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-l-2 border-t-2 border-[#4ea86d] bg-[#f1fcf4]"
             />
-            <div className="flex items-center justify-between gap-2 mb-1.5">
+            <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[34px]">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#dff3e6] px-2.5 py-0.5 text-xs font-extrabold text-[#166538]">
                 <span aria-hidden="true">✨</span>
                 <span>ఈ రోజు సూక్తి</span>
               </span>
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00]">
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <DailyInlineControls
+                active={isSukthiActive}
+                playing={isSukthiActive && speech.status === 'playing'}
+              />
             </div>
             <p className="text-sm sm:text-[15px] font-extrabold leading-snug text-[#143025]">
               “{sukthi.quote}”
@@ -311,33 +368,44 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#2f5440]">
               <span className="font-extrabold text-[#166538]">భావం:</span> {sukthi.meaning}
             </p>
-          </button>
+          </div>
 
-          <button
-            type="button"
+          <div
+            role="button"
+            tabIndex={0}
             onClick={() =>
               handlePlayDaily(
-                'manchi',
+                'home-daily-manchi',
                 `ఈ రోజు మంచి మాట. ${manchiMaata.quote} భావం: ${manchiMaata.meaning}`
               )
             }
-            aria-label={`ఈ రోజు మంచి మాట వినండి: ${manchiMaata.quote}`}
-            className={`relative text-left rounded-2xl border-2 border-[#e5b83b] bg-gradient-to-br from-[#fffaf0] via-white to-[#fff4d6] p-3.5 shadow-[0_3px_10px_rgba(181,128,12,0.1)] transition active:scale-[0.98] cursor-pointer ${
-              activeDaily === 'manchi' ? 'ring-2 ring-[#d99a0e]/40 border-[#c98b08]' : 'hover:border-[#d49f17]'
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handlePlayDaily(
+                  'home-daily-manchi',
+                  `ఈ రోజు మంచి మాట. ${manchiMaata.quote} భావం: ${manchiMaata.meaning}`
+                );
+              }
+            }}
+            aria-label={isManchiActive ? 'ఈ రోజు మంచి మాట ఆపండి' : `ఈ రోజు మంచి మాట వినండి: ${manchiMaata.quote}`}
+            className={`relative text-left rounded-2xl border-2 border-[#e5b83b] bg-gradient-to-br from-[#fffaf0] via-white to-[#fff4d6] p-3.5 shadow-[0_3px_10px_rgba(181,128,12,0.1)] transition active:scale-[0.99] cursor-pointer ${
+              isManchiActive ? 'ring-2 ring-[#d99a0e]/45 border-[#c98b08]' : 'hover:border-[#d49f17]'
             }`}
           >
             <span
               aria-hidden="true"
               className="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-l-2 border-t-2 border-[#e5b83b] bg-[#fffaf0]"
             />
-            <div className="flex items-center justify-between gap-2 mb-1.5">
+            <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[34px]">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#ffefc2] px-2.5 py-0.5 text-xs font-extrabold text-[#704b00]">
                 <span aria-hidden="true">🌟</span>
                 <span>ఈ రోజు మంచి మాట</span>
               </span>
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00]">
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <DailyInlineControls
+                active={isManchiActive}
+                playing={isManchiActive && speech.status === 'playing'}
+              />
             </div>
             <p className="text-sm sm:text-[15px] font-extrabold leading-snug text-[#3d2900]">
               “{manchiMaata.quote}”
@@ -345,7 +413,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#5c4314]">
               <span className="font-extrabold text-[#704b00]">భావం:</span> {manchiMaata.meaning}
             </p>
-          </button>
+          </div>
         </div>
 
         {/* Welcome Message Banner */}

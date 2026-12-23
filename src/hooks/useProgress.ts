@@ -31,7 +31,7 @@ export function useProgress(onToast: (message: string) => void) {
       });
       playChime('star');
       onToast(message);
-      speakText(lang === 'te-IN' ? 'శభాష్' : 'Great job!', lang);
+      speakText(lang === 'te-IN' ? 'శభాష్' : 'Great job!', lang, undefined, {interrupt: false});
     },
     [onToast]
   );

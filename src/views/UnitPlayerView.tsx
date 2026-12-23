@@ -1,5 +1,5 @@
 import {ArrowLeft, BookOpen, ChevronRight, PencilLine} from 'lucide-react';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {TracingCanvas} from '../components/TracingCanvas';
 import {SpeakButton} from '../components/SpeakButton';
 import {
@@ -19,7 +19,7 @@ import {WordBuilder} from '../components/games/WordBuilder';
 import {WordPairGrid} from '../components/games/WordPairGrid';
 import {WordSearchGame} from '../components/games/WordSearchGame';
 import {TextbookPlayer} from '../components/textbook/TextbookPlayer';
-import {playChime} from '../lib/audio';
+import {playChime, speakText, stopSpeech} from '../lib/audio';
 import {assetUrl} from '../lib/assetUrl';
 import type {SelfCheckLevel, UnitLesson} from '../types/curriculum';
 import type {TextbookLesson} from '../types/textbook';
@@ -52,6 +52,16 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   );
   const [stepIdx, setStepIdx] = useState(0);
   const [traceWordIdx, setTraceWordIdx] = useState(0);
+
+  useEffect(() => {
+    stopSpeech();
+  }, [mode, stepIdx, lesson.id]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
 
   const step = lesson.steps[stepIdx] ?? lesson.steps[0];
   const stepKey = `${lesson.id}:${step.id}`;
@@ -99,12 +109,11 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                   type="button"
                   onClick={() => {
                     playChime('tap');
-                    if (c.speak && 'speechSynthesis' in window) {
-                      const u = new SpeechSynthesisUtterance(c.speak);
-                      u.lang = lesson.lang;
-                      u.rate = 0.9;
-                      window.speechSynthesis.cancel();
-                      window.speechSynthesis.speak(u);
+                    if (c.speak) {
+                      speakText(c.speak, lesson.lang, onToast, {
+                        sourceId: `unit-card-${lesson.id}-${stepIdx}-${idx}`,
+                        toggle: true,
+                      });
                     }
                   }}
                   className="rounded-2xl border-2 border-[#d4e8db] bg-[#f6fbf7] p-3 text-center hover:border-[#1b7a45] hover:bg-[#e6f4ea] active:scale-[0.98] transition cursor-pointer"
