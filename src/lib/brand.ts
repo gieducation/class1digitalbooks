@@ -11,6 +11,7 @@ export const BRAND = {
   headmasterSubtitle: 'వారి మార్గదర్శకంలో',
   whatsappNumber: '918985361991',
   whatsappUrl: 'https://wa.me/918985361991',
+  appShareUrl: 'https://gieducation.github.io/class1digitalbook',
   logoImg: assetUrl('/assets/aistudio/WhatsApp_Image_2026-12-22_at_9.08.56_PM_c3979da4.jpeg'),
   schoolImg: assetUrl('/assets/aistudio/WhatsApp_Image_2026-12-22_at_9.06.45_PM__2__0ccbd480.jpeg'),
   headmasterImg: assetUrl('/assets/aistudio/WhatsApp_Image_2026-12-22_at_9.06.45_PM__1__b7dc8bb6.jpeg'),

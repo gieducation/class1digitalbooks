@@ -242,6 +242,7 @@ export default function App() {
           subjectStats={subjectStats}
           levels={levels}
           onResetAll={handleResetAll}
+          onToast={showToast}
         />
       );
     }
