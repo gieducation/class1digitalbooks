@@ -228,6 +228,17 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
                 </div>
               </div>
 
+              <label className="block space-y-1">
+                <span className="text-xs font-bold text-[#2c4a3e]">పుట్టిన తేదీ (Date of Birth)</span>
+                <input
+                  type="date"
+                  value={draft.dob}
+                  max={new Date().toISOString().split('T')[0]}
+                  onChange={(e) => setDraft((prev) => ({...prev, dob: e.target.value}))}
+                  className="w-full rounded-xl border-2 border-[#d4e8db] bg-white px-3.5 py-2 text-sm font-bold text-[#17302b] outline-none focus:border-[#1b7a45]"
+                />
+              </label>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <label className="block space-y-1">
                   <span className="text-xs font-bold text-[#2c4a3e]">అమ్మ పేరు</span>

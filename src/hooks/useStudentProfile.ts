@@ -7,6 +7,7 @@ export interface StudentProfile {
   name: string;
   photoDataUrl: string;
   gender: StudentGender;
+  dob: string;
   motherName: string;
   fatherName: string;
   address: string;
@@ -23,6 +24,7 @@ export const EMPTY_STUDENT_PROFILE: StudentProfile = {
   name: '',
   photoDataUrl: '',
   gender: '',
+  dob: '',
   motherName: '',
   fatherName: '',
   address: '',

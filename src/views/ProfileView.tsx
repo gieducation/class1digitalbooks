@@ -26,6 +26,34 @@ const SUBJECT_LABEL = {
   maths: '🔢 గణితం',
 } as const;
 
+const TELUGU_MONTHS = [
+  'జనవరి',
+  'ఫిబ్రవరి',
+  'మార్చి',
+  'ఏప్రిల్',
+  'మే',
+  'జూన్',
+  'జూలై',
+  'ఆగస్టు',
+  'సెప్టెంబర్',
+  'అక్టోబర్',
+  'నవంబర్',
+  'డిసెంబర్',
+] as const;
+
+function formatDob(isoDate: string): string {
+  if (!isoDate) return '';
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  const year = parts[0];
+  const monthIdx = parseInt(parts[1], 10) - 1;
+  const day = parseInt(parts[2], 10);
+  if (Number.isNaN(monthIdx) || Number.isNaN(day) || monthIdx < 0 || monthIdx > 11) {
+    return isoDate;
+  }
+  return `${day} ${TELUGU_MONTHS[monthIdx]} ${year}`;
+}
+
 const SHARE_MESSAGE =
   `డిజిటల్ మన బడి — 1వ తరగతి (సెమ్-2) 📚✨\n` +
   `పిల్లల కోసం ఆడియో, పాఠాలు మరియు ఆటలతో కూడిన అద్భుతమైన డిజిటల్ పుస్తకం!\n` +
@@ -121,10 +149,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     profile.name ||
       profile.photoDataUrl ||
       profile.gender ||
+      profile.dob ||
       hasParentsOrAddress ||
       favouriteItems.length > 0 ||
       profile.dream,
   );
+  const formattedDob = formatDob(profile.dob);
 
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(SHARE_MESSAGE)}`;
 
@@ -161,19 +191,38 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Digital School Student ID Card */}
-      <section className="overflow-hidden rounded-[26px] border-2 border-[#b9dfc6] bg-white shadow-[0_6px_20px_rgba(27,122,69,0.10)]">
-        {/* School ID Top Ribbon */}
-        <div className="relative bg-gradient-to-r from-[#145a32] via-[#1b7a45] to-[#238e53] px-4 pt-3.5 pb-12 text-white">
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-extrabold tracking-wide text-[#e8f8ee]">
-                {BRAND.schoolName}
-              </p>
-              <p className="text-[10px] font-semibold text-[#c5ebd3]">
-                1వ తరగతి · సెమిస్టర్ 2 · విద్యార్థి కార్డ్
-              </p>
+      {/* Official Digital Mana Badi Student ID Card */}
+      <section className="overflow-hidden rounded-[26px] border-2 border-[#1b7a45]/40 bg-white shadow-[0_10px_28px_rgba(20,90,50,0.14)]">
+        {/* School ID Top Branded Header */}
+        <div className="relative bg-gradient-to-br from-[#11522e] via-[#1b7a45] to-[#238e53] px-4 pt-3 pb-3.5 text-white">
+          {/* Lanyard slot detail */}
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-2.5 h-2 w-12 rounded-full bg-[#0a361e]/55 ring-1 ring-white/25"
+          />
+
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#f5c84c] bg-white p-0.5 shadow-sm">
+                <img
+                  src={BRAND.logoImg}
+                  alt={BRAND.appName}
+                  className="h-full w-full rounded-full object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <h2 className="truncate text-base font-extrabold leading-tight tracking-tight text-white">
+                  {BRAND.appName}
+                </h2>
+                <p className="truncate text-[10px] font-bold tracking-wide text-[#d4f2df]">
+                  {BRAND.schoolName}
+                </p>
+                <p className="text-[9px] font-extrabold uppercase tracking-wider text-[#ffe082]">
+                  విద్యార్థి ఐడి కార్డ్ · STUDENT ID
+                </p>
+              </div>
             </div>
+
             <button
               type="button"
               onClick={() => {
@@ -181,123 +230,176 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 setEditorOpen(true);
               }}
               aria-label="ప్రొఫైల్ మార్చు"
-              className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/35 bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur-sm hover:bg-white/25 active:scale-95 transition cursor-pointer"
+              className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#ffe082]/55 bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur-sm hover:bg-white/25 active:scale-95 transition cursor-pointer"
             >
               <Edit3 className="h-3 w-3" />
-              <span>{hasAnyProfileData ? 'మార్చు' : 'వివరాలు పెట్టు'}</span>
+              <span>{hasAnyProfileData ? 'మార్చు' : 'వివరాలు'}</span>
             </button>
           </div>
         </div>
 
-        {/* Overlapping Circular Student Photo */}
-        <div className="relative -mt-10 px-5 pb-5 text-center">
-          <div className="relative mx-auto h-28 w-28">
-            <div className="h-full w-full overflow-hidden rounded-full border-4 border-white bg-[#f4fbf6] shadow-[0_4px_14px_rgba(20,90,50,0.22)] ring-2 ring-[#1b7a45]">
-              <img
-                src={profile.photoDataUrl || BRAND.suriSubbuImg}
-                alt={profile.name || 'సూరి మరియు సుబ్బు'}
-                className={
-                  profile.photoDataUrl
-                    ? 'h-full w-full object-cover'
-                    : 'h-full w-full object-contain p-1.5'
-                }
-              />
+        {/* Gold Signature Stripe */}
+        <div
+          aria-hidden="true"
+          className="h-1.5 bg-gradient-to-r from-[#d4a017] via-[#ffe082] to-[#d4a017]"
+        />
+
+        {/* ID Card Body */}
+        {!hasAnyProfileData ? (
+          <div className="px-5 py-6 text-center bg-gradient-to-b from-white to-[#f5fbf7]">
+            <div className="relative mx-auto h-24 w-24">
+              <div className="h-full w-full overflow-hidden rounded-full border-4 border-[#1b7a45] bg-[#f4fbf6] shadow-sm">
+                <img
+                  src={BRAND.suriSubbuImg}
+                  alt="సూరి మరియు సుబ్బు"
+                  className="h-full w-full object-contain p-1.5"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setAutoOpenPhoto(true);
+                  setEditorOpen(true);
+                }}
+                aria-label="ఫోటో అప్‌లోడ్ చేయండి"
+                className="absolute bottom-0 right-0 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#1b7a45] text-white shadow-md hover:bg-[#156337] cursor-pointer"
+              >
+                <Camera className="h-3.5 w-3.5" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setAutoOpenPhoto(true);
-                setEditorOpen(true);
-              }}
-              aria-label="ఫోటో అప్‌లోడ్ లేదా మార్చు"
-              title="ఫోటో మార్చు"
-              className="absolute bottom-0 right-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#1b7a45] text-white shadow-md hover:bg-[#156337] active:scale-95 transition cursor-pointer"
-            >
-              <Camera className="h-4 w-4" />
-            </button>
-          </div>
-
-          <h2 className="mt-3 text-xl font-extrabold text-[#17302b]">
-            {profile.name || 'నా ప్రొఫైల్ & ప్రగతి'}
-          </h2>
-
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-            {profile.gender && (
-              <span className="rounded-full border border-[#b9dfc6] bg-[#e6f4ea] px-3 py-1 text-xs font-extrabold text-[#145a32]">
-                {GENDER_LABEL[profile.gender]}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ffc83d] bg-[#fff5d6] px-3.5 py-1 text-xs sm:text-sm font-extrabold text-[#5c3e00]">
-              <span>⭐</span>
-              <span>
-                {totalDone} / {totalSteps} ({pct}%)
-              </span>
-            </span>
-          </div>
-
-          {!hasAnyProfileData && (
+            <h3 className="mt-3 text-lg font-extrabold text-[#17302b]">
+              మీ డిజిటల్ మన బడి ఐడి కార్డ్ తయారు చేయండి!
+            </h3>
+            <p className="mt-1 text-xs font-semibold text-[#4a6658]">
+              పేరు, ఫోటో, పుట్టిన తేదీ & మీ ఇష్టాలను సేవ్ చేస్తే మీ స్కూల్ ఐడి కార్డ్ ఇక్కడ అందంగా కనిపిస్తుంది.
+            </p>
             <button
               type="button"
               onClick={() => {
                 setAutoOpenPhoto(false);
                 setEditorOpen(true);
               }}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1b7a45] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#156337] active:scale-95 transition cursor-pointer"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1b7a45] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_3px_0_#11522e] hover:bg-[#156337] active:scale-95 transition cursor-pointer"
             >
               <Camera className="h-4 w-4" />
               <span>వివరాలు & ఫోటో పెట్టు</span>
             </button>
-          )}
+          </div>
+        ) : (
+          <div className="relative bg-gradient-to-br from-white via-[#fcfefd] to-[#f1f9f4] px-4 py-4 space-y-3.5">
+            {/* Subtle watermark logo */}
+            <img
+              src={BRAND.logoImg}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 top-2 h-24 w-24 object-contain opacity-[0.05] select-none"
+            />
 
-          {/* Family & Address Section */}
-          {hasParentsOrAddress && (
-            <div className="mt-4 rounded-2xl border border-[#d6eadc] bg-[#f5fbf7] p-3.5 text-left space-y-2">
-              <p className="text-[11px] font-extrabold text-[#1b7a45]">
-                👨‍👩‍👧 కుటుంబం & చిరునామా
-              </p>
-              <div className="space-y-2">
-                {profile.motherName && (
-                  <div className="flex items-start gap-2.5 rounded-xl bg-white px-3 py-2 border border-[#e3efe7]">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#fcebf1] text-sm">
-                      👩
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold text-[#5a7567]">అమ్మ పేరు</p>
-                      <p className="text-xs font-extrabold text-[#17302b] break-words">
-                        {profile.motherName}
-                      </p>
-                    </div>
+            {/* Main Identity Row: Photo + Primary Fields */}
+            <div className="relative flex items-center gap-3.5">
+              {/* Portrait Student Photo */}
+              <div className="relative shrink-0">
+                <div className="h-24 w-24 overflow-hidden rounded-2xl border-[3px] border-[#1b7a45] bg-[#f4fbf6] shadow-[0_4px_12px_rgba(20,90,50,0.18)] ring-2 ring-[#f5c84c]/70">
+                  <img
+                    src={profile.photoDataUrl || BRAND.suriSubbuImg}
+                    alt={profile.name || 'విద్యార్థి ఫోటో'}
+                    className={
+                      profile.photoDataUrl
+                        ? 'h-full w-full object-cover'
+                        : 'h-full w-full object-contain p-1.5'
+                    }
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoOpenPhoto(true);
+                    setEditorOpen(true);
+                  }}
+                  aria-label="ఫోటో మార్చు"
+                  title="ఫోటో మార్చు"
+                  className="absolute -bottom-1.5 -right-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#1b7a45] text-white shadow-md hover:bg-[#156337] active:scale-95 transition cursor-pointer"
+                >
+                  <Camera className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              {/* Primary ID Fields */}
+              <div className="min-w-0 flex-1 space-y-1.5 text-left">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5a7567]">
+                    పేరు / Name
+                  </p>
+                  <h3 className="text-lg font-extrabold leading-tight text-[#143326] break-words">
+                    {profile.name || 'విద్యార్థి'}
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 gap-1 text-xs">
+                  <div className="flex flex-wrap items-baseline gap-x-1.5">
+                    <span className="font-extrabold text-[#1b7a45]">తరగతి:</span>
+                    <span className="font-extrabold text-[#17302b]">1వ తరగతి · సెమ్-2</span>
                   </div>
-                )}
-                {profile.fatherName && (
-                  <div className="flex items-start gap-2.5 rounded-xl bg-white px-3 py-2 border border-[#e3efe7]">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e8f2fc] text-sm">
-                      👨
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold text-[#5a7567]">నాన్న పేరు</p>
-                      <p className="text-xs font-extrabold text-[#17302b] break-words">
-                        {profile.fatherName}
-                      </p>
+                  {formattedDob && (
+                    <div className="flex flex-wrap items-baseline gap-x-1.5">
+                      <span className="font-extrabold text-[#1b7a45]">పుట్టిన తేదీ:</span>
+                      <span className="font-bold text-[#17302b]">{formattedDob}</span>
                     </div>
-                  </div>
-                )}
-                {profile.address && (
-                  <div className="flex items-start gap-2.5 rounded-xl bg-white px-3 py-2 border border-[#e3efe7]">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e6f4ea] text-[#1b7a45]">
-                      <Home className="h-3.5 w-3.5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold text-[#5a7567]">చిరునామా</p>
-                      <p className="text-xs font-extrabold text-[#17302b] break-words">
-                        {profile.address}
-                      </p>
-                    </div>
-                  </div>
+                  )}
+                </div>
+
+                {profile.gender && (
+                  <span className="inline-flex items-center rounded-full border border-[#b9dfc6] bg-[#e6f4ea] px-2.5 py-0.5 text-[11px] font-extrabold text-[#145a32]">
+                    {GENDER_LABEL[profile.gender]}
+                  </span>
                 )}
               </div>
             </div>
-          )}
+
+            {/* Secondary Official Details: Parents & Address */}
+            {hasParentsOrAddress && (
+              <div className="relative rounded-2xl border border-[#d6eadc] bg-white/90 px-3 py-2.5 space-y-1.5">
+                {profile.motherName && (
+                  <div className="flex items-start gap-2 text-xs">
+                    <span className="shrink-0 font-extrabold text-[#1b7a45] min-w-[74px]">
+                      👩 అమ్మ పేరు
+                    </span>
+                    <span className="font-bold text-[#17302b] break-words">: {profile.motherName}</span>
+                  </div>
+                )}
+                {profile.fatherName && (
+                  <div className="flex items-start gap-2 text-xs">
+                    <span className="shrink-0 font-extrabold text-[#1b7a45] min-w-[74px]">
+                      👨 నాన్న పేరు
+                    </span>
+                    <span className="font-bold text-[#17302b] break-words">: {profile.fatherName}</span>
+                  </div>
+                )}
+                {profile.address && (
+                  <div className="flex items-start gap-2 text-xs">
+                    <span className="inline-flex shrink-0 items-center gap-1 font-extrabold text-[#1b7a45] min-w-[74px]">
+                      <Home className="h-3 w-3" />
+                      <span>చిరునామా</span>
+                    </span>
+                    <span className="font-bold text-[#17302b] break-words">: {profile.address}</span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* School ID Footer Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d8ece0] bg-gradient-to-r from-[#eef8f1] via-[#fffdf2] to-[#eef8f1] px-4 py-2.5">
+          <p className="text-[10px] font-extrabold text-[#1b7a45]">
+            ✨ {BRAND.tagline}
+          </p>
+          <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#ffc83d] bg-[#fff5d6] px-3 py-0.5 text-xs font-extrabold text-[#5c3e00]">
+            <span>⭐</span>
+            <span>
+              {totalDone} / {totalSteps} ({pct}%)
+            </span>
+          </span>
         </div>
       </section>
 
