@@ -7,7 +7,7 @@ interface PWAInstallButtonProps {
 }
 
 export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({variant = 'header'}) => {
-  const {isInstallable, isInstalled, isIOS, isInAppBrowser, install} = usePWAInstall();
+  const {isInstallable, isInstalled, isIOS, isInAppBrowser, isInIframe, install} = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
   const handleInstallClick = async () => {
@@ -89,11 +89,23 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({variant = 'he
               </button>
             </div>
 
+            {isInIframe && (
+              <div className="rounded-2xl border border-[#bcd8f5] bg-[#eef6ff] p-3 text-xs font-bold leading-relaxed text-[#144070]">
+                ℹ️ మీరు ఈ యాప్‌ను ప్రివ్యూలో చూస్తున్నారు. బ్రౌజర్ ఇన్‌స్టాల్ పాపప్ ప్రివ్యూలో రాదు — యాప్ లింక్‌ను నేరుగా <strong>Chrome</strong> లేదా <strong>Safari</strong> లో తెరిచి ఇన్‌స్టాల్ చేయండి.
+              </div>
+            )}
+
             {isInAppBrowser && (
               <div className="rounded-2xl border border-[#f2d479] bg-[#fff8dc] p-3 text-xs font-bold leading-relaxed text-[#5c3e00]">
                 ⚠️ మీరు WhatsApp / యాప్ బ్రౌజర్ లోపల ఉన్నారు. ముందుగా కుడివైపు పైనున్న <strong>⋮</strong> నొక్కి <strong>“Open in Chrome”</strong> (లేదా Safari) ఎంచుకోండి.
               </div>
             )}
+
+            <p className="rounded-xl bg-[#f1faf4] px-3 py-2 text-xs font-bold text-[#1b7a45] leading-relaxed">
+              📲 ఇన్‌స్టాల్ పేరు: <strong>డిజిటల్ మన బడి — 1వ తరగతి (సెమ్-2)</strong>
+              <br />
+              హోమ్ స్క్రీన్ ఐకాన్: <strong>DMB Class1</strong>
+            </p>
 
             {isIOS ? (
               <ol className="space-y-2.5 text-sm leading-relaxed text-[#2c4a3e]">

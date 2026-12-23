@@ -28,13 +28,21 @@ export function usePWAInstall() {
   const [isInstalled, setIsInstalled] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [isInAppBrowser, setIsInAppBrowser] = useState(false);
+  const [isInIframe, setIsInIframe] = useState(false);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia('(display-mode: standalone)');
     const checkStandalone = () =>
-      window.matchMedia('(display-mode: standalone)').matches ||
+      mediaQuery.matches ||
       (window.navigator as unknown as {standalone?: boolean}).standalone === true;
 
     setIsInstalled(checkStandalone());
+
+    try {
+      setIsInIframe(window.self !== window.top);
+    } catch {
+      setIsInIframe(true);
+    }
 
     const ua = window.navigator.userAgent.toLowerCase();
     setIsIOS(/iphone|ipad|ipod/.test(ua));
@@ -47,14 +55,22 @@ export function usePWAInstall() {
     // Sync immediately in case the event fired between render and effect.
     setDeferredPrompt(sharedPrompt);
 
+    const onDisplayModeChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setIsInstalled(true);
+        notifyPromptChange(null);
+      }
+    };
     const onInstalled = () => {
       setIsInstalled(true);
       notifyPromptChange(null);
     };
+    mediaQuery.addEventListener('change', onDisplayModeChange);
     window.addEventListener('appinstalled', onInstalled);
 
     return () => {
       promptListeners.delete(handleChange);
+      mediaQuery.removeEventListener('change', onDisplayModeChange);
       window.removeEventListener('appinstalled', onInstalled);
     };
   }, []);
@@ -83,6 +99,7 @@ export function usePWAInstall() {
     isInstalled,
     isIOS,
     isInAppBrowser,
+    isInIframe,
     install,
   };
 }

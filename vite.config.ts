@@ -25,10 +25,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: base,
-          name: 'డిజిటల్ మన బడి — Class 1 Sem 2',
-          short_name: 'మన బడి',
+          name: 'డిజిటల్ మన బడి — 1వ తరగతి (సెమ్-2)',
+          short_name: 'DMB Class1',
           description:
-            'Offline AP SCERT Class 1 Semester 2 learning app for Telugu, English, and Maths with voice read-aloud, tracing, games, and misconception posters.',
+            'MPMPS School, Dagguluru ఆఫ్‌లైన్ యాప్ — AP SCERT 1వ తరగతి సెమిస్టర్ 2 తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు, ఆటలు మరియు రోజువారీ సూక్తులు.',
           theme_color: '#1b7a45',
           background_color: '#f6fbf7',
           display: 'standalone',
@@ -58,9 +58,29 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff,woff2}'],
+          // Precache only the fast app shell & brand images so installation completes immediately;
+          // textbook illustrations are cached on first view via runtimeCaching below.
+          globPatterns: ['**/*.{js,css,html,woff,woff2}', 'assets/aistudio/*.jpeg'],
+          globIgnores: ['**/*.pdf', 'assets/aistudio/image_*.png', 'dev-dist/**'],
+          cleanupOutdatedCaches: true,
+          navigateFallbackDenylist: [/^\/api\//, /\.pdf$/],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: ({request, sameOrigin}) =>
+                sameOrigin && request.destination === 'image',
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'app-images-cache',
+                expiration: {
+                  maxEntries: 700,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -93,7 +113,7 @@ export default defineConfig(() => {
         },
         devOptions: {
           enabled: true,
-          type: 'module',
+          type: 'classic',
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like
