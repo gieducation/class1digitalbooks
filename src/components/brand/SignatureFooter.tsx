@@ -41,15 +41,22 @@ export const SignatureFooter: React.FC = () => {
     <>
       {/* Isolated light-green signature strip fixed below the 5-tab bar */}
       <div className="w-full border-t border-[#b9dfc6] bg-[#e6f4ea]">
-        <div className="mx-auto flex max-w-[720px] justify-center px-3 py-1">
+        <div className="mx-auto flex max-w-[720px] justify-center px-2 py-1">
           <button
             type="button"
             onClick={handleSignatureClick}
-            className={`w-full rounded-lg px-3 py-1.5 text-center text-[11px] sm:text-xs font-bold tracking-wide text-[#1b7a45] transition cursor-pointer select-none ${
+            className={`w-full rounded-lg px-2 py-1 text-center transition cursor-pointer select-none ${
               pressing ? 'bg-[#cfead7] scale-[0.99]' : 'hover:bg-[#d8efe0] active:bg-[#cfead7]'
             }`}
           >
-            ✨ A work by Godavari creative space
+            <span className="block text-[11px] sm:text-xs font-extrabold tracking-wide text-[#1b7a45] leading-snug">
+              ✨ A work by Godavari Creative Space
+            </span>
+            <span className="mt-0.5 block text-[9px] sm:text-[10px] font-medium leading-[1.28] text-[#35634a]">
+              Created solely for student learning support,
+              <br />
+              no ownership claimed over AP SCERT content.
+            </span>
           </button>
         </div>
       </div>
@@ -97,11 +104,17 @@ export const SignatureFooter: React.FC = () => {
               <p className="text-xs font-medium text-[#5c7268]">Inspired by Godavari</p>
             </div>
 
+            <div className="mt-4 rounded-xl border border-[#d6eadc] bg-[#f4fbf6] px-3 py-2 text-[10px] sm:text-[11px] font-medium leading-[1.35] text-[#35634a]">
+              Created solely for student learning support,
+              <br />
+              no ownership claimed over AP SCERT content.
+            </div>
+
             <a
               href={BRAND.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#127343] px-5 py-4 text-base font-bold text-white shadow-[0_4px_0_#0b502e] hover:bg-[#0e5e37] active:translate-y-0.5 active:shadow-none transition"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#127343] px-5 py-4 text-base font-bold text-white shadow-[0_4px_0_#0b502e] hover:bg-[#0e5e37] active:translate-y-0.5 active:shadow-none transition"
             >
               <MessageCircle className="h-5 w-5 shrink-0" />
               <span>WhatsApp ద్వారా సంప్రదించండి</span>

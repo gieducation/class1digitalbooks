@@ -574,7 +574,7 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
 
   ctx.fillStyle = '#145a32';
   ctx.font = `800 28px ${fontStack}`;
-  ctx.fillText('A work by Godavari creative space', ID_CARD_WIDTH / 2, footerY + 114);
+  ctx.fillText('A work by Godavari Creative Space', ID_CARD_WIDTH / 2, footerY + 114);
 
   // End clipping inside card
   ctx.restore();

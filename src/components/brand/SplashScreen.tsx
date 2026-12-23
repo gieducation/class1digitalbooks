@@ -51,9 +51,16 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
       >
         ప్రారంభించండి →
       </button>
-      <p className="mt-4 text-xs font-medium text-[#3b6a4f]">
-        A work by Godavari creative space
-      </p>
+      <div className="mt-4 text-center space-y-0.5">
+        <p className="text-xs font-bold text-[#1b7a45]">
+          A work by Godavari Creative Space
+        </p>
+        <p className="text-[10px] sm:text-[11px] font-medium leading-[1.35] text-[#3b6a4f]">
+          Created solely for student learning support,
+          <br />
+          no ownership claimed over AP SCERT content.
+        </p>
+      </div>
     </div>
   );
 };

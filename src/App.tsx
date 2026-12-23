@@ -312,13 +312,13 @@ export default function App() {
       <OfflineIndicator />
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-36">
+      <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-44">
         {renderMain()}
       </main>
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-32 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#17302b] px-5 py-2.5 text-sm font-bold text-white shadow-lg whitespace-nowrap animate-pop-in">
+        <div className="fixed bottom-40 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#17302b] px-5 py-2.5 text-sm font-bold text-white shadow-lg whitespace-nowrap animate-pop-in">
           {toast}
         </div>
       )}
