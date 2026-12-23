@@ -1,69 +1,35 @@
-import {Pause, Play, RotateCcw, Square, Volume2} from 'lucide-react';
+import {Pause, Play, Volume2} from 'lucide-react';
 import React from 'react';
 import {SpeakButton} from '../components/SpeakButton';
 import {getTodayQuotePair} from '../data/dailyQuotes';
 import {useSpeechState} from '../hooks/useSpeechState';
-import {pauseSpeech, replaySpeech, resumeSpeech, speakText, stopSpeech} from '../lib/audio';
+import {speakText} from '../lib/audio';
 import {BRAND} from '../lib/brand';
 import type {SubjectId} from '../types/curriculum';
 
-const DailyInlineControls: React.FC<{
+const DailyAudioBadge: React.FC<{
   active: boolean;
   playing: boolean;
 }> = ({active, playing}) => {
-  if (!active) {
-    return (
-      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00] transition">
-        <Volume2 className="h-4 w-4" aria-hidden="true" />
-      </span>
-    );
-  }
-
+  const paused = active && !playing;
   return (
-    <div
-      role="group"
-      aria-label="వాయిస్ నియంత్రణ"
-      onClick={(e) => e.stopPropagation()}
-      className={`inline-flex items-center gap-1 rounded-full border px-1 py-0.5 shrink-0 ${
+    <span
+      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
         playing
-          ? 'border-[#1b7a45] bg-[#eefaf2]'
-          : 'border-[#d99a0e] bg-[#fffaf0]'
+          ? 'border-[#1b7a45] bg-[#e6f7ec] text-[#145a32] ring-2 ring-[#1b7a45]/25'
+          : paused
+          ? 'border-[#d99a0e] bg-[#fff4d4] text-[#6b4700] ring-2 ring-[#d99a0e]/25'
+          : 'border-[#e6b422] bg-[#fff3cc] text-[#5a3b00]'
       }`}
     >
-      <button
-        type="button"
-        onClick={() => (playing ? pauseSpeech() : resumeSpeech())}
-        aria-label={playing ? 'పాజ్ చేయి' : 'కొనసాగించు'}
-        title={playing ? 'పాజ్' : 'కొనసాగించు'}
-        className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-white active:scale-95 transition cursor-pointer ${
-          playing ? 'bg-[#1b7a45] hover:bg-[#156337]' : 'bg-[#d99a0e] hover:bg-[#b88009]'
-        }`}
-      >
-        {playing ? (
-          <Pause className="h-3.5 w-3.5 fill-current" />
-        ) : (
-          <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
-        )}
-      </button>
-      <button
-        type="button"
-        onClick={() => replaySpeech()}
-        aria-label="మళ్ళీ వినండి"
-        title="మళ్ళీ వినండి"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e6b422] bg-[#fff3cc] text-[#5a3b00] hover:bg-[#ffe89e] active:scale-95 transition cursor-pointer"
-      >
-        <RotateCcw className="h-3 w-3" />
-      </button>
-      <button
-        type="button"
-        onClick={() => stopSpeech()}
-        aria-label="ఆపండి"
-        title="ఆపండి"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e0527d] bg-[#ffe8ec] text-[#9e1c47] hover:bg-[#ffd6de] active:scale-95 transition cursor-pointer"
-      >
-        <Square className="h-2.5 w-2.5 fill-current" />
-      </button>
-    </div>
+      {playing ? (
+        <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+      ) : paused ? (
+        <Play className="h-3.5 w-3.5 fill-current ml-0.5" aria-hidden="true" />
+      ) : (
+        <Volume2 className="h-4 w-4" aria-hidden="true" />
+      )}
+    </span>
   );
 };
 
@@ -343,7 +309,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 );
               }
             }}
-            aria-label={isSukthiActive ? 'ఈ రోజు సూక్తి ఆపండి' : `ఈ రోజు సూక్తి వినండి: ${sukthi.quote}`}
+            aria-label={isSukthiActive ? 'ఈ రోజు సూక్తి పాజ్ లేదా కొనసాగించు' : `ఈ రోజు సూక్తి వినండి: ${sukthi.quote}`}
             className={`relative text-left rounded-2xl border-2 border-[#4ea86d] bg-gradient-to-br from-[#f1fcf4] via-white to-[#e9f8ee] p-3.5 shadow-[0_3px_10px_rgba(27,122,69,0.08)] transition active:scale-[0.99] cursor-pointer ${
               isSukthiActive ? 'ring-2 ring-[#1b7a45]/45 border-[#1b7a45]' : 'hover:border-[#2d8e52]'
             }`}
@@ -357,7 +323,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span aria-hidden="true">✨</span>
                 <span>ఈ రోజు సూక్తి</span>
               </span>
-              <DailyInlineControls
+              <DailyAudioBadge
                 active={isSukthiActive}
                 playing={isSukthiActive && speech.status === 'playing'}
               />
@@ -388,7 +354,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 );
               }
             }}
-            aria-label={isManchiActive ? 'ఈ రోజు మంచి మాట ఆపండి' : `ఈ రోజు మంచి మాట వినండి: ${manchiMaata.quote}`}
+            aria-label={isManchiActive ? 'ఈ రోజు మంచి మాట పాజ్ లేదా కొనసాగించు' : `ఈ రోజు మంచి మాట వినండి: ${manchiMaata.quote}`}
             className={`relative text-left rounded-2xl border-2 border-[#e5b83b] bg-gradient-to-br from-[#fffaf0] via-white to-[#fff4d6] p-3.5 shadow-[0_3px_10px_rgba(181,128,12,0.1)] transition active:scale-[0.99] cursor-pointer ${
               isManchiActive ? 'ring-2 ring-[#d99a0e]/45 border-[#c98b08]' : 'hover:border-[#d49f17]'
             }`}
@@ -402,7 +368,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span aria-hidden="true">🌟</span>
                 <span>ఈ రోజు మంచి మాట</span>
               </span>
-              <DailyInlineControls
+              <DailyAudioBadge
                 active={isManchiActive}
                 playing={isManchiActive && speech.status === 'playing'}
               />

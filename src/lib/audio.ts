@@ -344,14 +344,20 @@ export function speakText(
 
   const sourceId = options?.sourceId ?? null;
 
-  // If requested, tapping the same active button again stops playback immediately.
-  if (
-    options?.toggle &&
-    snapshot.status !== 'idle' &&
-    isSpeechActiveFor(snapshot, sourceId ?? '', clean, lang)
-  ) {
-    stopSpeech();
-    return;
+  // Universal audio control across every page:
+  // 1st tap -> Play, 2nd tap -> Pause, 3rd tap -> Resume/Repeat (and Stop happens on page exit).
+  const isSameActive =
+    snapshot.status !== 'idle' && isSpeechActiveFor(snapshot, sourceId ?? '', clean, lang);
+
+  if (options?.toggle !== false && isSameActive) {
+    if (snapshot.status === 'playing') {
+      pauseSpeech();
+      return;
+    }
+    if (snapshot.status === 'paused') {
+      resumeSpeech();
+      return;
+    }
   }
 
   // Allow short praise cues to skip interrupting an active reading session.
