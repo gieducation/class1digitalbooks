@@ -17,10 +17,13 @@ import {enU5_1AnimalsTb} from './english/u5_1_animals.tb';
 import {enU5_2BirdsTb} from './english/u5_2_birds.tb';
 import {enU6_1DaysTb} from './english/u6_1_days.tb';
 import {enU6_2SeasonsTb} from './english/u6_2_seasons.tb';
+import {maU4Numbers10_20Tb} from './maths/u4_numbers10_20.tb';
+import {maU5Numbers21_100Tb} from './maths/u5_numbers21_100.tb';
+import {maU6MoneyTb} from './maths/u6_money.tb';
 
 /**
  * Central registry linking each Workbook lesson ID to its interactive Textbook module.
- * As new parts (Part 8 – Part 15: Maths Magic) are added, simply import and register them here.
+ * As new parts (Part 10 – Part 15: Maths Magic) are added, simply import and register them here.
  */
 export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [lesson09Tb.id]: lesson09Tb,
@@ -41,6 +44,9 @@ export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [enU5_2BirdsTb.id]: enU5_2BirdsTb,
   [enU6_1DaysTb.id]: enU6_1DaysTb,
   [enU6_2SeasonsTb.id]: enU6_2SeasonsTb,
+  [maU4Numbers10_20Tb.id]: maU4Numbers10_20Tb,
+  [maU5Numbers21_100Tb.id]: maU5Numbers21_100Tb,
+  [maU6MoneyTb.id]: maU6MoneyTb,
 };
 
 export function getTextbookLesson(lessonId: string): TextbookLesson | undefined {

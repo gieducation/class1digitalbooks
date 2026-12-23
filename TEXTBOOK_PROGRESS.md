@@ -1,16 +1,15 @@
 # Digital Mana Badi — Class 1 Sem 2 Textbook Rollout Tracker
 
-## Status (After Part 7)
+## Status (After Part 11)
 - **Front Matter (Part 1, PDF pp. 1–12):** COMPLETE (`src/data/frontMatter.ts`)
 - **Telugu లోగిలి – 1 (Lessons 9–18 + Back Matter, pp. 1–58):** **100% COMPLETE!**
 - **English – Blossoms – 1 (Front Matter + Units 3.1–6.2 + Mind Map, pp. 59–128):** **100% COMPLETE!**
-  - Front Matter (`en-index`, `en-nipun`) & Back Matter (`en-mindmap`, p. 128) in `src/data/frontMatter.ts`
-  - Unit 3.1 (`en-u3-1` Numbers, pp. 63–73) · Unit 3.2 (`en-u3-2` Colours, pp. 74–81)
-  - Unit 4.1 (`en-u4-1` Fruits, pp. 82–88) · Unit 4.2 (`en-u4-2` Vegetables, pp. 89–94)
-  - Unit 5.1 (`en-u5-1` Animals Around Us, pp. 95–101) · Unit 5.2 (`en-u5-2` Birds, pp. 102–109)
-  - Unit 6.1 (`en-u6-1` Days of the Week, pp. 110–117) · Unit 6.2 (`en-u6-2` Seasons and Months, pp. 118–127)
-- **Next part needed:** **Part 8** starting **Maths Magic – 1 (గణితంతో గమ్మత్తు)** at page 129!
-- **Remaining:** Parts 8–15 (Maths Magic – 1).
+- **Maths Magic – 1 Front Matter (pp. 129–133):** **COMPLETE** (`src/data/frontMatter.ts`: `ma-index`, `ma-nipun`)
+- **Maths Unit 4 (`ma-u4` — Numbers 10 to 20 / సంఖ్యలు 10–20, pp. 134–159):** **COMPLETE** (`src/data/maths/u4_numbers10_20.tb.ts`)
+- **Maths Unit 5 (`ma-u5` — Numbers 21 to 100 / సంఖ్యలు 21–100, pp. 160–207):** **COMPLETE** (`src/data/maths/u5_numbers21_100.tb.ts`)
+- **Maths Unit 6 (`ma-u6` — Money / ద్రవ్యం, p. 208):** **PARTIAL** (`src/data/maths/u6_money.tb.ts` — awaiting **Part 12** for p. 209+)
+- **Next part needed:** **Part 12** starting at page 209 (rest of Maths Unit 6: Money — Telugu mirror, coins & notes, shopping activities & exercises).
+- **Remaining:** Parts 12–15 (rest of Maths Magic – 1).
 
 ## Rules for Every New Part
 1. Process **1 PDF (20 pages)** at a time so zero lines, rhymes, stories, questions, or images are missed.
@@ -22,5 +21,5 @@
 7. Run `compile_applet` + `lint_applet` before finishing each part.
 
 ## How to Resume After Break
-Open this same project (or pull from `gieducation/class1workbook`), attach **Part 8**, and send:
-> "Read TEXTBOOK_PROGRESS.md and continue with Part 8 (follow the same modular flow, update TEXTBOOK_PROGRESS.md, delete the raw PDF after cropping)."
+Open this same project (or pull from `gieducation/class1workbook`), attach **Part 12**, and send:
+> "Read TEXTBOOK_PROGRESS.md and continue with Part 12 (follow the same modular flow, update TEXTBOOK_PROGRESS.md, delete the raw PDF after cropping)."

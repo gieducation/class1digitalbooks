@@ -177,6 +177,26 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       )}
 
+      {/* Maths Magic Front Matter quick buttons */}
+      {subject === 'maths' && onOpenFrontMatter && (
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            {id: 'ma-index', emoji: '📑', label: 'Maths Contents'},
+            {id: 'ma-nipun', emoji: '🎯', label: 'NIPUN & NEP 2020'},
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onOpenFrontMatter(item.id)}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#f2c6d5] bg-white px-3 py-2.5 text-xs font-extrabold text-[#b42c5c] hover:bg-[#fdebf1] transition cursor-pointer"
+            >
+              <span className="text-base">{item.emoji}</span>
+              <span className="whitespace-nowrap">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Misconceptions Button */}
       <button
         type="button"
