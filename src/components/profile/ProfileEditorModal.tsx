@@ -412,14 +412,32 @@ export const ProfileEditorModal: React.FC<ProfileEditorModalProps> = ({
                     );
                   })}
                 </div>
-                <input
-                  type="text"
-                  value={draft.dream}
-                  onChange={(e) => setDraft((prev) => ({...prev, dream: e.target.value}))}
-                  placeholder="లేదా మీ కల ఇక్కడ రాయండి..."
-                  maxLength={50}
-                  className="w-full rounded-xl border-2 border-[#d4e8db] bg-white px-3.5 py-2 text-sm font-semibold text-[#17302b] outline-none focus:border-[#1b7a45]"
-                />
+                <label className="block pt-1 space-y-1">
+                  <span className="text-[11px] font-bold text-[#4a6658]">
+                    పై ఆప్షన్లు కాకుండా వేరేదైతే — నీ కలను ఇక్కడ రాయి:
+                  </span>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={draft.dream}
+                      onChange={(e) => setDraft((prev) => ({...prev, dream: e.target.value}))}
+                      placeholder="నీ కలను ఇక్కడ రాయి..."
+                      maxLength={50}
+                      className="w-full rounded-xl border-2 border-[#d4e8db] bg-white pl-3.5 pr-9 py-2 text-sm font-semibold text-[#17302b] outline-none focus:border-[#1b7a45]"
+                    />
+                    {draft.dream && (
+                      <button
+                        type="button"
+                        onClick={() => setDraft((prev) => ({...prev, dream: ''}))}
+                        aria-label="తొలగించు"
+                        title="తొలగించు"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#edf5f0] text-[#4a6658] hover:bg-[#dcece2] cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </label>
               </div>
             </div>
           </div>
