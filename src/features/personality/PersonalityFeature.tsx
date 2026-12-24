@@ -87,7 +87,7 @@ export function PersonalityFeature() {
             <span className="mt-1 text-xs font-bold text-[#1b7a45]">కథ చదవండి →</span>
           </span>
         </button>
-        <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.lessonTe} lang="te-IN" />
+        <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '')} lang="te-IN" />
       </div>
     </div>
     {open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" onClick={() => setOpen(false)}>
@@ -98,10 +98,17 @@ export function PersonalityFeature() {
         <p className="text-center text-sm font-semibold">{p.nameEn}</p>
         <div className="my-3 flex flex-wrap items-center gap-2">
           {(['te','en'] as const).map(l => <button type="button" key={l} onClick={() => {stopSpeech(); setLang(l);}} className={'rounded-xl border px-4 py-2 font-bold '+(lang === l ? 'bg-[#1b7a45] text-white' : 'bg-white')}>{l === 'te' ? 'తెలుగు' : 'English'}</button>)}
-          <StoryAudio key={index+'-'+lang} text={(lang === 'te' ? p.storyTe : p.storyEn)+' '+(lang === 'te' ? p.lessonTe : p.lessonEn)} lang={lang === 'te' ? 'te-IN' : 'en-IN'} />
+          <StoryAudio key={index+'-'+lang} text={(lang === 'te' ? p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '') : p.storyEn + ' Learning lesson. ' + p.lessonEn + ' Today’s activity. ' + (p.actionEn ?? ''))} lang={lang === 'te' ? 'te-IN' : 'en-IN'} />
         </div>
         <p className="whitespace-pre-line text-base leading-relaxed">{lang === 'te' ? p.storyTe : p.storyEn}</p>
-        <p className="mt-3 rounded-2xl bg-[#e6f4ea] p-3 font-bold">{lang === 'te' ? p.lessonTe : p.lessonEn}</p>
+        <div className="mt-4 rounded-2xl border border-[#d5e7d8] bg-[#e6f4ea] p-3">
+          <h3 className="mb-1 text-sm font-bold">{lang === 'te' ? '🌱 కథలోని నీతి' : '🌱 Learning lesson'}</h3>
+          <p className="font-semibold">{lang === 'te' ? p.lessonTe : p.lessonEn}</p>
+        </div>
+        <div className="mt-3 rounded-2xl border border-[#e3bc70] bg-[#fff8e9] p-3">
+          <h3 className="mb-1 text-sm font-bold">{lang === 'te' ? '⭐ ఈ రోజు మన పని' : '⭐ Today’s activity'}</h3>
+          <p>{lang === 'te' ? p.actionTe : p.actionEn}</p>
+        </div>
         <div className="mt-3">{nav}</div>
       </div>
     </div>}
