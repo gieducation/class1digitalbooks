@@ -221,7 +221,7 @@ function attachGlobalLifecycleListeners(): void {
  * long utterances after ~15s and Pause / Resume / Replay respond cleanly.
  */
 function splitIntoChunks(rawText: string): string[] {
-  const normalized = rawText.replace(/\s+/g, ' ').trim();
+  const normalized = rawText.replace(/[^\S\r\n]+/g, ' ').trim();
   if (!normalized) return [];
 
   const parts = normalized
