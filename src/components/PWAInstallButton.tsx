@@ -1,4 +1,4 @@
-import {CheckCircle2, Download, Share, X} from 'lucide-react';
+import {CheckCircle2, Download, Share, Share2, X} from 'lucide-react';
 import React, {useState} from 'react';
 import {usePWAInstall} from '../hooks/usePWAInstall';
 
@@ -56,10 +56,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({variant = 'he
         <button
           type="button"
           onClick={handleInstallClick}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1b7a45] px-3 py-2 text-xs sm:text-sm font-extrabold text-white hover:bg-[#156337] active:scale-[0.98] transition whitespace-nowrap shrink-0 min-h-[38px] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1b7a45] px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-extrabold text-white shadow-[0_2px_0_#11522e] hover:bg-[#156337] active:scale-[0.98] transition whitespace-nowrap shrink-0 min-h-[38px] cursor-pointer"
         >
           {isIOS ? <Share className="h-4 w-4 shrink-0" /> : <Download className="h-4 w-4 shrink-0" />}
-          <span>ఇన్‌స్టాల్</span>
+          <span>Install App</span>
         </button>
       )}
 
@@ -129,6 +129,45 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({variant = 'he
               అర్థమైంది
             </button>
           </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export const PWAShareButton: React.FC = () => {
+  const [message, setMessage] = useState('');
+  const shareUrl = 'https://gieducationclass1sem2.pages.dev/';
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({title: 'డిజిటల్ మన బడి — 1వ తరగతి', url: shareUrl});
+        return;
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setMessage('లింక్ కాపీ అయింది!');
+      window.setTimeout(() => setMessage(''), 2400);
+    } catch {
+      window.prompt('ఈ లింక్‌ను కాపీ చేయండి:', shareUrl);
+    }
+  };
+  return (
+    <>
+      <button
+        type="button"
+        onClick={handleShare}
+        className="inline-flex items-center gap-1.5 rounded-xl bg-[#eaf3ff] border border-[#bcd8f5] px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-extrabold text-[#174c85] shadow-[0_2px_0_#bcd8f5] hover:bg-[#dcecff] active:scale-[0.98] transition whitespace-nowrap shrink-0 min-h-[38px] cursor-pointer"
+      >
+        <Share2 className="h-4 w-4 shrink-0" />
+        <span>Share</span>
+      </button>
+      {message && (
+        <div role="status" className="fixed bottom-40 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#17302b] px-5 py-2.5 text-sm font-bold text-white shadow-lg whitespace-nowrap">
+          {message}
         </div>
       )}
     </>
