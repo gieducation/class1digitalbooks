@@ -47,6 +47,7 @@ export const ReadingActivity: React.FC<ReadingActivityProps> = ({
           lang={lang}
           onToast={onToast}
           size="sm"
+          showSpeed
         />
       </div>
 

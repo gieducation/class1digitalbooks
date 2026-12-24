@@ -19,7 +19,13 @@ export interface FrontMatterSection {
   speakLang?: 'te-IN' | 'en-IN';
   paragraphs?: string[];
   bullets?: {heading?: string; text: string}[];
-  verses?: {title: string; lang: 'te-IN' | 'en-IN'; lines: string[]; author?: string}[];
+  verses?: {
+    title: string;
+    lang: 'te-IN' | 'en-IN';
+    lines: string[];
+    author?: string;
+    audioSrc?: string;
+  }[];
   subjectTable?: {sno: string; subject: string; pages: string}[];
   indexRows?: FrontMatterIndexRow[];
   indexNote?: string;
@@ -150,6 +156,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'మా తెలుగు తల్లి (Maa Telugu Talli)',
         lang: 'te-IN',
         author: '— శంకరంబాడి సుందరాచారి',
+        audioSrc: '/audio/telugu-thalli.mp3',
         lines: [
           'మా తెలుగు తల్లికి మల్లెపూదండ',
           'మా కన్నతల్లికి మంగళారతులు',
@@ -187,6 +194,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'వందేమాతరం (Telugu)',
         lang: 'te-IN',
         author: '— బంకించంద్ర ఛటర్జీ',
+        audioSrc: '/audio/vande-mataram.mp3',
         lines: [
           'వందేమాతరం! సుజలాం సుఫలాం మలయజ శీతలాం,',
           'సస్యశ్యామలాం మాతరం! వందేమాతరం!',
@@ -200,6 +208,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'Vande Mataram (English)',
         lang: 'en-IN',
         author: '— Bankimchandra Chatterji',
+        audioSrc: '/audio/vande-mataram.mp3',
         lines: [
           'Vande Mataram! Sujalam, suphalam, malayaja shitalam,',
           'Shasyashyamalam, Mataram! Vande Mataram!',
@@ -213,6 +222,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'జాతీయ గీతం (జనగణమన)',
         lang: 'te-IN',
         author: '— రవీంద్రనాథ్ ఠాగూర్',
+        audioSrc: '/audio/jana-gana-mana.mp3',
         lines: [
           'జనగణమన అధినాయక జయహే! భారత భాగ్యవిధాతా!',
           'పంజాబ, సింధు, గుజరాత, మరాఠా, ద్రావిడ, ఉత్కళ, వంగ!',
@@ -226,6 +236,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'Our National Anthem (English)',
         lang: 'en-IN',
         author: '— Rabindranath Tagore',
+        audioSrc: '/audio/jana-gana-mana.mp3',
         lines: [
           'Jana-gana-mana-adhinayaka jaya he, Bharata-bhagya-vidhata',
           'Panjaba-Sindhu-Gujarata-Maratha, Dravida-Utkala-Banga',
@@ -239,6 +250,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'ప్రతిజ్ఞ (Telugu)',
         lang: 'te-IN',
         author: '— పైడిమర్రి వెంకట సుబ్బారావు',
+        audioSrc: '/audio/pledge-telugu.mp3',
         lines: [
           '“భారతదేశం నా మాతృభూమి. భారతీయులందరూ నా సహోదరులు.',
           'నేను నా దేశాన్ని ప్రేమిస్తున్నాను. సుసంపన్నమైన, బహువిధమైన నా దేశ వారసత్వ సంపద నాకు గర్వకారణం.',
@@ -252,6 +264,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         title: 'National Pledge (English)',
         lang: 'en-IN',
         author: '— Pydimarri Venkata Subba Rao',
+        audioSrc: '/audio/pledge-english.mp3',
         lines: [
           '“India is my country. All Indians are my brothers and sisters.',
           'I love my country and I am proud of its rich and varied heritage. I shall always strive to be worthy of it.',

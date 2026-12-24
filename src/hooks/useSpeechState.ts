@@ -8,6 +8,7 @@ const SERVER_SNAPSHOT: SpeechSnapshot = {
   lang: 'te-IN',
   chunkIndex: 0,
   chunkCount: 0,
+  rate: 1,
 };
 
 export function useSpeechState(): SpeechSnapshot {

@@ -82,6 +82,23 @@ export default defineConfig(() => {
               },
             },
             {
+              urlPattern: ({request, sameOrigin, url}) =>
+                sameOrigin &&
+                (request.destination === 'audio' || /\.(mp3|m4a|ogg|wav)$/i.test(url.pathname)),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'app-audio-cache',
+                rangeRequests: true,
+                expiration: {
+                  maxEntries: 20,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {

@@ -157,6 +157,7 @@ export const PictureWordsCard: React.FC<PictureWordsProps> = ({
           lang={lang}
           onToast={onToast}
           size="sm"
+          showSpeed
         />
       </div>
 
@@ -243,6 +244,7 @@ export const WordBankCard: React.FC<WordBankProps> = ({
           lang={lang}
           onToast={onToast}
           size="sm"
+          showSpeed
         />
       </div>
 

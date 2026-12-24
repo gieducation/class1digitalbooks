@@ -3,6 +3,9 @@ let voiceWarned = false;
 
 export type SpeechStatus = 'idle' | 'playing' | 'paused';
 
+export const SPEECH_RATES = [0.5, 1, 1.5] as const;
+export type SpeechRate = (typeof SPEECH_RATES)[number];
+
 export interface SpeechSnapshot {
   status: SpeechStatus;
   sourceId: string | null;
@@ -10,6 +13,7 @@ export interface SpeechSnapshot {
   lang: 'te-IN' | 'en-IN';
   chunkIndex: number;
   chunkCount: number;
+  rate: SpeechRate;
 }
 
 export interface SpeakOptions {
@@ -19,7 +23,27 @@ export interface SpeakOptions {
   toggle?: boolean;
   /** If false, skip speaking when another voice clip is already playing or paused. */
   interrupt?: boolean;
+  /** Optional local MP3 URL; falls back cleanly to speech synthesis if missing or unplayable. */
+  audioSrc?: string;
 }
+
+const RATE_STORAGE_KEY = 'dmb_speech_rate_v1';
+
+function loadSavedRate(): SpeechRate {
+  if (typeof window === 'undefined') return 1;
+  try {
+    const raw = window.localStorage.getItem(RATE_STORAGE_KEY);
+    const num = Number(raw);
+    if (SPEECH_RATES.includes(num as SpeechRate)) {
+      return num as SpeechRate;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return 1;
+}
+
+let currentRate: SpeechRate = loadSavedRate();
 
 const IDLE_SNAPSHOT: SpeechSnapshot = {
   status: 'idle',
@@ -28,6 +52,7 @@ const IDLE_SNAPSHOT: SpeechSnapshot = {
   lang: 'te-IN',
   chunkIndex: 0,
   chunkCount: 0,
+  rate: currentRate,
 };
 
 let snapshot: SpeechSnapshot = IDLE_SNAPSHOT;
@@ -41,8 +66,27 @@ let currentLang: 'te-IN' | 'en-IN' = 'te-IN';
 let currentText = '';
 let currentSourceId: string | null = null;
 let activeFallback: ((message: string) => void) | undefined;
+let activeAudio: HTMLAudioElement | null = null;
+let activeAudioSrc: string | null = null;
 let pauseKeepAliveTimer: number | null = null;
 let listenersAttached = false;
+
+function disposeActiveAudio(): void {
+  if (!activeAudio) return;
+  const el = activeAudio;
+  activeAudio = null;
+  activeAudioSrc = null;
+  try {
+    el.onended = null;
+    el.onerror = null;
+    el.pause();
+    el.currentTime = 0;
+    el.removeAttribute('src');
+    el.load();
+  } catch {
+    // Ignore media teardown quirks
+  }
+}
 
 function emit(): void {
   listeners.forEach((cb) => cb());
@@ -55,6 +99,63 @@ function setSnapshot(next: SpeechSnapshot): void {
 
 export function getSpeechSnapshot(): SpeechSnapshot {
   return snapshot;
+}
+
+export function getSpeechRate(): SpeechRate {
+  return currentRate;
+}
+
+export function setSpeechRate(rate: SpeechRate): void {
+  if (!SPEECH_RATES.includes(rate)) return;
+  currentRate = rate;
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(RATE_STORAGE_KEY, String(rate));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  if (activeAudio) {
+    try {
+      activeAudio.playbackRate = currentRate;
+    } catch {
+      // Ignore
+    }
+    setSnapshot({
+      ...snapshot,
+      rate: currentRate,
+    });
+    return;
+  }
+
+  if (snapshot.status === 'playing' && chunks.length > 0) {
+    // Smoothly restart the current sentence chunk at the new speed without losing place.
+    sessionId += 1;
+    const activeSession = sessionId;
+    clearPauseTimer();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore
+      }
+    }
+    speakChunkAt(currentChunk, activeSession);
+    return;
+  }
+
+  setSnapshot({
+    ...snapshot,
+    rate: currentRate,
+  });
+}
+
+export function cycleSpeechRate(): SpeechRate {
+  const idx = SPEECH_RATES.indexOf(currentRate);
+  const next = SPEECH_RATES[(idx + 1) % SPEECH_RATES.length];
+  setSpeechRate(next);
+  return next;
 }
 
 export function subscribeSpeech(listener: () => void): () => void {
@@ -163,7 +264,7 @@ function speakChunkAt(index: number, activeSession: number): void {
     clearPauseTimer();
     chunks = [];
     currentChunk = 0;
-    setSnapshot(IDLE_SNAPSHOT);
+    setSnapshot({...IDLE_SNAPSHOT, rate: currentRate});
     return;
   }
 
@@ -178,13 +279,14 @@ function speakChunkAt(index: number, activeSession: number): void {
     lang: currentLang,
     chunkIndex: index,
     chunkCount: chunks.length,
+    rate: currentRate,
   });
 
   try {
     const utter = new SpeechSynthesisUtterance(chunks[index]);
     utter.lang = match ? match.lang : currentLang;
     if (match) utter.voice = match;
-    utter.rate = currentLang.startsWith('te') ? 0.88 : 0.85;
+    utter.rate = currentRate;
     utter.pitch = 1.05;
 
     utter.onend = () => {
@@ -273,6 +375,7 @@ export function stopSpeech(): void {
   clearPauseTimer();
   chunks = [];
   currentChunk = 0;
+  disposeActiveAudio();
 
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
@@ -283,12 +386,27 @@ export function stopSpeech(): void {
   }
 
   if (snapshot.status !== 'idle') {
-    setSnapshot(IDLE_SNAPSHOT);
+    setSnapshot({...IDLE_SNAPSHOT, rate: currentRate});
   }
 }
 
 export function pauseSpeech(): void {
   if (snapshot.status !== 'playing') return;
+
+  if (activeAudio) {
+    try {
+      activeAudio.pause();
+    } catch {
+      // Ignore
+    }
+    setSnapshot({
+      ...snapshot,
+      status: 'paused',
+      rate: currentRate,
+    });
+    return;
+  }
+
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
   // Bump session and cancel active utterance so Pause works identically on Android Chrome & desktop.
@@ -304,11 +422,35 @@ export function pauseSpeech(): void {
     ...snapshot,
     status: 'paused',
     chunkIndex: currentChunk,
+    rate: currentRate,
   });
 }
 
 export function resumeSpeech(): void {
-  if (snapshot.status !== 'paused' || chunks.length === 0) return;
+  if (snapshot.status !== 'paused') return;
+
+  if (activeAudio) {
+    const el = activeAudio;
+    const activeSession = sessionId;
+    try {
+      el.playbackRate = currentRate;
+    } catch {
+      // Ignore
+    }
+    setSnapshot({
+      ...snapshot,
+      status: 'playing',
+      rate: currentRate,
+    });
+    el.play().catch(() => {
+      if (activeSession !== sessionId) return;
+      disposeActiveAudio();
+      startSpeechSynthesis(currentText, currentLang, currentSourceId, activeFallback);
+    });
+    return;
+  }
+
+  if (chunks.length === 0) return;
   sessionId += 1;
   const activeSession = sessionId;
   speakChunkAt(currentChunk, activeSession);
@@ -316,6 +458,26 @@ export function resumeSpeech(): void {
 
 export function replaySpeech(): void {
   if (!currentText || snapshot.status === 'idle') return;
+
+  if (activeAudio && activeAudioSrc) {
+    try {
+      activeAudio.currentTime = 0;
+      activeAudio.playbackRate = currentRate;
+      activeAudio.play().catch(() => {
+        disposeActiveAudio();
+        startSpeechSynthesis(currentText, currentLang, currentSourceId, activeFallback);
+      });
+      setSnapshot({
+        ...snapshot,
+        status: 'playing',
+        rate: currentRate,
+      });
+      return;
+    } catch {
+      disposeActiveAudio();
+    }
+  }
+
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
   sessionId += 1;
@@ -330,6 +492,134 @@ export function replaySpeech(): void {
   }
   currentChunk = 0;
   speakChunkAt(0, sessionId);
+}
+
+function startSpeechSynthesis(
+  clean: string,
+  lang: 'te-IN' | 'en-IN',
+  sourceId: string | null,
+  onFallback?: (message: string) => void
+): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    playChime('tap');
+    if (onFallback) {
+      onFallback('ఈ పరికరంలో వాయిస్ సదుపాయం అందుబాటులో లేదు.');
+    }
+    if (snapshot.status !== 'idle') {
+      setSnapshot({...IDLE_SNAPSHOT, rate: currentRate});
+    }
+    return;
+  }
+
+  const synth = window.speechSynthesis;
+  const match = getBestVoice(lang);
+  if (!match && lang.startsWith('te')) {
+    playChime('tap');
+    if (!voiceWarned && onFallback) {
+      voiceWarned = true;
+      onFallback(
+        'తెలుగు వాయిస్ కోసం: ఫోన్ సెట్టింగ్స్ → Text-to-speech లో Telugu ప్యాక్ డౌన్‌లోడ్ చేయండి.'
+      );
+    }
+    if (snapshot.status !== 'idle') {
+      setSnapshot({...IDLE_SNAPSHOT, rate: currentRate});
+    }
+    return;
+  }
+
+  sessionId += 1;
+  const activeSession = sessionId;
+  clearPauseTimer();
+  try {
+    synth.cancel();
+  } catch {
+    // Ignore
+  }
+
+  currentText = clean;
+  currentLang = lang;
+  currentSourceId = sourceId;
+  activeFallback = onFallback;
+  chunks = splitIntoChunks(clean);
+  currentChunk = 0;
+
+  speakChunkAt(0, activeSession);
+}
+
+function startAudioFile(
+  audioSrc: string,
+  clean: string,
+  lang: 'te-IN' | 'en-IN',
+  sourceId: string | null,
+  onFallback?: (message: string) => void
+): void {
+  sessionId += 1;
+  const activeSession = sessionId;
+  clearPauseTimer();
+  disposeActiveAudio();
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore
+    }
+  }
+
+  currentText = clean;
+  currentLang = lang;
+  currentSourceId = sourceId;
+  activeFallback = onFallback;
+  chunks = [];
+  currentChunk = 0;
+
+  try {
+    const audio = new Audio(audioSrc);
+    audio.preload = 'auto';
+    audio.playbackRate = currentRate;
+    activeAudio = audio;
+    activeAudioSrc = audioSrc;
+
+    let fellBack = false;
+    const fallbackToTts = () => {
+      if (fellBack || activeSession !== sessionId) return;
+      fellBack = true;
+      disposeActiveAudio();
+      startSpeechSynthesis(clean, lang, sourceId, onFallback);
+    };
+
+    audio.onended = () => {
+      if (activeSession !== sessionId) return;
+      disposeActiveAudio();
+      setSnapshot({...IDLE_SNAPSHOT, rate: currentRate});
+    };
+
+    audio.onerror = () => {
+      fallbackToTts();
+    };
+
+    setSnapshot({
+      status: 'playing',
+      sourceId,
+      text: clean,
+      lang,
+      chunkIndex: 0,
+      chunkCount: 1,
+      rate: currentRate,
+    });
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((err) => {
+        if (activeSession !== sessionId) return;
+        // AbortError happens if user quickly paused/navigated away — ignore it.
+        if ((err as DOMException)?.name === 'AbortError') return;
+        fallbackToTts();
+      });
+    }
+  } catch {
+    disposeActiveAudio();
+    startSpeechSynthesis(clean, lang, sourceId, onFallback);
+  }
 }
 
 export function speakText(
@@ -365,47 +655,13 @@ export function speakText(
     return;
   }
 
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    playChime('tap');
-    if (onFallback) {
-      onFallback('ఈ పరికరంలో వాయిస్ సదుపాయం అందుబాటులో లేదు.');
-    }
+  if (options?.audioSrc) {
+    startAudioFile(options.audioSrc, clean, lang, sourceId, onFallback);
     return;
   }
 
-  const synth = window.speechSynthesis;
-  const match = getBestVoice(lang);
-  if (!match && lang.startsWith('te')) {
-    playChime('tap');
-    if (!voiceWarned && onFallback) {
-      voiceWarned = true;
-      onFallback(
-        'తెలుగు వాయిస్ కోసం: ఫోన్ సెట్టింగ్స్ → Text-to-speech లో Telugu ప్యాక్ డౌన్‌లోడ్ చేయండి.'
-      );
-    }
-    return;
-  }
-
-  sessionId += 1;
-  const activeSession = sessionId;
-  clearPauseTimer();
-  try {
-    synth.cancel();
-  } catch {
-    // Ignore
-  }
-
-  currentText = clean;
-  currentLang = lang;
-  currentSourceId = sourceId;
-  activeFallback = onFallback;
-  chunks = splitIntoChunks(clean);
-  currentChunk = 0;
-
-  // Keep reference clear for lint cleanliness
-  void activeFallback;
-
-  speakChunkAt(0, activeSession);
+  disposeActiveAudio();
+  startSpeechSynthesis(clean, lang, sourceId, onFallback);
 }
 
 export function splitTeluguGraphemes(word: string): string[] {

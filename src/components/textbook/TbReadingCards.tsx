@@ -31,6 +31,7 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
           lang={lang}
           onToast={onToast}
           label="గేయం వినండి"
+          showSpeed
         />
       </div>
 
@@ -132,6 +133,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
           lang={lang}
           onToast={onToast}
           size="sm"
+          showSpeed
         />
       </div>
 
@@ -159,6 +161,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
               lang={lang}
               onToast={onToast}
               label="కథ వినండి"
+              showSpeed
             />
           </div>
           {card.story.map((line, i) => (

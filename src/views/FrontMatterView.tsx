@@ -82,6 +82,7 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
               text={current.paragraphs.join(' ')}
               lang={current.speakLang ?? 'te-IN'}
               size="sm"
+              showSpeed
             />
           )}
         </div>
@@ -275,7 +276,13 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
                       <p className="text-[11px] font-semibold text-[#5a7568]">{v.author}</p>
                     )}
                   </div>
-                  <SpeakButton text={v.lines.join(' ')} lang={v.lang} size="sm" />
+                  <SpeakButton
+                    text={v.lines.join(' ')}
+                    lang={v.lang}
+                    audioSrc={v.audioSrc ? assetUrl(v.audioSrc) : undefined}
+                    size="sm"
+                    showSpeed
+                  />
                 </div>
                 <div className="space-y-1 text-sm leading-relaxed text-[#17302b]">
                   {v.lines.map((line, li) => (
