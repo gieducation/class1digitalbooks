@@ -1,7 +1,20 @@
+import {KALAM_IMAGE} from './kalamImage';
 import React, {useEffect, useState} from 'react';
 import {SpeakButton} from '../../components/SpeakButton';
 import {stopSpeech} from '../../lib/audio';
 import {PERSONALITIES} from './personalities';
+
+export const TODAY_PERSON = {
+  name: 'డా. ఏ.పి.జె. అబ్దుల్ కలాం',
+  nameEn: 'Dr. A. P. J. Abdul Kalam',
+  field: 'భారత మాజీ రాష్ట్రపతి • శాస్త్రవేత్త',
+  image: KALAM_IMAGE,
+  tribute: 'మీ జీవితం దేశానికి స్ఫూర్తి… మీ ఆలోచనలు చిన్నారులకు మార్గదర్శకం.',
+  storyTe: 'అబ్దుల్ కలాం తమిళనాడులోని రామేశ్వరంలో జన్మించారు. చిన్నప్పటి నుంచే చదువుపై ఆసక్తి చూపేవారు. కుటుంబానికి సహాయం చేయడానికి వార్తాపత్రికలు పంచేవారు.\n\nఆయన బాగా చదువుకొని శాస్త్రవేత్త అయ్యారు. భారతదేశ అంతరిక్ష, క్షిపణి కార్యక్రమాలకు సేవలు అందించారు. భారతదేశానికి 11వ రాష్ట్రపతిగా పనిచేశారు.\n\nకలాం పిల్లలను ఎంతో ప్రేమించేవారు. పెద్ద కలలు కనాలని, వాటిని నిజం చేసుకోవడానికి కష్టపడి చదవాలని ప్రోత్సహించేవారు.',
+  storyEn: 'Abdul Kalam was born in Rameswaram, Tamil Nadu. As a child, he loved learning and delivered newspapers to help his family.\n\nHe studied hard and became a scientist. He contributed to India’s space and missile programmes and became the 11th President of India.\n\nKalam loved working with children and encouraged them to dream big and work hard.',
+  lessonTe: 'కలలు కనండి, కష్టపడి చదవండి, పట్టుదలతో ముందుకు సాగండి.',
+  lessonEn: 'Dream big, study hard and keep trying.'
+};
 
 export function useTodayClock() {
   const [now, setNow] = useState(() => new Date());
