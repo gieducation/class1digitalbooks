@@ -47,7 +47,7 @@ function StoryAudio({text, lang}: {text: string; lang: 'te-IN'|'en-IN'}) {
   };
   return <button type="button" onClick={play}
     aria-label={active && speech.status === 'playing' ? 'Pause reading' : active && speech.status === 'paused' ? 'Resume reading' : 'Listen to story'}
-    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#dfb65d] bg-[#fff1cc] text-[#76521c] shadow-sm">
+    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#dfb65d] bg-[#fff1cc] text-[#76521c] shadow-sm">
     {active && speech.status === 'playing' ? '⏸' : active && speech.status === 'paused' ? '▶' : '🔊'}
   </button>;
 }
@@ -65,19 +65,17 @@ export function PersonalityFeature() {
     return () => { window.removeEventListener('keydown', key); stopSpeech(); };
   }, [open]);
   useEffect(() => () => { stopSpeech(); }, []);
-  return <section>
-    <div className="rounded-[24px] border-2 border-[#d9b46a] bg-gradient-to-b from-[#fffdf5] to-[#fff1d4] px-2 py-3 text-[#493512] shadow-[0_4px_14px_rgba(153,112,40,0.15)] sm:px-4">
-      <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}} className="flex w-full flex-col items-center text-center">
-        <PersonalityPortrait filename={p.filename} name={p.nameEn} className="h-20 w-20 rounded-full border-[3px] border-[#c99b48] bg-[#fff8e9] object-cover object-top shadow-md sm:h-28 sm:w-28" />
-        <span className="mt-2 block text-[11px] font-bold text-[#86601e]">{title}</span>
-        <span className="mt-1 block text-base font-extrabold leading-snug text-[#563414] sm:text-xl">{p.nameTe}</span>
-        <span className="block text-xs font-semibold text-[#685b45]">{p.nameEn}</span>
-        <span className="mt-2 block w-10 border-t border-[#d9b46a]" />
-        <span className="mt-2 block text-xs font-semibold leading-relaxed text-[#493d28] sm:text-sm">{p.lessonTe}</span>
-        <span className="mt-2 block text-xs font-bold text-[#865619]">📖 కథ చదవండి</span>
-      </button>
-    </div>
-    <div className="mt-2 flex justify-center">
+  return <section className="flex w-full min-w-0 flex-col items-center">
+    <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}}
+      className="flex w-full min-w-0 max-w-[170px] flex-col items-center text-center">
+      <PersonalityPortrait filename={p.filename} name={p.nameEn} className="relative z-10 h-12 w-12 rounded-full border-2 border-[#c99b48] bg-[#fff8e9] object-cover object-top shadow-sm sm:h-16 sm:w-16" />
+      <span className="-mt-1 flex w-full min-w-0 flex-col items-center rounded-2xl border border-[#c5a363] bg-gradient-to-b from-[#fffdf5] to-[#fff1d4] px-1.5 pb-2 pt-2 text-[#493512] shadow-[0_2px_8px_rgba(153,112,40,0.12)]">
+        <span className="block w-full break-words text-[11px] font-extrabold leading-snug text-[#563414] sm:text-sm">{p.nameTe}</span>
+        <span className="mt-1 block w-full break-words text-[10px] font-semibold leading-snug text-[#68502b] sm:text-xs">{p.lessonTe}</span>
+        <span className="mt-1 text-[10px] font-bold text-[#865619]">📖 కథ</span>
+      </span>
+    </button>
+    <div className="mt-1 flex justify-center">
       <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '')} lang="te-IN" />
     </div>
     {open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" onClick={() => setOpen(false)}>
