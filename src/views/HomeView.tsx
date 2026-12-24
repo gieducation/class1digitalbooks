@@ -1,5 +1,6 @@
 import {Pause, Play, Volume2} from 'lucide-react';
 import React from 'react';
+import {PersonalityFeature} from '../features/personality/PersonalityFeature';
 import {SpeakButton} from '../components/SpeakButton';
 import {getTodayQuotePair} from '../data/dailyQuotes';
 import {useSpeechState} from '../hooks/useSpeechState';
@@ -288,6 +289,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
             />
           </div>
         </div>
+
+        <PersonalityFeature />
 
         {/* Daily Sukthi (Suri side) & Daily Manchi Maata (Subbu side) */}
         <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
