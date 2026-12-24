@@ -280,17 +280,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
               }
             }}
             aria-label={isSukthiActive ? 'ఈ రోజు సూక్తి పాజ్ లేదా కొనసాగించు' : `ఈ రోజు సూక్తి వినండి: ${sukthi.quote}`}
-            className={`relative text-left rounded-2xl border-2 border-[#4ea86d] bg-gradient-to-br from-[#f1fcf4] via-white to-[#e9f8ee] p-3.5 shadow-[0_3px_10px_rgba(27,122,69,0.08)] transition active:scale-[0.99] cursor-pointer ${
-              isSukthiActive ? 'ring-2 ring-[#1b7a45]/45 border-[#1b7a45]' : 'hover:border-[#2d8e52]'
+            className={`relative text-left rounded-[28px] border-[3px] border-[#8870c8] bg-gradient-to-br from-[#f0e9ff] via-white to-[#e3eaff] p-4 shadow-[0_5px_0_#c6b8ed] transition active:scale-[0.99] cursor-pointer ${
+              isSukthiActive ? 'ring-2 ring-[#8870c8]/45 border-[#7053b8]' : 'hover:border-[#7053b8]'
             }`}
           >
             <span
               aria-hidden="true"
-              className="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-l-2 border-t-2 border-[#4ea86d] bg-[#f1fcf4]"
+              className="absolute -top-2 left-10 h-4 w-4 rotate-45 border-l-[3px] border-t-[3px] border-[#8870c8] bg-[#f0e9ff]"
             />
             <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[34px]">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#dff3e6] px-2.5 py-0.5 text-xs font-extrabold text-[#166538]">
-                <span aria-hidden="true">✨</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#e4dbff] px-2.5 py-0.5 text-xs font-extrabold text-[#553b94]">
+                <span aria-hidden="true" className="text-xl leading-none">🌕</span>
                 <span>ఈ రోజు సూక్తి</span>
               </span>
               <DailyAudioBadge
@@ -298,11 +298,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 playing={isSukthiActive && speech.status === 'playing'}
               />
             </div>
-            <p className="text-sm sm:text-[15px] font-extrabold leading-snug text-[#143025]">
+            <p className="text-sm sm:text-[15px] font-extrabold leading-snug text-[#30215c]">
               “{sukthi.quote}”
             </p>
-            <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#2f5440]">
-              <span className="font-extrabold text-[#166538]">భావం:</span> {sukthi.meaning}
+            <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#514476]">
+              <span className="font-extrabold text-[#553b94]">భావం:</span> {sukthi.meaning}
             </p>
           </div>
 
@@ -325,17 +325,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
               }
             }}
             aria-label={isManchiActive ? 'ఈ రోజు మంచి మాట పాజ్ లేదా కొనసాగించు' : `ఈ రోజు మంచి మాట వినండి: ${manchiMaata.quote}`}
-            className={`relative text-left rounded-2xl border-2 border-[#e5b83b] bg-gradient-to-br from-[#fffaf0] via-white to-[#fff4d6] p-3.5 shadow-[0_3px_10px_rgba(181,128,12,0.1)] transition active:scale-[0.99] cursor-pointer ${
+            className={`relative text-left rounded-[28px] border-[3px] border-[#e3a12b] bg-gradient-to-br from-[#fff0bc] via-[#fffaf0] to-[#ffe0a0] p-4 shadow-[0_5px_0_#efc36d] transition active:scale-[0.99] cursor-pointer ${
               isManchiActive ? 'ring-2 ring-[#d99a0e]/45 border-[#c98b08]' : 'hover:border-[#d49f17]'
             }`}
           >
             <span
               aria-hidden="true"
-              className="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-l-2 border-t-2 border-[#e5b83b] bg-[#fffaf0]"
+              className="absolute -top-2 right-10 h-4 w-4 rotate-45 border-l-[3px] border-t-[3px] border-[#e3a12b] bg-[#fff0bc]"
             />
             <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[34px]">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#ffefc2] px-2.5 py-0.5 text-xs font-extrabold text-[#704b00]">
-                <span aria-hidden="true">🌟</span>
+                <span aria-hidden="true" className="text-xl leading-none">☀️</span>
                 <span>ఈ రోజు మంచి మాట</span>
               </span>
               <DailyAudioBadge
