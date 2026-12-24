@@ -24,7 +24,6 @@ export function useTodayClock() {
 }
 
 export function PersonalityFeature() {
-  const now = useTodayClock();
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<'te'|'en'>('te');
   const p = TODAY_PERSON;
@@ -34,10 +33,7 @@ export function PersonalityFeature() {
     window.addEventListener('keydown', key);
     return () => { window.removeEventListener('keydown', key); stopSpeech(); };
   }, [open]);
-  const date = now.toLocaleDateString('te-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  const time = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', hour12:true});
-  return <section className="mt-3 space-y-2">
-    <div className="text-center text-sm font-bold text-[#1b7a45]">📅 {date} · 🕒 {time}</div>
+  return <section className="space-y-2">
     <button type="button" onClick={() => {setLang('te'); setOpen(true);}} className="w-full rounded-2xl border-2 border-[#e6b65b] bg-[#fff8e9] p-3 text-center text-[#493512] shadow-sm">
       <p className="text-xs font-bold">🌟 నేటి మహనీయులు</p>
       <p className="mt-1 text-sm font-semibold">ఈ రోజు ఒక గొప్ప వ్యక్తి గురించి తెలుసుకుందామా?</p>
@@ -59,4 +55,11 @@ export function PersonalityFeature() {
       </div>
     </div>}
   </section>;
+}
+
+export function PersonalityClock() {
+  const now = useTodayClock();
+  const date = now.toLocaleDateString('te-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const time = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', hour12:true});
+  return <div className="mb-2 text-center text-sm font-bold text-[#1b7a45]">📅 {date} · 🕒 {time}</div>;
 }
