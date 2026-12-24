@@ -22,12 +22,11 @@ type Point = {x: number; y: number};
 const SIZE = 52;
 const clamp = (p: Point): Point => ({
   x: Math.max(4, Math.min(window.innerWidth - SIZE - 4, p.x)),
-  y: Math.max(8, Math.min(window.innerHeight - SIZE - 120, p.y)),
+  y: Math.max(8, Math.min(window.innerHeight - SIZE - (document.getElementById('suri-guide-footer')?.getBoundingClientRect().height ?? 120) - 4, p.y)),
 });
 const initial = (): Point => {
-  const rect = document.getElementById('suri-guide-school-banner')?.getBoundingClientRect();
-  return clamp(rect ? {x: rect.right - SIZE - 10, y: rect.top + 12}
-    : {x: window.innerWidth - SIZE - 12, y: 140});
+  const rect = document.getElementById('suri-guide-footer')?.getBoundingClientRect();
+  return clamp({x: window.innerWidth - SIZE - 12, y: (rect?.top ?? window.innerHeight - 120) - SIZE - 8});
 };
 export function SuriSubbuGuide({page, onHide}: {page: GuidePage; onHide: () => void}) {
   const [open, setOpen] = useState(false);
