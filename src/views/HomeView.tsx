@@ -103,7 +103,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <div className="space-y-4">
       {/* School Banner */}
       <section className="overflow-hidden rounded-[26px] border-2 border-[#c8e3d2] bg-white shadow-[0_4px_18px_rgba(27,122,69,0.12)]">
-        <div className="relative h-44 sm:h-52 w-full bg-[#e6f4ea]">
+        <div id="suri-guide-school-banner" className="relative h-44 sm:h-52 w-full bg-[#e6f4ea]">
           <img
             src={BRAND.schoolImg}
             alt={BRAND.schoolName}
