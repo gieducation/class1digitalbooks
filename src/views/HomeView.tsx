@@ -402,17 +402,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <button
           type="button"
           onClick={() => onOpenSubject('telugu')}
-          className="w-full text-left flex items-center gap-4 rounded-[24px] border-2 border-[#1b7a45] bg-gradient-to-r from-[#1b7a45] to-[#239455] p-4 text-white shadow-[0_5px_0_#11522e] active:translate-y-0.5 active:shadow-[0_2px_0_#11522e] transition cursor-pointer"
+          className="w-full text-left flex items-center gap-4 rounded-[24px] border-2 border-[#efc58c] bg-gradient-to-r from-[#fff0db] to-[#ffe3bc] p-4 text-[#794411] shadow-[0_5px_0_#e6ba7e] active:translate-y-0.5 active:shadow-[0_2px_0_#e6ba7e] transition cursor-pointer"
         >
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff7eb] text-3xl">
             📖
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-lg font-extrabold leading-tight">తెలుగు లోగిలి – 1</p>
-            <p className="text-xs font-medium text-white/90 mt-0.5">
+            <p className="text-xs font-medium text-[#794411] mt-0.5">
               పాఠాలు 9–18 · {subjectStats.telugu.lessons} పాఠాలు · 3 అపోహల పోస్టర్లు
             </p>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/25">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#e9cda8]">
               <div
                 className="h-full rounded-full bg-[#ffc83d] transition-all"
                 style={{
@@ -434,15 +434,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenSubject('english')}
-            className="text-left flex items-center gap-3.5 rounded-[22px] border-2 border-[#2b6fb3] bg-gradient-to-r from-[#2466a8] to-[#3480cb] p-4 text-white shadow-[0_4px_0_#184775] active:translate-y-0.5 active:shadow-[0_2px_0_#184775] transition cursor-pointer"
+            className="text-left flex items-center gap-3.5 rounded-[22px] border-2 border-[#cbd9e9] bg-gradient-to-r from-white to-[#f0f5fc] p-4 text-[#244b83] shadow-[0_4px_0_#c4d3e6] active:translate-y-0.5 active:shadow-[0_2px_0_#c4d3e6] transition cursor-pointer"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#e2ebf8] text-2xl">
               🔤
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-base font-extrabold leading-tight">English – Blossoms</p>
-              <p className="text-xs text-white/90 mt-0.5">Units 3–6 · 2 Posters</p>
-              <p className="text-[11px] font-bold text-[#ffe680] mt-1">
+              <p className="text-xs text-[#244b83] mt-0.5">Units 3–6 · 2 Posters</p>
+              <p className="text-[11px] font-bold text-[#244b83] mt-1">
                 {subjectStats.english.done}/{subjectStats.english.total} ⭐
               </p>
             </div>
@@ -451,7 +451,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenSubject('maths')}
-            className="text-left flex items-center gap-3.5 rounded-[22px] border-2 border-[#c7426f] bg-gradient-to-r from-[#d43f73] to-[#e45c8a] p-4 text-white shadow-[0_4px_0_#92254b] active:translate-y-0.5 active:shadow-[0_2px_0_#92254b] transition cursor-pointer"
+            className="text-left flex items-center gap-3.5 rounded-[22px] border-2 border-[#b8d9bf] bg-gradient-to-r from-[#e2f3e4] to-[#d4ebd9] p-4 text-[#205d37] shadow-[0_4px_0_#acd0b5] active:translate-y-0.5 active:shadow-[0_2px_0_#acd0b5] transition cursor-pointer"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl">
               🔢
