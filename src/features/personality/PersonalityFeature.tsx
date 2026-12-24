@@ -23,7 +23,7 @@ export function useDailyPerson() {
   const now = useTodayClock();
   const index = dailyIndex(now);
   const person = PERSONALITIES[index];
-  const title = now.getHours() < 12 ? '☀️ Morning Motivation' : now.getHours() >= 17 ? '🌙 Evening Inspiration' : '📚 Afternoon Wisdom';
+  const title = now.getHours() >= 5 && now.getHours() < 12 ? '☀️ Morning Motivation' : now.getHours() >= 12 && now.getHours() < 17 ? '☀️ Daily Wisdom' : '🌙 Evening Inspiration';
   return {index, person, title};
 }
 export function personalityImage(filename: string) {
@@ -48,7 +48,7 @@ function StoryAudio({text, lang}: {text: string; lang: 'te-IN'|'en-IN'}) {
   return <button type="button" onClick={play}
     aria-label={active && speech.status === 'playing' ? 'Pause reading' : active && speech.status === 'paused' ? 'Resume reading' : 'Listen to story'}
     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#dfb65d] bg-[#fff1cc] text-[#76521c] shadow-sm">
-    {active && speech.status === 'playing' ? '⏸' : active && speech.status === 'paused' ? '▶' : '🔊'}
+    {active && speech.status === 'playing' ? '⏸' : active && speech.status === 'paused' ? '▶' : '🎙️'}
   </button>;
 }
 
@@ -68,15 +68,21 @@ export function PersonalityFeature() {
   return <section className="flex w-full min-w-0 flex-col items-center">
     <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}}
       className="flex w-full min-w-0 max-w-[170px] flex-col items-center text-center">
+      <span className="mb-1 flex flex-col items-center text-[10px] font-semibold leading-tight text-[#a77a2d] sm:text-xs">
+        <span aria-hidden="true">{title.split(' ')[0]}</span>
+        <span>{title.split(' ')[1]}</span>
+        <span>{title.split(' ')[2]}</span>
+      </span>
       <PersonalityPortrait filename={p.filename} name={p.nameEn} className="relative z-10 h-12 w-12 rounded-full border-2 border-[#c99b48] bg-[#fff8e9] object-cover object-top shadow-sm sm:h-16 sm:w-16" />
       <span className="-mt-1 flex w-full min-w-0 flex-col items-center rounded-2xl border border-[#c5a363] bg-gradient-to-b from-[#fffdf5] to-[#fff1d4] px-1.5 pb-2 pt-2 text-[#493512] shadow-[0_2px_8px_rgba(153,112,40,0.12)]">
         <span className="block w-full break-words text-[11px] font-extrabold leading-snug text-[#563414] sm:text-sm">{p.nameTe}</span>
         <span className="mt-1 block w-full break-words text-[10px] font-semibold leading-snug text-[#68502b] sm:text-xs">{p.lessonTe}</span>
-        <span className="mt-1 text-[10px] font-bold text-[#865619]">📖 కథ</span>
+        <span className="mt-1 text-[10px] font-bold text-[#865619]">📖 కథ చదవండి</span>
       </span>
     </button>
-    <div className="mt-1 flex justify-center">
+    <div className="mt-1 flex flex-col items-center justify-center gap-0.5">
       <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '')} lang="te-IN" />
+      <span className="text-[10px] font-medium text-[#a77a2d]">కథ చదవండి · వినండి</span>
     </div>
     {open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" onClick={() => setOpen(false)}>
       <div role="dialog" aria-modal="true" aria-label="Personality story" className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-4 text-[#17302b] shadow-xl" onClick={e => e.stopPropagation()}>
