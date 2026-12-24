@@ -29,7 +29,7 @@ const initial = (): Point => {
   return clamp(rect ? {x: rect.right - SIZE - 10, y: rect.top + 12}
     : {x: window.innerWidth - SIZE - 12, y: 140});
 };
-export function SuriSubbuGuide({page}: {page: GuidePage}) {
+export function SuriSubbuGuide({page, onHide}: {page: GuidePage; onHide: () => void}) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<Point>(initial);
   const moved = useRef(false);
@@ -100,6 +100,10 @@ export function SuriSubbuGuide({page}: {page: GuidePage}) {
             <p className="mt-1 text-sm font-semibold leading-relaxed">{line}</p>
           </div>)}
         </div>
+        <button type="button" onClick={() => {close(); onHide();}}
+          className="mt-3 w-full rounded-xl border border-[#d9b363] bg-white px-3 py-2 text-sm font-bold text-[#795719]">
+          సహాయ చిహ్నాన్ని దాచు
+        </button>
         <button type="button" onClick={() => active ? stopSpeech() : speakText(lines.join('\n\n'), page === 'english' ? 'en-IN' : 'te-IN', undefined, {sourceId:'suri-subbu-guide'})}
           className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1b7a45] px-4 py-3 font-bold text-white">
           {active ? <Square size={18}/> : <Volume2 size={20}/>} {active ? 'ఆపండి' : 'విని తెలుసుకోండి'}
