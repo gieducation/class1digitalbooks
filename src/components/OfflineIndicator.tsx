@@ -8,12 +8,13 @@ export const OfflineIndicator: React.FC = () => {
   if (isOnline) return null;
 
   return (
-    <div
+    <span
       role="status"
-      className="fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-40 flex items-center justify-center gap-2 rounded-xl bg-[#8c5200] px-4 py-2.5 text-xs font-semibold text-white shadow-lg"
+      aria-label="Offline — saved lessons available"
+      title="Offline — saved lessons available"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#cde3d5] bg-[#e7f3ec] text-[#26754b]"
     >
-      <WifiOff className="h-4 w-4 shrink-0" />
-      <span>ఆఫ్‌లైన్ మోడ్ — సేవ్ చేసిన పాఠాలు పనిచేస్తాయి</span>
-    </div>
+      <WifiOff className="h-4 w-4" aria-hidden="true" />
+    </span>
   );
 };
