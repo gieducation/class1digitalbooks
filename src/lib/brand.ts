@@ -3,7 +3,7 @@ import {assetUrl} from './assetUrl';
 
 export const BRAND = {
   appName: 'డిజిటల్ మన బడి',
-  appSubtitle: '1వ తరగతి · సెమిస్టర్ 2',
+  appSubtitle: '1వ తరగతి',
   appNameEn: 'Digital Mana Badi',
   tagline: 'నేర్చుకుందాం… ఆడుకుందాం… ఎదుగుదాం!',
   schoolName: SCHOOL_CONFIG.schoolName,
