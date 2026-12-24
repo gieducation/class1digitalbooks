@@ -44,7 +44,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
       <div className="mt-3 flex w-full max-w-[420px] items-center justify-center gap-2 sm:gap-3">
         <img src={BRAND.suriImg} alt="సూరి" className="h-16 w-[20%] max-w-[80px] object-contain mix-blend-multiply" />
         <h1 className="min-w-0 flex-1 text-xl sm:text-3xl font-extrabold tracking-tight text-[#1b7a45]">
-          {BRAND.appName}
+          {BRAND.appNameEn}
         </h1>
         <img src={BRAND.subbuImg} alt="సుబ్బు" className="h-16 w-[20%] max-w-[80px] object-contain mix-blend-multiply" />
       </div>
