@@ -232,10 +232,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Suri & Subbu Welcome Mascots with Speech Bubbles */}
       <section className="pt-1">
-        <div className="grid grid-cols-2 gap-2 sm:gap-4 items-end px-1">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)] gap-1 sm:gap-4 items-center px-1">
           {/* Suri */}
-          <div className="flex flex-col items-center">
-            <div className="relative flex w-full max-w-[230px] items-center justify-between gap-1.5 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
+          <div className="flex min-w-0 flex-col items-center">
+            <div className="relative flex w-full max-w-[230px] flex-col items-center justify-between gap-1 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
               <div className="min-w-0 flex-1 text-center leading-snug">
                 <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
                   స్వాగతం పిల్లలు
@@ -257,13 +257,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <img
               src={BRAND.suriImg}
               alt="సూరి (Suri)"
-              className="mt-2 h-40 sm:h-48 w-auto mx-auto object-contain mix-blend-multiply select-none"
+              className="mt-2 h-auto w-full max-w-[160px] mx-auto object-contain mix-blend-multiply select-none"
             />
           </div>
 
+          <div className="min-w-0 self-center">
+            <PersonalityFeature />
+          </div>
+
           {/* Subbu */}
-          <div className="flex flex-col items-center pt-5 sm:pt-7">
-            <div className="relative flex w-full max-w-[230px] items-center justify-between gap-1.5 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
+          <div className="flex min-w-0 flex-col items-center">
+            <div className="relative flex w-full max-w-[230px] flex-col items-center justify-between gap-1 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
               <div className="min-w-0 flex-1 text-center leading-snug">
                 <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
                   నమస్తే పిల్లలు
@@ -285,12 +289,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <img
               src={BRAND.subbuImg}
               alt="సుబ్బు (Subbu)"
-              className="mt-2 h-40 sm:h-48 w-auto mx-auto object-contain mix-blend-multiply select-none"
+              className="mt-2 h-auto w-full max-w-[160px] mx-auto object-contain mix-blend-multiply select-none"
             />
           </div>
         </div>
-
-        <PersonalityFeature />
 
         {/* Daily Sukthi (Suri side) & Daily Manchi Maata (Subbu side) */}
         <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
