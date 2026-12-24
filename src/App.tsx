@@ -1,4 +1,5 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import {DesaGeethaluView} from './features/desageethalu/DesaGeethaluView';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PWAInstallButton, PWAShareButton} from './components/PWAInstallButton';
 import {SignatureFooter} from './components/brand/SignatureFooter';
@@ -20,7 +21,7 @@ import {UnitPlayerView} from './views/UnitPlayerView';
 const STARS_KEY = 'dmb_class1_sem2_stars_v1';
 const LEVELS_KEY = 'dmb_class1_sem2_levels_v1';
 
-type TabId = 'home' | 'telugu' | 'english' | 'maths' | 'profile';
+type TabId = 'home' | 'telugu' | 'english' | 'maths' | 'desageethalu' | 'profile';
 type OverlayView =
   | {kind: 'none'}
   | {kind: 'front-matter'; sectionId: string}
@@ -234,6 +235,8 @@ export default function App() {
       );
     }
 
+    if (tab === 'desageethalu') return <DesaGeethaluView />;
+
     if (tab === 'profile') {
       return (
         <ProfileView
@@ -264,6 +267,7 @@ export default function App() {
     {id: 'telugu', emoji: '📖', label: 'తెలుగు'},
     {id: 'english', emoji: '🔤', label: 'ఇంగ్లీష్'},
     {id: 'maths', emoji: '🔢', label: 'గణితం'},
+    {id: 'desageethalu', emoji: '🇮🇳', label: 'దేశ గీతాలు'},
     {id: 'profile', emoji: '👤', label: 'నా ప్రొఫైల్'},
   ];
 
@@ -331,7 +335,7 @@ export default function App() {
           aria-label="ప్రధాన మెనూ"
           className="w-full border-t-2 border-[#d4e8db] bg-white/95 backdrop-blur-sm"
         >
-          <div className="mx-auto grid max-w-[720px] grid-cols-5">
+          <div className="mx-auto grid max-w-[720px] grid-cols-6">
             {navItems.map((item) => {
               const active = tab === item.id && overlay.kind === 'none';
               return (
