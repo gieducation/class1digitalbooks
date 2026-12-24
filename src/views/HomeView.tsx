@@ -233,7 +233,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* Suri & Subbu Welcome Mascots with Speech Bubbles */}
       <section className="pt-1">
         <PersonalityClock />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)] items-center gap-1 px-1 sm:gap-4">
+        <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1.35fr)] items-center gap-1 px-1 sm:gap-4">
           <div className="flex min-w-0 flex-col items-center">
             <div className="relative flex w-full max-w-[230px] flex-col items-center gap-1 rounded-2xl border-2 border-[#4ea86d] bg-white px-2 py-2 shadow-sm">
               <div className="text-center leading-snug">
