@@ -1,3 +1,4 @@
+import {Volume2, VolumeX} from 'lucide-react';
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {SuriSubbuGuide} from './features/guide/SuriSubbuGuide';
 import {DesaGeethaluView} from './features/desageethalu/DesaGeethaluView';
@@ -9,7 +10,7 @@ import {ENGLISH_LESSONS, ENGLISH_MISCONCEPTIONS} from './data/english';
 import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
 import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
 import {getTextbookLesson} from './data/textbookIndex';
-import {playChime, stopSpeech} from './lib/audio';
+import {isAppMuted, setAppMuted, playChime, stopSpeech} from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
 import {FrontMatterView} from './views/FrontMatterView';
@@ -40,6 +41,8 @@ function loadJson<T>(key: string, fallback: T): T {
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [muted, setMuted] = useState(isAppMuted);
+  const [guideVisible, setGuideVisible] = useState(true);
   const [tab, setTab] = useState<TabId>('home');
   const [booksOpen, setBooksOpen] = useState(false);
   const [overlay, setOverlay] = useState<OverlayView>({kind: 'none'});
@@ -302,6 +305,17 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-2 shrink-0">
+            {!guideVisible && <button type="button" onClick={() => setGuideVisible(true)}
+              aria-label="సూరి సుబ్బు సహాయం చూపించు" title="సూరి సుబ్బు సహాయం"
+              className="h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#d9aa45] bg-[#fff5d9]">
+              <img src={BRAND.suriSubbuImg} alt="" className="h-full w-full object-cover" />
+            </button>}
+            <button type="button" aria-label={muted ? 'శబ్దం ఆన్ చేయి' : 'శబ్దం ఆఫ్ చేయి'}
+              aria-pressed={muted} title={muted ? 'శబ్దం ఆన్' : 'శబ్దం ఆఫ్'}
+              onClick={() => {setAppMuted(!muted); setMuted(!muted);}}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#cde3d5] bg-[#eef8f1] text-[#1b7a45]">
+              {muted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
+            </button>
             <OfflineIndicator />
             <PWAInstallButton variant="header" />
             <PWAShareButton />
@@ -361,7 +375,7 @@ export default function App() {
         </div>
       )}
 
-      {!showSplash && <SuriSubbuGuide page={booksOpen ? 'books' : overlay.kind !== 'none' ? overlay.kind : tab} />}
+      {!showSplash && guideVisible && <SuriSubbuGuide onHide={() => setGuideVisible(false)} page={booksOpen ? 'books' : overlay.kind !== 'none' ? overlay.kind : tab} />}
 
       {/* Bottom navigation and existing signature strip */}
       <div className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
