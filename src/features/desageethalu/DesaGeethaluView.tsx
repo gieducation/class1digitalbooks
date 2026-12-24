@@ -90,7 +90,7 @@ function SongReading({song}: {song: typeof songs[number]}) {
     <div className="rounded-2xl border border-[#e5d2a6] bg-white p-4 sm:p-6">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-extrabold text-[#173d70]"><BookOpen size={19}/>{isPledge ? (lang === 'te' ? 'భారత ప్రతిజ్ఞ' : 'National Pledge') : (lang === 'te' ? 'గీతం చదవండి' : 'Read')}</h2>
-        <div onClick={() => cacheTrack(track.file)}><SpeakButton text={lang === 'te' ? song.te : song.en} lang={track.lang} audioSrc={audio(track.file)} label={isPledge ? (lang === 'te' ? 'ప్రతిజ్ఞ వినండి' : 'Listen to pledge') : 'గీతం వినండి'} showSpeed /></div>
+        <div onClick={() => cacheTrack(track.file)}><SpeakButton text={lang === 'te' ? song.te : song.en} lang={track.lang} audioSrc={audio(track.file)} showSpeed /></div>
       </div>
       <p className="mb-3 text-sm font-semibold text-[#795719]">— {authors[song.id]}</p>
       <p className="whitespace-pre-line text-lg font-medium leading-loose">{r[lang]}</p>
@@ -98,19 +98,19 @@ function SongReading({song}: {song: typeof songs[number]}) {
     <div className="rounded-2xl border border-[#e5d2a6] bg-[#fff8e9] p-4">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-extrabold text-[#795719]"><ScrollText size={19}/>{isPledge ? (lang === 'te' ? 'ప్రతిజ్ఞ వెనుక కథ' : 'About the pledge') : (lang === 'te' ? 'గీతం వెనుక కథ' : 'The story behind it')}</h2>
-        <SpeakButton text={lang === 'te' ? r.storyTe : r.storyEn} lang={voiceLang} size="sm"/>
+        <SpeakButton text={lang === 'te' ? r.storyTe : r.storyEn} lang={voiceLang}/>
       </div>
       <p className="leading-relaxed">{lang === 'te' ? r.storyTe : r.storyEn}</p>
     </div>
     <div className="rounded-2xl border border-[#b9ddc3] bg-[#edf8ee] p-4">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-extrabold text-[#24613b]"><Lightbulb size={19}/>{lang === 'te' ? 'మనం నేర్చుకుందాం' : 'What we learn'}</h2>
-        <SpeakButton text={lang === 'te' ? r.learnTe : r.learnEn} lang={voiceLang} size="sm"/>
+        <SpeakButton text={lang === 'te' ? r.learnTe : r.learnEn} lang={voiceLang}/>
       </div>
       <p className="leading-relaxed">{lang === 'te' ? r.learnTe : r.learnEn}</p>
       <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-white/80 p-2">
         <p className="font-bold text-[#173d70]">{lang === 'te' ? r.quoteTe : r.quoteEn}</p>
-        <SpeakButton text={lang === 'te' ? r.quoteTe : r.quoteEn} lang={voiceLang} size="sm"/>
+        <SpeakButton text={lang === 'te' ? r.quoteTe : r.quoteEn} lang={voiceLang}/>
       </div>
     </div>
   </div>;
@@ -154,7 +154,7 @@ export function DesaGeethaluView() {
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold" style={{color: theme.ink}}>{s.category}</p>
               <h2 className="mt-1 text-xl font-extrabold leading-snug sm:text-2xl" style={{color: theme.ink}}>{s.te}</h2>
-              <p className="mt-1 text-sm font-semibold text-[#42554c]">{s.en}</p>
+              
               <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold" style={{color: theme.ink}}><BookOpen size={14}/> చదవండి · వినండి</span>
             </div>
             <span aria-hidden="true" className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xl font-bold" style={{color: theme.ink}}>›</span>
@@ -169,18 +169,17 @@ export function DesaGeethaluView() {
           <div className="text-center">
             <p className="text-xs font-bold text-[#795719]">{song.category}</p>
             <h1 className="text-2xl font-extrabold text-[#173d70]">{song.te}</h1>
-            <p className="font-semibold">{song.en}</p>
+            
           </div>
           <div className="rounded-2xl border border-[#e5d2a6] bg-white p-4">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <p className="text-xs font-extrabold text-[#795719]">{song.id === 'national-pledge' ? 'ప్రతిజ్ఞ పరిచయం · Introduction' : 'గీతం పరిచయం'}</p>
+              <p className="text-xs font-extrabold text-[#795719]">{song.id === 'national-pledge' ? 'ప్రతిజ్ఞ పరిచయం' : 'గీతం పరిచయం'}</p>
               <div className="flex gap-1">
-                <SpeakButton text={song.description} lang="te-IN" size="sm"/>
-                <SpeakButton text={song.english} lang="en-IN" size="sm"/>
+                <SpeakButton text={song.description} lang="te-IN"/>
               </div>
             </div>
             <p className="font-semibold leading-relaxed">{song.description}</p>
-            <p className="mt-1 text-sm text-[#4a6658]">{song.english}</p>
+            
           </div>
           <SongReading song={song} />
 
