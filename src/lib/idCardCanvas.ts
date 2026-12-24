@@ -303,10 +303,10 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
   ctx.font = `800 58px ${fontStack}`;
   ctx.fillText(BRAND.appName, ID_CARD_WIDTH / 2, cardY + 290);
 
-  // School Name
+  // Class Name
   ctx.fillStyle = '#d7f4e2';
   ctx.font = `700 30px ${fontStack}`;
-  ctx.fillText(BRAND.schoolName, ID_CARD_WIDTH / 2, cardY + 344);
+  ctx.fillText(BRAND.appSubtitle, ID_CARD_WIDTH / 2, cardY + 344);
 
   // Gold Student ID Pill inside Header
   const idPillW = 456;
@@ -397,7 +397,7 @@ export async function renderStudentIdCardCanvas(profile: StudentProfile): Promis
 
   // Class & Gender Pills Row
   const pillRowY = nameY + 42;
-  const classText = '1వ తరగతి · సెమ్-2';
+  const classText = '1వ తరగతి';
   const genderText = profile.gender ? GENDER_LABEL_TEXT[profile.gender] : '';
 
   ctx.font = `800 26px ${fontStack}`;
