@@ -368,10 +368,6 @@ const filenames = [
   "39-yellapragada-subbarow.webp",
   "40-neeraj-chopra.webp"
 ];
-export const PERSONALITIES: Personality[] = entries.map(([nameEn,nameTe,storyTe,storyEn,lessonTe,lessonEn], i) => ({
-  nameEn, nameTe, filename: filenames[i], storyTe: storyTe + '\n\n' + learning[i][0], storyEn: storyEn + '\n\n' + learning[i][1], lessonTe, lessonEn, actionTe: learning[i][2], actionEn: learning[i][3],
-}));
-
 // Story extensions and activities in portrait order.
 const learning: [string,string,string,string][] = [
   [
@@ -615,3 +611,8 @@ const learning: [string,string,string,string][] = [
     "Practise a sports skill safely with guidance."
   ]
 ];
+
+export const PERSONALITIES: Personality[] = entries.map(([nameEn,nameTe,storyTe,storyEn,lessonTe,lessonEn], i) => ({
+  nameEn, nameTe, filename: filenames[i], storyTe: storyTe + '\n\n' + learning[i][0], storyEn: storyEn + '\n\n' + learning[i][1], lessonTe, lessonEn, actionTe: learning[i][2], actionEn: learning[i][3],
+}));
+
