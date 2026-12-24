@@ -296,6 +296,7 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-2 shrink-0">
+            <OfflineIndicator />
             <PWAInstallButton variant="header" />
             <PWAShareButton />
             <button
@@ -311,8 +312,6 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-[5px] w-full bg-[#138808]" />
       </header>
-
-      <OfflineIndicator />
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-44">
