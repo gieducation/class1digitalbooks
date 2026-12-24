@@ -111,7 +111,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-[#123321]/85 via-[#123321]/25 to-transparent" />
           <div className="absolute bottom-0 inset-x-0 p-4 text-white">
             <span className="inline-block rounded-full bg-[#ffc83d] px-3 py-0.5 text-[11px] font-extrabold text-[#3c2a00] mb-1">
-              AP SCERT · 1వ తరగతి · సెమిస్టర్ 2
+              AP SCERT · 1వ తరగతి
             </span>
             <h1 className="text-xl sm:text-2xl font-extrabold leading-tight drop-shadow">
               {BRAND.schoolName}
@@ -222,7 +222,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </p>
           </div>
           <SpeakButton
-            text={`నమస్కారం! ${BRAND.schoolName} ప్రధానోపాధ్యాయులు ${BRAND.headmasterName} గారి మార్గదర్శకంలో డిజిటల్ మన బడి సెమిస్టర్ 2 కు స్వాగతం.`}
+            text={`నమస్కారం! ${BRAND.schoolName} ప్రధానోపాధ్యాయులు ${BRAND.headmasterName} గారి మార్గదర్శకంలో డిజిటల్ మన బడికి స్వాగతం.`}
             lang="te-IN"
             size="sm"
           />
@@ -244,7 +244,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </p>
               </div>
               <SpeakButton
-                text="స్వాగతం పిల్లలు! నా పేరు సూరి. మన సెమిస్టర్ 2 తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు ఆడుతూ నేర్చుకుందాం!"
+                text="స్వాగతం పిల్లలు! నా పేరు సూరి. మన 1వ తరగతి తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు ఆడుతూ నేర్చుకుందాం!"
                 lang="te-IN"
                 size="sm"
               />
