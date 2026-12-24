@@ -76,16 +76,14 @@ export function PersonalityFeature() {
     <button type="button" aria-label="Next personality" onClick={() => move(1)} className="rounded-xl border border-[#e6b65b] px-3 py-2 font-bold">→</button>
   </div>;
   return <section>
-    <div className="rounded-2xl border-2 border-[#e3bc70] bg-[#fff8e9] p-2 text-[#493512] shadow-sm">
-      <div className="flex items-center gap-3">
-        <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-          <PersonalityPortrait filename={p.filename} name={p.nameEn} className="h-16 w-14 shrink-0 rounded-xl border border-[#e7d4ae] object-cover shadow-sm" />
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-xs font-bold text-[#806128]">{title}</span>
-            <span className="text-base font-extrabold leading-snug text-[#263e33]">{p.nameTe}</span>
-            <span className="text-xs font-semibold text-[#52645a]">{p.nameEn}</span>
-            <span className="mt-1 text-xs font-bold text-[#1b7a45]">కథ చదవండి →</span>
-          </span>
+    <div className="rounded-2xl border-2 border-[#e3bc70] bg-[#fff8e9] px-3 py-2.5 text-[#493512] shadow-[0_3px_12px_rgba(153,112,40,0.12)]">
+      <div className="flex items-center gap-2">
+        <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}} className="min-w-0 flex-1 text-center">
+          <span className="block text-[11px] font-bold text-[#86601e]">{title}</span>
+          <span className="mt-1 block text-lg font-extrabold leading-snug text-[#244735]">{p.nameTe}</span>
+          <span className="block text-xs font-semibold text-[#685b45]">{p.nameEn}</span>
+          <span className="mt-1.5 block text-xs leading-relaxed text-[#493d28]">{p.lessonTe}</span>
+          <span className="mt-1 block text-xs font-bold text-[#1b7a45]">📖 కథ చదవండి →</span>
         </button>
         <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '')} lang="te-IN" />
       </div>
