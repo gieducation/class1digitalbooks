@@ -135,7 +135,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({variant = 'he
   );
 };
 
-export const PWAShareButton: React.FC = () => {
+export const PWAShareButton: React.FC<{iconOnly?: boolean}> = ({iconOnly = false}) => {
   const [message, setMessage] = useState('');
   const shareUrl = 'https://gieducationclass1sem2.pages.dev/';
   const handleShare = async () => {
@@ -160,10 +160,12 @@ export const PWAShareButton: React.FC = () => {
       <button
         type="button"
         onClick={handleShare}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-[#eaf3ff] border border-[#bcd8f5] px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-extrabold text-[#174c85] shadow-[0_2px_0_#bcd8f5] hover:bg-[#dcecff] active:scale-[0.98] transition whitespace-nowrap shrink-0 min-h-[38px] cursor-pointer"
+        aria-label="Share"
+        title="Share"
+        className={iconOnly ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#bcd8f5] bg-[#eaf3ff] text-[#174c85]" : "inline-flex items-center gap-1.5 rounded-xl bg-[#eaf3ff] border border-[#bcd8f5] px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-extrabold text-[#174c85] shadow-[0_2px_0_#bcd8f5] hover:bg-[#dcecff] active:scale-[0.98] transition whitespace-nowrap shrink-0 min-h-[38px] cursor-pointer"}
       >
         <Share2 className="h-4 w-4 shrink-0" />
-        <span>Share</span>
+        {!iconOnly && <span>Share</span>}
       </button>
       {message && (
         <div role="status" className="fixed bottom-40 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#17302b] px-5 py-2.5 text-sm font-bold text-white shadow-lg whitespace-nowrap">
