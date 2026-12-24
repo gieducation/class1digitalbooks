@@ -1,6 +1,6 @@
 import {Pause, Play, Volume2} from 'lucide-react';
 import React from 'react';
-import {PersonalityClock, PersonalityFeature} from '../features/personality/PersonalityFeature';
+import {PersonalityClock, PersonalityFeature, PersonalityPortrait, useDailyPerson} from '../features/personality/PersonalityFeature';
 import {SpeakButton} from '../components/SpeakButton';
 import {getTodayQuotePair} from '../data/dailyQuotes';
 import {useSpeechState} from '../hooks/useSpeechState';
@@ -89,6 +89,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenFrontMatter,
   onOpenMisconceptions,
 }) => {
+  const {person: dailyPerson} = useDailyPerson();
   const overallPct = totalSteps > 0 ? Math.round((totalCompleted / totalSteps) * 100) : 0;
   const {sukthi, manchiMaata} = getTodayQuotePair();
   const speech = useSpeechState();
@@ -233,67 +234,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* Suri & Subbu Welcome Mascots with Speech Bubbles */}
       <section className="pt-1">
         <PersonalityClock />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)] gap-1 sm:gap-4 items-center px-1">
-          {/* Suri */}
-          <div className="flex min-w-0 flex-col items-center">
-            <div className="relative flex w-full max-w-[230px] flex-col items-center justify-between gap-1 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
-              <div className="min-w-0 flex-1 text-center leading-snug">
-                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
-                  స్వాగతం పిల్లలు
-                </p>
-                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
-                  నా పేరు సూరి
-                </p>
-              </div>
-              <SpeakButton
-                text="స్వాగతం పిల్లలు! నా పేరు సూరి. మన 1వ తరగతి తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు ఆడుతూ నేర్చుకుందాం!"
-                lang="te-IN"
-                size="sm"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-r-2 border-b-2 border-[#4ea86d] bg-white"
-              />
+        <div className="flex items-end justify-between gap-2 px-3 pt-3 pb-2">
+          <div className="flex flex-col items-center gap-1">
+            <div className="relative">
+              <img src={BRAND.suriImg} alt="సూరి" className="h-14 w-14 rounded-full border-2 border-[#4ea86d] bg-white object-cover object-top shadow-sm sm:h-16 sm:w-16" />
+              <span className="absolute -bottom-1 -right-1"><SpeakButton text="స్వాగతం పిల్లలు! నా పేరు సూరి. మన 1వ తరగతి తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు ఆడుతూ నేర్చుకుందాం!" lang="te-IN" size="sm" /></span>
             </div>
-            <img
-              src={BRAND.suriImg}
-              alt="సూరి (Suri)"
-              className="mt-2 h-auto w-full max-w-[160px] mx-auto object-contain mix-blend-multiply select-none"
-            />
+            <span className="text-[11px] font-bold text-[#1b7a45]">సూరి · Suri</span>
           </div>
-
-          <div className="min-w-0 self-center">
-            <PersonalityFeature />
-          </div>
-
-          {/* Subbu */}
-          <div className="flex min-w-0 flex-col items-center">
-            <div className="relative flex w-full max-w-[230px] flex-col items-center justify-between gap-1 rounded-2xl border-2 border-[#4ea86d] bg-white px-2.5 sm:px-3.5 py-2 shadow-[0_3px_10px_rgba(27,122,69,0.08)]">
-              <div className="min-w-0 flex-1 text-center leading-snug">
-                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
-                  నమస్తే పిల్లలు
-                </p>
-                <p className="text-[11px] sm:text-sm font-extrabold text-[#17302b]">
-                  నా పేరు సుబ్బు
-                </p>
-              </div>
-              <SpeakButton
-                text="నమస్తే పిల్లలు! నా పేరు సుబ్బు! ప్రతి పాఠంలో ఆటలు ఆడి బంగారు నక్షత్రాలు గెలుచుకోండి. ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది!"
-                lang="te-IN"
-                size="sm"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rotate-45 border-r-2 border-b-2 border-[#4ea86d] bg-white"
-              />
+          <PersonalityPortrait filename={dailyPerson.filename} name={dailyPerson.nameEn} className="h-20 w-20 rounded-full border-[3px] border-[#d7b46d] bg-[#fff8e9] object-cover object-top shadow-md sm:h-24 sm:w-24" />
+          <div className="flex flex-col items-center gap-1">
+            <div className="relative">
+              <img src={BRAND.subbuImg} alt="సుబ్బు" className="h-14 w-14 rounded-full border-2 border-[#4ea86d] bg-white object-cover object-top shadow-sm sm:h-16 sm:w-16" />
+              <span className="absolute -bottom-1 -right-1"><SpeakButton text="నమస్తే పిల్లలు! నా పేరు సుబ్బు! ప్రతి పాఠంలో ఆటలు ఆడి బంగారు నక్షత్రాలు గెలుచుకోండి. ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది!" lang="te-IN" size="sm" /></span>
             </div>
-            <img
-              src={BRAND.subbuImg}
-              alt="సుబ్బు (Subbu)"
-              className="mt-2 h-auto w-full max-w-[160px] mx-auto object-contain mix-blend-multiply select-none"
-            />
+            <span className="text-[11px] font-bold text-[#1b7a45]">సుబ్బు · Subbu</span>
           </div>
         </div>
+        <PersonalityFeature />
 
         {/* Daily Sukthi (Suri side) & Daily Manchi Maata (Subbu side) */}
         <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
