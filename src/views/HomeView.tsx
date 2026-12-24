@@ -1,6 +1,6 @@
 import {Pause, Play, Volume2} from 'lucide-react';
 import React from 'react';
-import {PersonalityFeature} from '../features/personality/PersonalityFeature';
+import {PersonalityClock, PersonalityFeature} from '../features/personality/PersonalityFeature';
 import {SpeakButton} from '../components/SpeakButton';
 import {getTodayQuotePair} from '../data/dailyQuotes';
 import {useSpeechState} from '../hooks/useSpeechState';
@@ -232,6 +232,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Suri & Subbu Welcome Mascots with Speech Bubbles */}
       <section className="pt-1">
+        <PersonalityClock />
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)] gap-1 sm:gap-4 items-center px-1">
           {/* Suri */}
           <div className="flex min-w-0 flex-col items-center">
