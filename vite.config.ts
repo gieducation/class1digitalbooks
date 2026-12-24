@@ -60,7 +60,7 @@ export default defineConfig(() => {
         workbox: {
           // Precache only the fast app shell & brand images so installation completes immediately;
           // textbook illustrations are cached on first view via runtimeCaching below.
-          globPatterns: ['**/*.{js,css,html,woff,woff2}', 'assets/aistudio/*.jpeg', 'assets/personalities/*.webp'],
+          globPatterns: ['**/*.{js,css,html,woff,woff2}', 'assets/aistudio/*.jpeg', 'assets/personalities/*.webp', 'audio/*.mp3'],
           globIgnores: ['**/*.pdf', 'assets/aistudio/image_*.png', 'dev-dist/**'],
           cleanupOutdatedCaches: true,
           navigateFallbackDenylist: [/^\/api\//, /\.pdf$/],
