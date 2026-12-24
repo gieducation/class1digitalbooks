@@ -122,24 +122,36 @@ export function DesaGeethaluView() {
       <div className="overflow-hidden rounded-[26px] border-2 border-[#e4bd69] bg-white shadow-md">
         <img src={image('india-flag')} alt="భారత జాతీయ పతాకం" className="h-36 w-full object-cover sm:h-52" />
         <div className="bg-gradient-to-b from-[#fff1d8] via-white to-[#e5f5e9] px-4 py-5 text-center">
-          <h1 className="text-2xl font-extrabold text-[#183d72]">దేశ గీతాలు</h1>
-          <p className="text-sm font-bold text-[#6b4b1c]">Desa Geethalu</p>
+          <h1 className="text-2xl font-extrabold text-[#183d72]">దేశభక్తి గీతాలు</h1>
+          <p className="text-sm font-bold text-[#6b4b1c]">Desa Bhakti Geethalu</p>
           <p className="mt-2 text-sm font-semibold">మన దేశం · మన సంస్కృతి · మన గౌరవం</p>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {songs.map(s => <button key={s.id} type="button" onClick={() => open(s.id)} className="overflow-hidden rounded-[22px] border border-[#e4c58b] bg-white text-left shadow-sm active:scale-[0.99]">
-          <img src={image(s.id)} alt={s.te} className="h-44 w-full bg-[#fff8e9] object-contain" />
-          <div className="border-t border-[#e4c58b] bg-gradient-to-r from-[#fff4df] to-[#f0f9ef] p-4">
-            <span className="text-xs font-bold text-[#795719]">{s.category}</span>
-            <h2 className="text-lg font-extrabold text-[#173d70]">{s.te}</h2>
-            <p className="text-sm font-semibold">{s.en}</p>
-            <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#1b7a45]"><BookOpen size={15}/> చదవండి · వినండి</span>
-          </div>
-        </button>)}
+      <div className="space-y-3" aria-label="గీతాలు మరియు ప్రతిజ్ఞ">
+        {songs.map((s, index) => {
+          const themes: Record<string, {border: string; bg: string; ink: string}> = {
+            'telugu-thalli': {border: '#65a57a', bg: '#edf8ed', ink: '#22613a'},
+            'vande-mataram': {border: '#e5ad56', bg: '#fff4e2', ink: '#875011'},
+            'jana-gana-mana': {border: '#8ba8d5', bg: '#edf3ff', ink: '#234b86'},
+            'national-pledge': {border: '#b29bd2', bg: '#f5effc', ink: '#65448d'},
+          };
+          const theme = themes[s.id];
+          return <button key={s.id} type="button" onClick={() => open(s.id)}
+            className="group flex w-full items-center gap-3 rounded-[24px] border-2 p-2.5 text-left shadow-sm transition-transform active:scale-[0.99] sm:gap-5 sm:p-3"
+            style={{borderColor: theme.border, backgroundColor: theme.bg}}>
+            <img src={image(s.id)} alt="" className="h-24 w-24 shrink-0 rounded-[17px] border border-white bg-white object-contain shadow-sm sm:h-28 sm:w-28" />
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold" style={{color: theme.ink}}>{s.category}</p>
+              <h2 className="mt-1 text-xl font-extrabold leading-snug sm:text-2xl" style={{color: theme.ink}}>{s.te}</h2>
+              <p className="mt-1 text-sm font-semibold text-[#42554c]">{s.en}</p>
+              <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold" style={{color: theme.ink}}><BookOpen size={14}/> చదవండి · వినండి</span>
+            </div>
+            <span aria-hidden="true" className="mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xl font-bold" style={{color: theme.ink}}>›</span>
+          </button>;
+        })}
       </div>
     </> : <>
-      <button type="button" onClick={back} className="inline-flex items-center gap-2 rounded-xl border border-[#d6e5d9] bg-white px-4 py-2 font-bold"><ArrowLeft size={18}/> దేశ గీతాలు</button>
+      <button type="button" onClick={back} className="inline-flex items-center gap-2 rounded-xl border border-[#d6e5d9] bg-white px-4 py-2 font-bold"><ArrowLeft size={18}/> దేశభక్తి గీతాలు</button>
       <article className="overflow-hidden rounded-[26px] border-2 border-[#e4bd69] bg-white shadow-md">
         <img src={image(song.id)} alt={song.te} className="max-h-[48vh] w-full bg-[#fff8e9] object-contain" />
         <div className="space-y-3 bg-gradient-to-b from-[#fff6e5] via-white to-[#eaf6eb] p-4 sm:p-6">
