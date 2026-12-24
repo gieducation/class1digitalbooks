@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {ArrowLeft, BookOpen} from 'lucide-react';
+import {ArrowLeft, BookOpen, Lightbulb, ScrollText} from 'lucide-react';
 import {SpeakButton} from '../../components/SpeakButton';
 import {stopSpeech} from '../../lib/audio';
 
@@ -80,27 +80,38 @@ function SongReading({song}: {song: typeof songs[number]}) {
   const track = song.id === 'national-pledge'
     ? song.tracks.find(t => t.file === (lang === 'te' ? 'pledge-telugu' : 'pledge-english'))!
     : song.tracks[0];
+  const isPledge = song.id === 'national-pledge';
+  const voiceLang = lang === 'te' ? 'te-IN' : 'en-IN';
   useEffect(() => { stopSpeech(); }, [lang]);
   return <div className="space-y-4">
     {song.id === 'national-pledge' && <div className="flex justify-center gap-2" aria-label="Reading language">
       {(['te','en'] as const).map(l => <button key={l} type="button" aria-pressed={lang === l} onClick={() => { if (l !== lang) { stopSpeech(); setLang(l); } }} className={`rounded-full border px-5 py-2 font-bold ${lang === l ? 'border-[#173d70] bg-[#173d70] text-white' : 'border-[#d5c69d] bg-white text-[#173d70]'}`}>{l === 'te' ? 'తెలుగు' : 'English'}</button>)}
     </div>}
     <div className="rounded-2xl border border-[#e5d2a6] bg-white p-4 sm:p-6">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 font-extrabold text-[#173d70]"><BookOpen size={19}/>{lang === 'te' ? 'చదవండి' : 'Read'}</h2>
-        <div onClick={() => cacheTrack(track.file)}><SpeakButton text={lang === 'te' ? song.te : song.en} lang={track.lang} audioSrc={audio(track.file)} /></div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 font-extrabold text-[#173d70]"><BookOpen size={19}/>{isPledge ? (lang === 'te' ? 'భారత ప్రతిజ్ఞ' : 'National Pledge') : (lang === 'te' ? 'గీతం చదవండి' : 'Read')}</h2>
+        <div onClick={() => cacheTrack(track.file)}><SpeakButton text={lang === 'te' ? song.te : song.en} lang={track.lang} audioSrc={audio(track.file)} label={isPledge ? (lang === 'te' ? 'ప్రతిజ్ఞ వినండి' : 'Listen to pledge') : 'గీతం వినండి'} showSpeed /></div>
       </div>
       <p className="mb-3 text-sm font-semibold text-[#795719]">— {authors[song.id]}</p>
       <p className="whitespace-pre-line text-lg font-medium leading-loose">{r[lang]}</p>
     </div>
     <div className="rounded-2xl border border-[#e5d2a6] bg-[#fff8e9] p-4">
-      <h2 className="mb-2 font-extrabold text-[#795719]">{lang === 'te' ? 'గీతం వెనుక కథ' : 'The story behind it'}</h2>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 font-extrabold text-[#795719]"><ScrollText size={19}/>{isPledge ? (lang === 'te' ? 'ప్రతిజ్ఞ వెనుక కథ' : 'About the pledge') : (lang === 'te' ? 'గీతం వెనుక కథ' : 'The story behind it')}</h2>
+        <SpeakButton text={lang === 'te' ? r.storyTe : r.storyEn} lang={voiceLang} size="sm"/>
+      </div>
       <p className="leading-relaxed">{lang === 'te' ? r.storyTe : r.storyEn}</p>
     </div>
     <div className="rounded-2xl border border-[#b9ddc3] bg-[#edf8ee] p-4">
-      <h2 className="mb-2 font-extrabold text-[#24613b]">{lang === 'te' ? 'మనం నేర్చుకుందాం' : 'What we learn'}</h2>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 font-extrabold text-[#24613b]"><Lightbulb size={19}/>{lang === 'te' ? 'మనం నేర్చుకుందాం' : 'What we learn'}</h2>
+        <SpeakButton text={lang === 'te' ? r.learnTe : r.learnEn} lang={voiceLang} size="sm"/>
+      </div>
       <p className="leading-relaxed">{lang === 'te' ? r.learnTe : r.learnEn}</p>
-      <p className="mt-3 font-bold text-[#173d70]">{lang === 'te' ? r.quoteTe : r.quoteEn}</p>
+      <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-white/80 p-2">
+        <p className="font-bold text-[#173d70]">{lang === 'te' ? r.quoteTe : r.quoteEn}</p>
+        <SpeakButton text={lang === 'te' ? r.quoteTe : r.quoteEn} lang={voiceLang} size="sm"/>
+      </div>
     </div>
   </div>;
 }
@@ -161,7 +172,13 @@ export function DesaGeethaluView() {
             <p className="font-semibold">{song.en}</p>
           </div>
           <div className="rounded-2xl border border-[#e5d2a6] bg-white p-4">
-            <p className="mb-1 text-xs font-extrabold text-[#795719]">గీతం పరిచయం</p>
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <p className="text-xs font-extrabold text-[#795719]">{song.id === 'national-pledge' ? 'ప్రతిజ్ఞ పరిచయం · Introduction' : 'గీతం పరిచయం'}</p>
+              <div className="flex gap-1">
+                <SpeakButton text={song.description} lang="te-IN" size="sm"/>
+                <SpeakButton text={song.english} lang="en-IN" size="sm"/>
+              </div>
+            </div>
             <p className="font-semibold leading-relaxed">{song.description}</p>
             <p className="mt-1 text-sm text-[#4a6658]">{song.english}</p>
           </div>
