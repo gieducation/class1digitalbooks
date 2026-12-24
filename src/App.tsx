@@ -305,20 +305,14 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-2 shrink-0">
-            {!guideVisible && <button type="button" onClick={() => setGuideVisible(true)}
-              aria-label="సూరి సుబ్బు సహాయం చూపించు" title="సూరి సుబ్బు సహాయం"
-              className="h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#d9aa45] bg-[#fff5d9]">
-              <img src={BRAND.suriSubbuImg} alt="" className="h-full w-full object-cover" />
-            </button>}
+            <PWAShareButton iconOnly />
             <button type="button" aria-label={muted ? 'శబ్దం ఆన్ చేయి' : 'శబ్దం ఆఫ్ చేయి'}
               aria-pressed={muted} title={muted ? 'శబ్దం ఆన్' : 'శబ్దం ఆఫ్'}
               onClick={() => {setAppMuted(!muted); setMuted(!muted);}}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#cde3d5] bg-[#eef8f1] text-[#1b7a45]">
+              className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${muted ? 'border-[#f3b4b4] bg-[#fff0f0] text-[#c62828]' : 'border-[#cde3d5] bg-[#eef8f1] text-[#1b7a45]'}`}>
               {muted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
             </button>
             <OfflineIndicator />
-            <PWAInstallButton variant="header" />
-            <PWAShareButton />
             <button
               type="button"
               onClick={() => navigateTab('profile')}
@@ -378,7 +372,12 @@ export default function App() {
       {!showSplash && guideVisible && <SuriSubbuGuide onHide={() => setGuideVisible(false)} page={booksOpen ? 'books' : overlay.kind !== 'none' ? overlay.kind : tab} />}
 
       {/* Bottom navigation and existing signature strip */}
-      <div className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
+      <div id="suri-guide-footer" className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
+        {!showSplash && !guideVisible && <button type="button" onClick={() => setGuideVisible(true)}
+          aria-label="సూరి సుబ్బు సహాయం చూపించు" title="సూరి సుబ్బు సహాయం"
+          className="absolute bottom-full right-3 mb-2 h-12 w-12 overflow-hidden rounded-full border-2 border-[#d9aa45] bg-[#fff5d9] shadow-lg">
+          <img src={BRAND.suriSubbuImg} alt="" className="h-full w-full object-cover" />
+        </button>}
         <nav
           aria-label="ప్రధాన మెనూ"
           className="w-full border-t-2 border-[#d4e8db] bg-white/95 backdrop-blur-sm"
