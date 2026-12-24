@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {OfflineIndicator} from './components/OfflineIndicator';
-import {PWAInstallButton} from './components/PWAInstallButton';
+import {PWAInstallButton, PWAShareButton} from './components/PWAInstallButton';
 import {SignatureFooter} from './components/brand/SignatureFooter';
 import {SplashScreen} from './components/brand/SplashScreen';
 import {ENGLISH_LESSONS, ENGLISH_MISCONCEPTIONS} from './data/english';
@@ -297,6 +297,7 @@ export default function App() {
 
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton variant="header" />
+            <PWAShareButton />
             <button
               type="button"
               onClick={() => navigateTab('profile')}
