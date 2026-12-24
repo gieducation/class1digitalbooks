@@ -267,9 +267,9 @@ export default function App() {
   };
 
   const navItems: {id: TabId | 'books'; emoji: string; label: string}[] = [
-    {id: 'home', emoji: '🏠', label: 'హోమ్'},
-    {id: 'books', emoji: '📚', label: 'Text Books'},
-    {id: 'desageethalu', emoji: '🇮🇳', label: 'దేశ గీతాలు'},
+    {id: 'home', emoji: '🏠', label: 'ఆరంభం'},
+    {id: 'books', emoji: '📚', label: 'పాఠ్య పుస్తకాలు'},
+    {id: 'desageethalu', emoji: '🇮🇳', label: 'దేశభక్తి గీతాలు'},
     {id: 'profile', emoji: '👤', label: 'నా ప్రొఫైల్'},
   ];
 
