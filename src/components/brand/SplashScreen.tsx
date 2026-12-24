@@ -41,9 +41,13 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
         <p className="mt-1 text-sm font-medium text-[#2d5a43]">{TODAY_PERSON.tribute}</p>
       </div>
 
-      <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1b7a45]">
-        {BRAND.appNameEn}
-      </h1>
+      <div className="mt-3 flex w-full max-w-[420px] items-center justify-center gap-2 sm:gap-3">
+        <img src={BRAND.suriImg} alt="సూరి" className="h-16 w-[20%] max-w-[80px] object-contain mix-blend-multiply" />
+        <h1 className="min-w-0 flex-1 text-xl sm:text-3xl font-extrabold tracking-tight text-[#1b7a45]">
+          {BRAND.appName}
+        </h1>
+        <img src={BRAND.subbuImg} alt="సుబ్బు" className="h-16 w-[20%] max-w-[80px] object-contain mix-blend-multiply" />
+      </div>
       <p className="mt-1 text-sm sm:text-base font-semibold text-[#2d5a43]">
         1st Class · Learn • Play • Grow
       </p>
