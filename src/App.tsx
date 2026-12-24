@@ -270,7 +270,7 @@ export default function App() {
     {id: 'home', emoji: '🏠', label: 'ఆరంభం'},
     {id: 'books', emoji: '📚', label: 'పాఠ్య పుస్తకాలు'},
     {id: 'desageethalu', emoji: '🇮🇳', label: 'దేశభక్తి గీతాలు'},
-    {id: 'profile', emoji: '👤', label: 'నా ప్రొఫైల్'},
+    {id: 'profile', emoji: '👤', label: 'నా గురించి'},
   ];
 
   return (
