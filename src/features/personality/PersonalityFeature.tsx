@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {SpeakButton} from '../../components/SpeakButton';
 import {KALAM_IMAGE} from './kalamImage';
 import {speakText, stopSpeech} from '../../lib/audio';
 
@@ -34,12 +35,15 @@ export function PersonalityFeature() {
     return () => { window.removeEventListener('keydown', key); stopSpeech(); };
   }, [open]);
   return <section className="space-y-2">
-    <button type="button" onClick={() => {setLang('te'); setOpen(true);}} className="w-full rounded-2xl border-2 border-[#e6b65b] bg-[#fff8e9] p-3 text-center text-[#493512] shadow-sm">
+    <div className="flex flex-col items-center gap-1">
+          <button type="button" onClick={() => {setLang('te'); setOpen(true);}} className="w-full rounded-2xl border-2 border-[#e6b65b] bg-[#fff8e9] px-1 py-2 sm:p-3 text-center text-[#493512] shadow-sm">
       <p className="text-xs font-bold">🌟 నేటి మహనీయులు</p>
       <p className="mt-1 text-sm font-semibold">ఈ రోజు ఒక గొప్ప వ్యక్తి గురించి తెలుసుకుందామా?</p>
       <p className="mt-1 text-lg font-extrabold">{p.name}</p>
       <p className="mt-1 text-sm font-bold text-[#1b7a45]">కథ చదవండి →</p>
     </button>
+      <SpeakButton text={`నేటి మహనీయులు. ఈ రోజు ఒక గొప్ప వ్యక్తి గురించి తెలుసుకుందామా? ${p.name}. కథ చదవండి.`} lang="te-IN" size="sm" />
+    </div>
     {open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" onClick={() => setOpen(false)}>
       <div role="dialog" aria-modal="true" aria-label="నేటి మహనీయులు" className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-4 text-[#17302b] shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="mb-2 flex items-center justify-between"><b>🌟 నేటి మహనీయులు</b><button type="button" autoFocus onClick={() => setOpen(false)} aria-label="Close story" className="rounded-full border px-3 py-1">✕</button></div>
