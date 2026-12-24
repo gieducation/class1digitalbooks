@@ -459,13 +459,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onClick={() => onOpenSubject('maths')}
             className="text-left flex items-center gap-3.5 rounded-[22px] border-2 border-[#b8d9bf] bg-gradient-to-r from-[#e2f3e4] to-[#d4ebd9] p-4 text-[#205d37] shadow-[0_4px_0_#acd0b5] active:translate-y-0.5 active:shadow-[0_2px_0_#acd0b5] transition cursor-pointer"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f0f9f1] text-2xl">
               🔢
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-base font-extrabold leading-tight">గణితం (Maths Magic)</p>
-              <p className="text-xs text-white/90 mt-0.5">Units 4–9 · 3 Posters</p>
-              <p className="text-[11px] font-bold text-[#ffe680] mt-1">
+              <p className="text-xs text-[#205d37] mt-0.5">Units 4–9 · 3 Posters</p>
+              <p className="text-[11px] font-bold text-[#205d37] mt-1">
                 {subjectStats.maths.done}/{subjectStats.maths.total} ⭐
               </p>
               <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#c5dfcb]">
