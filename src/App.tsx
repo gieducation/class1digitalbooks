@@ -40,6 +40,7 @@ function loadJson<T>(key: string, fallback: T): T {
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [tab, setTab] = useState<TabId>('home');
+  const [booksOpen, setBooksOpen] = useState(false);
   const [overlay, setOverlay] = useState<OverlayView>({kind: 'none'});
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>(() =>
     loadJson<Record<string, boolean>>(STARS_KEY, {}),
@@ -129,6 +130,7 @@ export default function App() {
   }, [showToast]);
 
   const navigateTab = (next: TabId) => {
+    setBooksOpen(false);
     setTab(next);
     setOverlay({kind: 'none'});
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -136,6 +138,7 @@ export default function App() {
   };
 
   const openSubject = (subject: SubjectId) => {
+    setBooksOpen(false);
     setTab(subject);
     setOverlay({kind: 'none'});
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -262,11 +265,9 @@ export default function App() {
     );
   };
 
-  const navItems: {id: TabId; emoji: string; label: string}[] = [
+  const navItems: {id: TabId | 'books'; emoji: string; label: string}[] = [
     {id: 'home', emoji: '🏠', label: 'హోమ్'},
-    {id: 'telugu', emoji: '📖', label: 'తెలుగు'},
-    {id: 'english', emoji: '🔤', label: 'ఇంగ్లీష్'},
-    {id: 'maths', emoji: '🔢', label: 'గణితం'},
+    {id: 'books', emoji: '📚', label: 'Text Books'},
     {id: 'desageethalu', emoji: '🇮🇳', label: 'దేశ గీతాలు'},
     {id: 'profile', emoji: '👤', label: 'నా ప్రొఫైల్'},
   ];
@@ -329,20 +330,50 @@ export default function App() {
         </div>
       )}
 
-      {/* Fixed Bottom Dock: 5-Tab Nav + Clear Gap + Isolated Signature Strip */}
+      {booksOpen && (
+        <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/35 sm:items-center"
+          onClick={() => setBooksOpen(false)}
+          onKeyDown={(e) => { if (e.key === 'Escape') setBooksOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-label="Text Books"
+            className="w-full max-w-[380px] rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-3xl"
+            onClick={(e) => e.stopPropagation()}>
+            <div className="mb-1 flex items-center justify-between">
+              <h2 className="text-xl font-extrabold text-[#17302b]">📚 Text Books</h2>
+              <button type="button" aria-label="Close" autoFocus onClick={() => setBooksOpen(false)}
+                className="rounded-full px-3 py-1 text-xl text-[#526c5f]">×</button>
+            </div>
+            <p className="mb-3 text-sm text-[#526c5f]">మీ పాఠ్యపుస్తకాన్ని ఎంచుకోండి</p>
+            <div className="grid gap-2">
+              {([
+                {id: 'telugu', label: 'తెలుగు', emoji: '📖', bg: '#fff2dc'},
+                {id: 'english', label: 'English', emoji: '🔤', bg: '#e7f0ff'},
+                {id: 'maths', label: 'Maths', emoji: '🔢', bg: '#e4f5e9'},
+              ] as const).map((subject) => (
+                <button key={subject.id} type="button" onClick={() => openSubject(subject.id)}
+                  className="flex items-center gap-3 rounded-xl border border-[#d4e8db] p-3 text-left font-bold">
+                  <span className="rounded-lg p-2 text-xl" style={{backgroundColor: subject.bg}}>{subject.emoji}</span>
+                  {subject.label}<span className="ml-auto text-[#526c5f]">›</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* Bottom navigation and existing signature strip */}
       <div className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
         <nav
           aria-label="ప్రధాన మెనూ"
           className="w-full border-t-2 border-[#d4e8db] bg-white/95 backdrop-blur-sm"
         >
-          <div className="mx-auto grid max-w-[720px] grid-cols-6">
+          <div className="mx-auto grid max-w-[720px] grid-cols-4">
             {navItems.map((item) => {
-              const active = tab === item.id && overlay.kind === 'none';
+              const active = item.id === 'books' ? (booksOpen || ['telugu', 'english', 'maths'].includes(tab)) : tab === item.id && overlay.kind === 'none';
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => navigateTab(item.id)}
+                  onClick={() => item.id === 'books' ? setBooksOpen(true) : navigateTab(item.id)}
                   className={`flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-extrabold transition cursor-pointer ${
                     active ? 'text-[#1b7a45] bg-[#eef8f1]' : 'text-[#526c5f] hover:bg-[#f6fbf7]'
                   }`}
