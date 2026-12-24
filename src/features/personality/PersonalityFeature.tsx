@@ -54,15 +54,10 @@ function StoryAudio({text, lang}: {text: string; lang: 'te-IN'|'en-IN'}) {
 
 export function PersonalityFeature() {
   const {index: today, title} = useDailyPerson();
-  const [browse, setBrowse] = useState<{day: number; index: number} | null>(null);
-  const index = browse?.day === today ? browse.index : today;
+  const index = today;
   const p = PERSONALITIES[index];
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<'te'|'en'>('te');
-  const move = (delta: number) => {
-    stopSpeech();
-    setBrowse({day: today, index: (index + delta + PERSONALITIES.length) % PERSONALITIES.length});
-  };
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
@@ -70,23 +65,20 @@ export function PersonalityFeature() {
     return () => { window.removeEventListener('keydown', key); stopSpeech(); };
   }, [open]);
   useEffect(() => () => { stopSpeech(); }, []);
-  const nav = <div className="flex items-center justify-between gap-1">
-    <button type="button" aria-label="Previous personality" onClick={() => move(-1)} className="rounded-xl border border-[#e6b65b] px-3 py-2 font-bold">←</button>
-    <span className="text-xs font-bold">{String(index+1).padStart(2,'0')} / {PERSONALITIES.length}</span>
-    <button type="button" aria-label="Next personality" onClick={() => move(1)} className="rounded-xl border border-[#e6b65b] px-3 py-2 font-bold">→</button>
-  </div>;
   return <section>
-    <div className="rounded-2xl border-2 border-[#e3bc70] bg-[#fff8e9] px-3 py-2.5 text-[#493512] shadow-[0_3px_12px_rgba(153,112,40,0.12)]">
-      <div className="flex items-center gap-2">
-        <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}} className="min-w-0 flex-1 text-center">
-          <span className="block text-[11px] font-bold text-[#86601e]">{title}</span>
-          <span className="mt-1 block text-lg font-extrabold leading-snug text-[#244735]">{p.nameTe}</span>
-          <span className="block text-xs font-semibold text-[#685b45]">{p.nameEn}</span>
-          <span className="mt-1.5 block text-xs leading-relaxed text-[#493d28]">{p.lessonTe}</span>
-          <span className="mt-1 block text-xs font-bold text-[#1b7a45]">📖 కథ చదవండి →</span>
-        </button>
-        <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '')} lang="te-IN" />
-      </div>
+    <div className="rounded-[24px] border-2 border-[#d9b46a] bg-gradient-to-b from-[#fffdf5] to-[#fff1d4] px-2 py-3 text-[#493512] shadow-[0_4px_14px_rgba(153,112,40,0.15)] sm:px-4">
+      <button type="button" onClick={() => {stopSpeech(); setLang('te'); setOpen(true);}} className="flex w-full flex-col items-center text-center">
+        <PersonalityPortrait filename={p.filename} name={p.nameEn} className="h-20 w-20 rounded-full border-[3px] border-[#c99b48] bg-[#fff8e9] object-cover object-top shadow-md sm:h-28 sm:w-28" />
+        <span className="mt-2 block text-[11px] font-bold text-[#86601e]">{title}</span>
+        <span className="mt-1 block text-base font-extrabold leading-snug text-[#563414] sm:text-xl">{p.nameTe}</span>
+        <span className="block text-xs font-semibold text-[#685b45]">{p.nameEn}</span>
+        <span className="mt-2 block w-10 border-t border-[#d9b46a]" />
+        <span className="mt-2 block text-xs font-semibold leading-relaxed text-[#493d28] sm:text-sm">{p.lessonTe}</span>
+        <span className="mt-2 block text-xs font-bold text-[#865619]">📖 కథ చదవండి</span>
+      </button>
+    </div>
+    <div className="mt-2 flex justify-center">
+      <StoryAudio key={'card-'+index} text={p.nameTe + '. ' + p.storyTe + ' నేర్చుకోవాల్సిన పాఠం. ' + p.lessonTe + ' ఈ రోజు మన పని. ' + (p.actionTe ?? '')} lang="te-IN" />
     </div>
     {open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" onClick={() => setOpen(false)}>
       <div role="dialog" aria-modal="true" aria-label="Personality story" className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-4 text-[#17302b] shadow-xl" onClick={e => e.stopPropagation()}>
@@ -107,7 +99,6 @@ export function PersonalityFeature() {
           <h3 className="mb-1 text-sm font-bold">{lang === 'te' ? '⭐ ఈ రోజు మన పని' : '⭐ Today’s activity'}</h3>
           <p>{lang === 'te' ? p.actionTe : p.actionEn}</p>
         </div>
-        <div className="mt-3">{nav}</div>
       </div>
     </div>}
   </section>;
