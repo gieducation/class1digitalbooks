@@ -271,8 +271,9 @@ export default function App() {
     <div className="min-h-screen bg-[#f6fbf7] text-[#17302b] flex flex-col">
       {showSplash && <SplashScreen onDismiss={() => setShowSplash(false)} />}
 
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-30 border-b-2 border-[#d4e8db] bg-white/95 backdrop-blur-sm">
+      {/* Sticky Top Header with full-width Indian flag accent stripes */}
+      <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-sm shadow-[0_2px_10px_rgba(19,136,8,0.08)]">
+        <div aria-hidden="true" className="h-[5px] w-full bg-[#FF9933]" />
         <div className="mx-auto flex max-w-[720px] items-center justify-between gap-2 px-3 py-2.5">
           <button
             type="button"
@@ -307,6 +308,7 @@ export default function App() {
             </button>
           </div>
         </div>
+        <div aria-hidden="true" className="h-[5px] w-full bg-[#138808]" />
       </header>
 
       <OfflineIndicator />
