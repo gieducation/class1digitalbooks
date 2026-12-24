@@ -15,7 +15,9 @@ export function useTodayClock() {
 const photos = import.meta.glob('/assets/personalities/*.webp', {eager: true, query: '?url', import: 'default'}) as Record<string, string>;
 function dailyIndex(now: Date) {
   const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-  return ((day % PERSONALITIES.length) + PERSONALITIES.length) % PERSONALITIES.length;
+  // 24 December 2026 is day one (Swami Vivekananda), using the local calendar date.
+  const startDay = Math.floor(Date.UTC(2026, 11, 24) / 86400000);
+  return (((day - startDay) % PERSONALITIES.length) + PERSONALITIES.length) % PERSONALITIES.length;
 }
 export function useDailyPerson() {
   const now = useTodayClock();
