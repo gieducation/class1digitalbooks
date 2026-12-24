@@ -1,5 +1,5 @@
 import React from 'react';
-import {TODAY_PERSON} from '../../features/personality/PersonalityFeature';
+import {useDailyPerson, PersonalityPortrait} from '../../features/personality/PersonalityFeature';
 import {BRAND} from '../../lib/brand';
 
 interface SplashScreenProps {
@@ -7,6 +7,7 @@ interface SplashScreenProps {
 }
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
+  const {person} = useDailyPerson();
   return (
     <div
       onClick={onDismiss}
@@ -27,18 +28,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
       </div>
 
       <div className="relative my-2 max-w-[300px] sm:max-w-[340px]">
-        <img
-          src={TODAY_PERSON.image}
-          alt={TODAY_PERSON.name}
-          className="mx-auto max-h-[310px] sm:max-h-[360px] w-auto object-contain drop-shadow-md rounded-3xl bg-white/60 p-2"
-        />
+        <PersonalityPortrait filename={person.filename} name={person.nameEn} className="mx-auto max-h-[310px] sm:max-h-[360px] w-auto object-contain drop-shadow-md rounded-3xl bg-white/60 p-2" />
       </div>
 
       <div className="mb-2 max-w-[340px] text-center">
         <p className="text-xs font-bold text-[#1b7a45]">🌟 నేటి మహనీయులు</p>
-        <p className="text-xl font-extrabold text-[#17302b]">{TODAY_PERSON.name}</p>
-        <p className="text-xs font-semibold text-[#4a6658]">{TODAY_PERSON.field}</p>
-        <p className="mt-1 text-sm font-medium text-[#2d5a43]">{TODAY_PERSON.tribute}</p>
+        <p className="text-xl font-extrabold text-[#17302b]">{person.nameTe}</p>
+        <p className="text-xs font-semibold text-[#4a6658]">{person.nameEn}</p>
+        <p className="mt-1 text-sm font-medium text-[#2d5a43]">{person.lessonTe}</p>
       </div>
 
       <div className="mt-3 flex w-full max-w-[420px] items-center justify-center gap-2 sm:gap-3">
