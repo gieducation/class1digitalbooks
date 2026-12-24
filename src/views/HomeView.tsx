@@ -445,6 +445,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="text-[11px] font-bold text-[#244b83] mt-1">
                 {subjectStats.english.done}/{subjectStats.english.total} ⭐
               </p>
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#d8e4f3]">
+                <div
+                  className="h-full rounded-full bg-[#244b83] transition-all"
+                  style={{width: `${subjectStats.english.total ? Math.round((subjectStats.english.done / subjectStats.english.total) * 100) : 0}%`}}
+                />
+              </div>
             </div>
           </button>
 
@@ -462,6 +468,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="text-[11px] font-bold text-[#ffe680] mt-1">
                 {subjectStats.maths.done}/{subjectStats.maths.total} ⭐
               </p>
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#c5dfcb]">
+                <div
+                  className="h-full rounded-full bg-[#205d37] transition-all"
+                  style={{width: `${subjectStats.maths.total ? Math.round((subjectStats.maths.done / subjectStats.maths.total) * 100) : 0}%`}}
+                />
+              </div>
             </div>
           </button>
         </div>
