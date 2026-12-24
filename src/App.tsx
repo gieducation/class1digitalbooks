@@ -1,4 +1,5 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import {SuriSubbuGuide} from './features/guide/SuriSubbuGuide';
 import {DesaGeethaluView} from './features/desageethalu/DesaGeethaluView';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PWAInstallButton, PWAShareButton} from './components/PWAInstallButton';
@@ -359,6 +360,8 @@ export default function App() {
           </section>
         </div>
       )}
+
+      {!showSplash && <SuriSubbuGuide page={booksOpen ? 'books' : overlay.kind !== 'none' ? overlay.kind : tab} />}
 
       {/* Bottom navigation and existing signature strip */}
       <div className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
