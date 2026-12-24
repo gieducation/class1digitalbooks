@@ -25,10 +25,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: base,
-          name: 'డిజిటల్ మన బడి — 1వ తరగతి (సెమ్-2)',
+          name: 'డిజిటల్ మన బడి — 1వ తరగతి',
           short_name: 'DMB Class1',
           description:
-            'MPMPS School, Dagguluru ఆఫ్‌లైన్ యాప్ — AP SCERT 1వ తరగతి సెమిస్టర్ 2 తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు, ఆటలు మరియు రోజువారీ సూక్తులు.',
+            'MPMPS School, Dagguluru ఆఫ్‌లైన్ యాప్ — AP SCERT 1వ తరగతి తెలుగు, ఇంగ్లీష్, గణితం పాఠాలు, ఆటలు మరియు రోజువారీ సూక్తులు.',
           theme_color: '#1b7a45',
           background_color: '#f6fbf7',
           display: 'standalone',
