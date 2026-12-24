@@ -1,5 +1,18 @@
 let audioCtx: AudioContext | null = null;
 let voiceWarned = false;
+const MUTE_KEY = 'dmb_global_muted_v1';
+let muted = false;
+try { muted = typeof window !== 'undefined' && window.localStorage.getItem(MUTE_KEY) === 'true'; } catch {}
+export function isAppMuted(): boolean { return muted; }
+export function setAppMuted(value: boolean): void {
+  muted = value;
+  try { window.localStorage.setItem(MUTE_KEY, String(value)); } catch {}
+  if (value) {
+    stopSpeech();
+    if (audioCtx && audioCtx.state === 'running') void audioCtx.suspend().catch(() => {});
+  }
+}
+
 
 export type SpeechStatus = 'idle' | 'playing' | 'paused';
 
@@ -329,6 +342,7 @@ function getAudioContext(): AudioContext | null {
 }
 
 export function playChime(type: 'tap' | 'success' | 'retry' | 'star' = 'tap'): void {
+  if (muted) return;
   const ctx = getAudioContext();
   if (!ctx) return;
 
@@ -629,6 +643,7 @@ export function speakText(
   options?: SpeakOptions
 ): void {
   attachGlobalLifecycleListeners();
+  if (muted) return;
   const clean = text.trim();
   if (!clean) return;
 
