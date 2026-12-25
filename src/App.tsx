@@ -80,6 +80,19 @@ export default function App() {
     stopSpeech();
   }, [tab, overlay]);
 
+  const [soundHint, setSoundHint] = useState(false);
+  useEffect(() => {
+    let timer: number | undefined;
+    const hint = () => {
+      setSoundHint(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setSoundHint(false), 2000);
+    };
+    window.addEventListener('dmb-sound-muted', hint);
+    return () => { window.removeEventListener('dmb-sound-muted', hint); window.clearTimeout(timer); };
+  }, []);
+  useEffect(() => { if (!muted) setSoundHint(false); }, [muted]);
+
   const showToast = useCallback((msg: string) => {
     setToast(msg);
     window.setTimeout(() => {
@@ -306,12 +319,15 @@ export default function App() {
 
           <div className="flex items-center gap-2 shrink-0">
             <PWAShareButton iconOnly />
-            <button type="button" aria-label={muted ? 'శబ్దం ఆన్ చేయి' : 'శబ్దం ఆఫ్ చేయి'}
+            <div className="relative"><button type="button" aria-label={muted ? 'శబ్దం ఆన్ చేయి' : 'శబ్దం ఆఫ్ చేయి'}
               aria-pressed={muted} title={muted ? 'శబ్దం ఆన్' : 'శబ్దం ఆఫ్'}
               onClick={() => {setAppMuted(!muted); setMuted(!muted);}}
               className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${muted ? 'border-[#f3b4b4] bg-[#fff0f0] text-[#c62828]' : 'border-[#cde3d5] bg-[#eef8f1] text-[#1b7a45]'}`}>
               {muted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
             </button>
+            {muted && soundHint && <div role="status" className="pointer-events-none absolute right-0 top-full z-50 mt-2 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#292524] px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
+              <VolumeX size={14} className="text-[#fca5a5]"/> స్పీకర్ ఆన్ చేయండి
+            </div>}</div>
             <OfflineIndicator />
             <button
               type="button"
@@ -375,7 +391,7 @@ export default function App() {
       <div id="suri-guide-footer" className="fixed bottom-0 inset-x-0 z-30 flex flex-col bg-[#e6f4ea] pb-[env(safe-area-inset-bottom)]">
         {!showSplash && !guideVisible && <button type="button" onClick={() => setGuideVisible(true)}
           aria-label="సూరి సుబ్బు సహాయం చూపించు" title="సూరి సుబ్బు సహాయం"
-          className="absolute bottom-full right-3 mb-2 h-12 w-12 overflow-hidden rounded-full border-2 border-[#d9aa45] bg-[#fff5d9] shadow-lg">
+          className="absolute bottom-[calc(env(safe-area-inset-bottom)+5px)] right-2 z-10 h-12 w-12 overflow-hidden rounded-full border-2 border-[#d9aa45] bg-[#fff5d9] shadow-lg">
           <img src={BRAND.suriSubbuImg} alt="" className="h-full w-full object-cover" />
         </button>}
         <nav
