@@ -25,6 +25,7 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: base,
+          related_applications: [{platform: 'webapp', url: `${base}manifest.webmanifest`, id: base}],
           name: 'డిజిటల్ మన బడి — 1వ తరగతి',
           short_name: 'DMB Class1',
           description:
