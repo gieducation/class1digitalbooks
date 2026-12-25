@@ -40,7 +40,7 @@ export const SignatureFooter: React.FC = () => {
   return (
     <>
       {/* Isolated light-green signature strip fixed below the 5-tab bar */}
-      <div className="w-full border-t border-[#b9dfc6] bg-[#e6f4ea]">
+      <div id="suri-signature-strip" className="w-full border-t border-[#b9dfc6] bg-[#e6f4ea]">
         <div className="mx-auto flex max-w-[720px] justify-center px-2 py-1">
           <button
             type="button"
