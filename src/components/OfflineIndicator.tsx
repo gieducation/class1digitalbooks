@@ -63,7 +63,7 @@ export const OfflineIndicator: React.FC = () => {
         : ready ? 'border-[#cde3d5] bg-[#e7f3ec] text-[#26754b]'
         : 'border-[#f0c64d] bg-[#fff5d6] text-[#765400]'}`}>
       <Icon className={`h-4 w-4 ${isOnline && !ready ? 'motion-safe:animate-bounce' : ''}`} aria-hidden="true" />
-      <span>{label}</span>
+      {(!ready || label === 'Downloading') && <span>{label}</span>}
       {isOnline && !ready && <span className="inline-block h-1 w-5 overflow-hidden rounded-full bg-[#f0c64d]" aria-hidden="true"><span className="block h-full w-1/2 rounded-full bg-[#a66b00] motion-safe:animate-pulse" /></span>}
       {ready && <CloudCheck className="hidden sm:inline h-4 w-4" aria-hidden="true" />}
       {ready && sizeMB !== null && <span className="hidden sm:inline">{sizeMB} MB</span>}
