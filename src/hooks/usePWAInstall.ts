@@ -49,6 +49,21 @@ export function usePWAInstall() {
     if (checkStandalone()) markInstalled();
     setIsInstalled(checkStandalone() || wasInstalled());
 
+    // Where supported, detect this PWA even when opened in a browser tab.
+    let active = true;
+    const nav = navigator as Navigator & {
+      getInstalledRelatedApps?: () => Promise<Array<{platform: string}>>;
+    };
+    if (nav.getInstalledRelatedApps) {
+      void nav.getInstalledRelatedApps().then(apps => {
+        if (active && apps.some(app => app.platform === 'webapp')) {
+          markInstalled();
+          setIsInstalled(true);
+          notifyPromptChange(null);
+        }
+      }).catch(() => {});
+    }
+
     try {
       setIsInIframe(window.self !== window.top);
     } catch {
@@ -89,6 +104,7 @@ export function usePWAInstall() {
     window.addEventListener('storage', onStorage);
 
     return () => {
+      active = false;
       promptListeners.delete(handleChange);
       mediaQuery.removeEventListener('change', onDisplayModeChange);
       window.removeEventListener('appinstalled', onInstalled);
