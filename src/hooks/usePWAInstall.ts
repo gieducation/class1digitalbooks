@@ -7,6 +7,16 @@ interface BeforeInstallPromptEvent extends Event {
 
 // Capture the install prompt globally so no component misses an early browser event.
 let sharedPrompt: BeforeInstallPromptEvent | null = null;
+
+const installedKey = 'dmb-class1-pwa-installed';
+function wasInstalled() {
+  try { return window.localStorage.getItem(installedKey) === 'true'; }
+  catch { return false; }
+}
+function markInstalled() {
+  try { window.localStorage.setItem(installedKey, 'true'); }
+  catch { /* Storage may be unavailable. */ }
+}
 const promptListeners = new Set<(event: BeforeInstallPromptEvent | null) => void>();
 
 function notifyPromptChange(next: BeforeInstallPromptEvent | null) {
@@ -36,7 +46,8 @@ export function usePWAInstall() {
       mediaQuery.matches ||
       (window.navigator as unknown as {standalone?: boolean}).standalone === true;
 
-    setIsInstalled(checkStandalone());
+    if (checkStandalone()) markInstalled();
+    setIsInstalled(checkStandalone() || wasInstalled());
 
     try {
       setIsInIframe(window.self !== window.top);
@@ -57,21 +68,31 @@ export function usePWAInstall() {
 
     const onDisplayModeChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
+        markInstalled();
         setIsInstalled(true);
         notifyPromptChange(null);
       }
     };
     const onInstalled = () => {
+      markInstalled();
       setIsInstalled(true);
       notifyPromptChange(null);
     };
     mediaQuery.addEventListener('change', onDisplayModeChange);
     window.addEventListener('appinstalled', onInstalled);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === installedKey && e.newValue === 'true') {
+        setIsInstalled(true);
+        notifyPromptChange(null);
+      }
+    };
+    window.addEventListener('storage', onStorage);
 
     return () => {
       promptListeners.delete(handleChange);
       mediaQuery.removeEventListener('change', onDisplayModeChange);
       window.removeEventListener('appinstalled', onInstalled);
+      window.removeEventListener('storage', onStorage);
     };
   }, []);
 
@@ -84,6 +105,7 @@ export function usePWAInstall() {
       const {outcome} = await promptEvent.userChoice;
       notifyPromptChange(null);
       if (outcome === 'accepted') {
+        markInstalled();
         setIsInstalled(true);
         return 'accepted';
       }
