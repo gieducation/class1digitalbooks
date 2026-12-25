@@ -643,7 +643,10 @@ export function speakText(
   options?: SpeakOptions
 ): void {
   attachGlobalLifecycleListeners();
-  if (muted) return;
+  if (muted) {
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('dmb-sound-muted'));
+    return;
+  }
   const clean = text.trim();
   if (!clean) return;
 
