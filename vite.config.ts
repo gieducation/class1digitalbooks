@@ -58,13 +58,12 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          // Precache only the fast app shell & brand images so installation completes immediately;
-          // textbook illustrations are cached on first view via runtimeCaching below.
-          globPatterns: ['**/*.{js,css,html,woff,woff2}', 'assets/aistudio/*.jpeg', 'assets/personalities/*.webp', 'audio/*.mp3'],
-          globIgnores: ['**/*.pdf', 'assets/aistudio/image_*.png', 'dev-dist/**'],
+          // Save local learning assets during service worker installation.
+          globPatterns: ['**/*.{js,css,html,woff,woff2,webp,png,jpg,jpeg,svg,ico,mp3,m4a,ogg,wav}'],
+          globIgnores: ['**/*.pdf', 'dev-dist/**'],
           cleanupOutdatedCaches: true,
           navigateFallbackDenylist: [/^\/api\//, /\.pdf$/],
-          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
           runtimeCaching: [
             {
               urlPattern: ({request, sameOrigin}) =>
@@ -139,10 +138,7 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
+        writeBundle(): void {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
