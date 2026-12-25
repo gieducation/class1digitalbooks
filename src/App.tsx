@@ -320,6 +320,7 @@ export default function App() {
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton />
             <PWAShareButton iconOnly />
+            <OfflineIndicator />
             <div className="relative"><button type="button" aria-label={muted ? 'శబ్దం ఆన్ చేయి' : 'శబ్దం ఆఫ్ చేయి'}
               aria-pressed={muted} title={muted ? 'శబ్దం ఆన్' : 'శబ్దం ఆఫ్'}
               onClick={() => {setAppMuted(!muted); setMuted(!muted);}}
@@ -329,7 +330,6 @@ export default function App() {
             {muted && soundHint && <div role="status" className="pointer-events-none absolute right-0 top-full z-50 mt-2 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#292524] px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
               <VolumeX size={14} className="text-[#fca5a5]"/> స్పీకర్ ఆన్ చేయండి
             </div>}</div>
-            <OfflineIndicator />
             <button
               type="button"
               onClick={() => navigateTab('profile')}
