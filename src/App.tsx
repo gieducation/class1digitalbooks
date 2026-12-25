@@ -318,6 +318,7 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
             <PWAShareButton iconOnly />
             <div className="relative"><button type="button" aria-label={muted ? 'శబ్దం ఆన్ చేయి' : 'శబ్దం ఆఫ్ చేయి'}
               aria-pressed={muted} title={muted ? 'శబ్దం ఆన్' : 'శబ్దం ఆఫ్'}
